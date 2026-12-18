@@ -4,39 +4,14 @@
 
 ```ts
 
-import { Config } from 'eslint/config';
 import { ConfigObject } from '@eslint/core';
 import { ESLint } from 'eslint';
-import { RulesConfig } from '@eslint/core';
 
 // @public
-export function configFactory(additional?: Config[]): Config[];
+export const browser: readonly ConfigObject[];
 
 // @public
-export function configFactory(options: ConfigFactoryOptions, additional?: Config[]): Config[];
-
-// @public
-export interface ConfigFactoryOptions {
-    codestyle?: boolean;
-    imports?: boolean;
-    moduleType?: ModuleType;
-    pathAliases?: boolean;
-    react?: boolean;
-    recommend?: boolean;
-    typescript?: boolean;
-}
-
-// @public (undocumented)
-export const configs: {
-    browser: readonly ConfigObject<RulesConfig>[];
-    codestyle: readonly ConfigObject<RulesConfig>[];
-    imports: readonly ConfigObject<RulesConfig>[];
-    node: readonly ConfigObject<RulesConfig>[];
-    pathAliases: readonly ConfigObject<RulesConfig>[];
-    react: readonly ConfigObject<RulesConfig>[];
-    recommended: readonly ConfigObject<RulesConfig>[];
-    typescript: readonly ConfigObject<RulesConfig>[];
-};
+export const codeStyle: readonly ConfigObject[];
 
 // @public
 export function createRecommendedConfig(moduleType?: ModuleType): readonly ConfigObject[];
@@ -62,19 +37,40 @@ export default fizzbin;
 
 // @public
 export interface FizzbinEslintPlugin {
-    // (undocumented)
-    configFactory: typeof configFactory;
-    // (undocumented)
-    configs: typeof configs;
-    // (undocumented)
+    browser: readonly ConfigObject[];
+    codeStyle: readonly ConfigObject[];
+    imports: readonly ConfigObject[];
+    node: readonly ConfigObject[];
+    pathAliases: readonly ConfigObject[];
     plugin: ESLint.Plugin;
+    react: readonly ConfigObject[];
+    recommended: readonly ConfigObject[];
+    typescript: readonly ConfigObject[];
 }
+
+// @public
+export const imports: readonly ConfigObject[];
 
 // @public (undocumented)
 export type ModuleType = "commonjs" | "module";
 
 // @public
+export const node: readonly ConfigObject[];
+
+// @public
+export const pathAliases: readonly ConfigObject[];
+
+// @public
 export const plugin: ESLint.Plugin;
+
+// @public
+export const react: readonly ConfigObject[];
+
+// @public
+export const recommended: readonly ConfigObject[];
+
+// @public
+export const typescript: readonly ConfigObject[];
 
 // (No @packageDocumentation comment for this package)
 

@@ -1,5 +1,12 @@
+import type { Linter } from "eslint"
+
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
-const config = fizzbin.configFactory()
+const config: Linter.Config[] = [
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
+  ...fizzbin.imports,
+  ...fizzbin.codeStyle,
+]
 
 export default config

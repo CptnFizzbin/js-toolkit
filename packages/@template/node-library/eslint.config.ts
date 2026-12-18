@@ -1,5 +1,8 @@
 import toolkit from "@cptn-fizzbin/eslint-plugin"
 
 export default [
-  ...toolkit.configFactory(),
+  ...toolkit.recommended,
+  ...toolkit.typescript,
+  ...toolkit.imports,
+  ...toolkit.codeStyle,
 ]

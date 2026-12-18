@@ -9,7 +9,7 @@ import packageJson from "eslint-plugin-package-json"
  * Spread this into your `eslint.config.ts` as the last config in the chain.
  * @public
  */
-export const codestyle: readonly ConfigObject[] = [
+export const codeStyle: readonly ConfigObject[] = [
   stylistic.configs.customize({
     indent: 2,
     quotes: "double",
@@ -24,7 +24,7 @@ export const codestyle: readonly ConfigObject[] = [
     files: ["package.json"],
   },
   {
-    name: "@cptn-fizzbin/eslint-plugin/codestyle",
+    name: "@cptn-fizzbin/eslint-plugin/codeStyle",
     rules: {
       "@stylistic/jsx-one-expression-per-line": "off",
       "@stylistic/operator-linebreak": [

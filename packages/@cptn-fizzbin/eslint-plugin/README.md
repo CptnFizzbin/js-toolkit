@@ -1,8 +1,8 @@
 # @cptn-fizzbin/eslint-plugin
 
-Common ESLint rules and configs. Provides a
-`configFactory` function that composes a flat ESLint config array from a set of
-feature flags, plus individual named configs for more granular control.
+Common ESLint rules and configs, exported as plain flat configs that you spread
+into your `eslint.config.ts`. There is no config factory: pick the configs your
+project needs.
 
 ## Installation
 
@@ -16,84 +16,81 @@ yarn add -D @cptn-fizzbin/eslint-plugin eslint
 
 ```ts
 // eslint.config.ts
-import plugin from "@cptn-fizzbin/eslint-plugin"
+import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
-export default plugin.configFactory()
+export default [
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
+  ...fizzbin.imports,
+  ...fizzbin.codeStyle,
+]
 ```
 
-This applies the default set of configs: `recommended`, `typescript`, `imports`,
-and (unless Prettier is detected) `codestyle`.
+Every config is an **array** of config objects, so spread it (`...`) into your
+config array. Later entries win, so put project-specific overrides last.
 
-## `configFactory(options?, additional?)`
+## Configs
 
-Builds a composed ESLint flat config array. `typescript`, `pathAliases`,
-`codestyle`, and `react` are auto-detected from the nearest
-`package.json`/`tsconfig.json` when omitted — pass an explicit `true`/`false`
-to override detection.
+| Config        | Description                                                                         |
+|---------------|-------------------------------------------------------------------------------------|
+| `recommended` | `@eslint/js` recommended + correctness rules + camelCase `.ts`/`.tsx` filenames. Use first |
+| `typescript`  | TypeScript parser, `typescript-eslint` recommended and type-aware rules (incl. `no-as-unknown-as`) |
+| `imports`     | Import ordering (`import-x`), cycle detection, and file extension rules             |
+| `codeStyle`   | `@stylistic` formatting (2 spaces, double quotes, no semicolons, 1tbs). Skip when using Prettier |
+| `pathAliases` | Enforces path aliases from `package.json` `imports` / `tsconfig.json` `paths`. Only include when the project defines aliases |
+| `react`       | `eslint-plugin-react` and `react-hooks` recommended rules (React 19, JSX transform) |
+| `browser`     | Browser globals and type-aware linting, for files that run in a browser             |
+| `node`        | Node.js globals, for config files, build scripts and server-side entry points       |
+
+`recommended` also ignores `dist`, `types` and `node_modules`.
+`typescript` and `browser` enable `projectService`, so every linted TypeScript
+file must be covered by a `tsconfig.json`.
+
+Each config is also available as a named export
+(`import { recommended, codeStyle } from "@cptn-fizzbin/eslint-plugin"`).
+
+### Example: React project with path aliases
 
 ```ts
-import plugin from "@cptn-fizzbin/eslint-plugin"
+import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
-export default plugin.configFactory(
+export default [
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
+  ...fizzbin.imports,
+  ...fizzbin.pathAliases,
+  ...fizzbin.codeStyle,
+  ...fizzbin.react,
   {
-    recommend: true,       // default: true
-    typescript: true,      // default: auto-detected
-    imports: true,         // default: true
-    codestyle: true,       // default: auto-detected
-    pathAliases: false,    // default: auto-detected
-    react: false,          // default: auto-detected
+    files: ["**/*.test.*"],
+    rules: {
+      "no-console": "off",
+    },
   },
-  [
-    // Optional: append project-specific overrides
-  ],
-)
+]
 ```
 
-### Flags
+### Example: Node + Browser project
 
-`recommend` (default: `true`)
-: Applies `@eslint/js` recommended rules plus curated baseline correctness rules
-(`eqeqeq`, `no-eval`, `no-shadow`, `max-depth`, etc.) and camelCase filename
-conventions for `.ts`/`.tsx` files (`check-file`)
+`browser` and `node` are meant to be scoped to part of a project with `files`
+globs. Since they are arrays, map over them:
 
-`typescript` (default: auto-detected)
-: Enables `typescript-eslint` recommended rules, the TypeScript parser,
-type-aware linting, consistent type imports/exports, exhaustive switch
-checking, and this package's own [`@cptn-fizzbin/no-as-unknown-as`](#custom-rules)
-rule. Detected from a `tsconfig.json` next to the nearest `package.json`, or
-a `typescript` dependency
+```ts
+import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
-`imports` (default: `true`)
-: Enforces import ordering and grouping (`import-x`), circular dependency
-detection, and file extension requirements
-
-`codestyle` (default: auto-detected)
-: Applies opinionated formatting via `@stylistic/eslint-plugin`: 2-space indent,
-double quotes, no semicolons, 1tbs braces. Disabled automatically when Prettier
-is detected (a `prettier` dependency, a `"prettier"` field in `package.json`, or
-a Prettier config file next to the nearest `package.json`), to avoid conflicting
-with Prettier's formatting
-
-`pathAliases` (default: auto-detected)
-: Enforces use of path aliases defined as `#`-prefixed keys in the nearest
-`package.json` `imports` field and/or `compilerOptions.paths` in the
-`tsconfig.json` next to it (`package.json` wins on conflicts). Detected when
-either source defines at least one alias
-
-`react` (default: auto-detected)
-: Applies `eslint-plugin-react` and `eslint-plugin-react-hooks` recommended
-rules, pre-configured for React 19 with the JSX transform. Detected from a
-`react` dependency in the nearest `package.json`
-
-`moduleType` (default: auto-detected)
-: Overrides whether `__dirname`/`__filename` are restricted (they don't exist in
-ESM). Auto-detected from the nearest `package.json`'s `"type"` field — `.mjs`/
-`.mts` files are always covered, `.cjs`/`.cts` never are
+export default [
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
+  ...fizzbin.browser.map((config) => ({ ...config, files: ["src/client/**"] })),
+  ...fizzbin.node.map((config) => ({ ...config, files: ["src/server/**", "*.config.ts"] })),
+]
+```
 
 ### Detection helpers
 
-Each auto-detected flag has a corresponding standalone function, useful when
-composing configs manually or checking what would be detected:
+The configs do not auto-detect your project, but the helpers used for
+`pathAliases` and the module type are exported if you want to decide
+programmatically what to include:
 
 ```ts
 import {
@@ -128,80 +125,23 @@ scoped automatically so it doesn't misfire on CommonJS projects:
   `"type"` field,
   detected automatically at config-load time.
 
-Pass `moduleType: "module" | "commonjs"` to `configFactory` to override
-detection, or call `createRecommendedConfig(moduleType)` directly when
-composing configs manually.
-
-### `additional` parameter
-
-Pass an array of `Linter.Config` objects as the second argument to append
-project-specific overrides after the generated configs:
+The `recommended` config detects the module type of the project at
+`process.cwd()` when it is loaded. To override detection, spread
+`createRecommendedConfig(moduleType)` instead of `recommended`:
 
 ```ts
-export default plugin.configFactory({}, [
-  {
-    files: ["src/**/*.ts"],
-    rules: {
-      "no-console": "warn",
-    },
-  },
-])
-```
-
-## Individual Configs
-
-All configs are also exported individually from `configs` for manual
-composition:
-
-```ts
-import plugin from "@cptn-fizzbin/eslint-plugin"
-
-const {
-  recommended,
-  typescript,
-  imports,
-  codestyle,
-  pathAliases,
-  react,
-  browser,
-  node
-} = plugin.configs
-```
-
-| Config        | Description                                                                          |
-|---------------|--------------------------------------------------------------------------------------|
-| `recommended` | Base JS recommended rules + correctness rules + filename conventions. Use first      |
-| `typescript`  | TypeScript parser, plugin, and type-aware rules (incl. `no-as-unknown-as`)           |
-| `imports`     | Import ordering, cycle detection, and file extension rules                           |
-| `codestyle`   | `@stylistic` formatting rules                                                        |
-| `pathAliases` | Enforces path alias usage via `@dword-design/import-alias`                           |
-| `react`       | React and React Hooks recommended rules (React 19, JSX transform)                    |
-| `browser`     | Sets browser globals for files running in a browser context                          |
-| `node`        | Sets Node.js globals for config files, build scripts, and server-side entry points   |
-
-> **Note:** `browser` and `node` are only available via individual export — they
-> are not included in `configFactory`. Apply them with scoped `files` globs to
-> the appropriate parts of your project. Like every entry in `configs`, they are
-> **arrays** of config objects, so map over them to add `files`.
-
-### Example: Node + Browser project
-
-```ts
-import plugin from "@cptn-fizzbin/eslint-plugin"
-
-const { browser, node } = plugin.configs
+import fizzbin, { createRecommendedConfig } from "@cptn-fizzbin/eslint-plugin"
 
 export default [
-  ...plugin.configFactory(),
-  ...browser.map((config) => ({ ...config, files: ["src/client/**"] })),
-  ...node.map((config) => ({ ...config, files: ["src/server/**", "*.config.ts"] })),
+  ...createRecommendedConfig("commonjs"),
+  ...fizzbin.typescript,
 ]
 ```
 
 ## Custom rules
 
 The package's ESLint plugin object is exported as `plugin` (also available as
-`plugin.plugin` on the default export) and is registered under the
+`fizzbin.plugin` on the default export) and is registered under the
 `@cptn-fizzbin` namespace by the `typescript` config.
 
 | Rule                             | Description                                                                                        |

@@ -1,15 +1,16 @@
-import checkFile from "eslint-plugin-check-file"
+import type { Linter } from "eslint"
 
 import toolkit from "@cptn-fizzbin/eslint-plugin"
 
-const config = toolkit.configFactory({}, [
-  // Packages are linted by their own eslint.config.ts
-  { ignores: ["packages/**"] },
+const config: Linter.Config[] = [
+  ...toolkit.recommended,
+  ...toolkit.typescript,
+  ...toolkit.imports,
+  ...toolkit.codeStyle,
   // Packages are linted by their own eslint.config.ts
   { ignores: ["packages/**"] },
   {
     files: ["scripts/**/*.ts"],
-    plugins: { "check-file": checkFile },
     rules: {
       "no-console": "off",
       "check-file/filename-naming-convention": [
@@ -20,6 +21,6 @@ const config = toolkit.configFactory({}, [
       ],
     },
   },
-])
+]
 
 export default config

@@ -1,5 +1,8 @@
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
 export default [
-  ...fizzbin.configFactory(),
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
+  ...fizzbin.imports,
+  ...fizzbin.codeStyle,
 ]
