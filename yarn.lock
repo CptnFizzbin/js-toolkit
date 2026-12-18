@@ -527,7 +527,6 @@ __metadata:
     "@vitest/ui": "npm:^5.1.2"
     commander: "npm:^15.1.0"
     eslint: "npm:^9.39.5"
-    eslint-plugin-headers: "npm:^1.3.5"
     fallow: "npm:^3.54.0"
     happy-dom: "npm:^21.0.4"
     jiti: "npm:^2.7.0"
@@ -3885,15 +3884,6 @@ __metadata:
   peerDependencies:
     eslint: ">=9.0.0"
   checksum: 10c0/eebba99410529dd662fd90b7b9cc832516b2a7fdc49e15c1c2399fb353f99c7deb28dcce51ee6c0aea390cf3e7efd168a31b0ef8cfa281d2252d74cee792f45a
-  languageName: node
-  linkType: hard
-
-"eslint-plugin-headers@npm:^1.3.5":
-  version: 1.3.5
-  resolution: "eslint-plugin-headers@npm:1.3.5"
-  peerDependencies:
-    eslint: ">=7"
-  checksum: 10c0/3dcdf2c969a351e17dcae7858c465c45da48da359c063606c3ba27d61dc44c744f22189a2ffa1db6db7bc8774db427139ac4e4f80b525cc06a43bb7c19661f1d
   languageName: node
   linkType: hard
 

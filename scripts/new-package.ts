@@ -1,9 +1,5 @@
 #!/usr/bin/env tsx
 
-/*! This Source Code Form is subject to the terms of the Mozilla Public
- * License, v. 2.0. If a copy of the MPL was not distributed with this
- * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
-
 import { execSync } from "node:child_process"
 import type { Dirent } from "node:fs"
 import { access, cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises"
