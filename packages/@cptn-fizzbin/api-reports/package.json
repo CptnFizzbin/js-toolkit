@@ -1,0 +1,62 @@
+{
+  "name": "@cptn-fizzbin/api-reports",
+  "version": "0.0.0",
+  "description": "Shared API Extractor base configuration for @cptn-fizzbin packages",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CptnFizzbin/js-toolkit",
+    "directory": "packages/@cptn-fizzbin/api-reports"
+  },
+  "type": "module",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./api-extractor-base.json": "./src/api-extractor-base.json",
+      "./tsdoc-base.json": "./src/tsdoc-base.json",
+      "./package.json": "./package.json",
+      "./CHANGELOG.md": "./CHANGELOG.md"
+    }
+  },
+  "engines": {
+    "node": "^24.22.1 || >=26.12.1"
+  },
+  "engineStrict": true,
+  "exports": {
+    "./api-extractor-base.json": "./src/api-extractor-base.json",
+    "./tsdoc-base.json": "./src/tsdoc-base.json",
+    "./package.json": "./package.json",
+    "./CHANGELOG.md": "./CHANGELOG.md"
+  },
+  "files": [
+    "api-extractor-base.json",
+    "tsdoc-base.json",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "scripts": {
+    "prepack": "yarn build",
+    "fix": "npm-run-all -lsn '*:fix'",
+    "lint": "npm-run-all -lsn '*:lint'",
+    "build": "echo 'no build step'",
+    "build:api-report": "yarn api-report",
+    "api-report": "echo 'no api reports to build'",
+    "api-report:fix": "yarn build:api-report",
+    "api-report:check": "echo 'no api reports to check'",
+    "tsc": "echo 'no types to check'",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc",
+    "eslint": "eslint .",
+    "eslint:fix": "yarn eslint --fix",
+    "eslint:lint": "yarn eslint",
+    "test": "echo 'no types to run'",
+    "test:watch": "yarn test --watch",
+    "test:ui": "yarn test --ui",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "@eslint/json": "^2.1.1",
+    "eslint": "^9.39.5",
+    "npm-run-all2": "^9.0.4"
+  }
+}

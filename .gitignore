@@ -1,0 +1,73 @@
+# IDE and editor files
+.idea/
+.vscode/
+.github/
+
+# Yarn files
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.pnp.*
+
+# Node.js artifacts
+node_modules/
+
+# Build output
+build/
+deploy/
+dist/
+types/
+out/
+tmp/
+
+# Environment
+.env
+*.local
+*.local.*
+!*.example.*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Cache
+.npm
+.eslintcache
+.parcel-cache
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.tgz
+.yarn-integrity
+
+# Agent Artifacts
+.agents/tickets/
+.agents/workspace/
+.code-reviews/
+.codereview/
+.fallow/
+.plans/
+diff.txt
+docs/workspace/
+*.diff

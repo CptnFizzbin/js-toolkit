@@ -1,0 +1,17 @@
+{
+  "request": [
+    {
+      "method": "GET",
+      "path": "/alpha",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/beta",
+      "status": 201
+    }
+  ]
+}
+
+
+

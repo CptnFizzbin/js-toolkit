@@ -1,0 +1,83 @@
+{
+  "name": "@cptn-fizzbin/javascript-toolkit-root",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "new": "scripts/new-package.ts",
+    "build": "yarn foreach:changed run build",
+    "tsc": "yarn foreach:changed run tsc",
+    "fix": "yarn root:fix && yarn foreach:changed run fix",
+    "lint": "yarn root:lint && yarn foreach:changed run lint",
+    "eslint": "yarn foreach:changed run eslint",
+    "clean": "yarn foreach:all clean",
+    "build:api-reports": "yarn foreach:changed run build:api-report",
+    "test": "vitest",
+    "test:watch": "yarn test --watch",
+    "test:ui": "yarn test --ui",
+    "test:update": "VCR_MODE=update yarn test --update",
+    "prepare-release": "scripts/prepare-release.sh",
+    "foreach": "yarn workspaces foreach -p --exclude @cptn-fizzbin/javascript-toolkit-root",
+    "foreach:changed": "yarn foreach --since=origin/main",
+    "foreach:all": "yarn foreach --all",
+    "all:pack": "yarn foreach:all --no-private pack",
+    "all:test": "yarn root:test && yarn foreach:all run test --run",
+    "all:lint": "yarn root:lint && yarn foreach:all run lint",
+    "all:fix": "yarn root:fix && yarn foreach:all run fix",
+    "ci:release": "vite-node scripts/ci/release.ts",
+    "ci:check-packages": "vite-node scripts/ci/check-packages.ts",
+    "ci:check-packages:fix": "yarn ci:check-packages --fix",
+    "gitleaks": "scripts/gitleaks.sh",
+    "root:lint": "yarn ci:check-packages",
+    "root:fix": "yarn ci:check-packages:fix",
+    "root:changeset": "changeset"
+  },
+  "engines": {
+    "node": "^24.22.1 || >=26.12.1"
+  },
+  "engineStrict": true,
+  "workspaces": [
+    "packages/*",
+    "packages/@cptn-fizzbin/*",
+    "packages/@template/*"
+  ],
+  "dependencies": {
+    "happy-dom": "^21.0.4"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0",
+    "@clack/prompts": "^1.9.0",
+    "@cptn-fizzbin/eslint-plugin": "workspace:^",
+    "@cptn-fizzbin/json": "workspace:^",
+    "@rollup/plugin-swc": "^0.4.1",
+    "@swc/core": "^1.16.30",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/ui": "^5.1.2",
+    "commander": "^15.1.0",
+    "eslint": "^9.39.5",
+    "fallow": "^3.54.0",
+    "jiti": "^2.7.0",
+    "npm-run-all2": "^9.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-7": "npm:typescript@^7.0.2",
+    "vite": "^8.4.1",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  },
+  "dependenciesMeta": {
+    "@swc/core": {
+      "built": true
+    },
+    "esbuild": {
+      "built": true
+    }
+  },
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba"
+}

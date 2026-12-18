@@ -1,0 +1,9 @@
+vcr:
+  # Controls how HTTP interactions in integration tests are handled.
+  #
+  # playback - (default) only replay recorded fixtures; fail if none exists. Safe for CI.
+  # record   - replay fixtures when available, record new ones for unmatched requests.
+  # update   - re-record all fixtures, replacing any previously recorded ones.
+  #
+  # Override via the VCR_MODE environment variable.
+  mode: ${VCR_MODE:-playback}

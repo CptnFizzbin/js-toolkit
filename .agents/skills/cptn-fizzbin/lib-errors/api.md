@@ -1,0 +1,14 @@
+# Errors API
+
+Exports of `@cptn-fizzbin/errors`.
+
+| Export            | Signature                                                            | Behaviour                                                                                                                                                                                             |
+|-------------------|----------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ErrorLike`       | `{ name: string; message: string; stack?: string; cause?: unknown }` | Structural error shape.                                                                                                                                                                               |
+| `isError`         | `(value: unknown) => value is Error`                                 | `instanceof Error` (includes subclasses).                                                                                                                                                             |
+| `isErrorLike`     | `(value: unknown) => value is ErrorLike`                             | Non-null object with string `name` **and** `message`.                                                                                                                                                 |
+| `toErrorLike`     | `(value: unknown) => ErrorLike`                                      | Error-likes returned **as-is** (same reference); strings → `{ name: 'Error', message }`; anything else → `{ name: 'UnknownError', message: JSON.stringify(value) }`, falling back to `String(value)`. |
+| `toError`         | `(value: unknown) => Error`                                          | `Error` instances returned as-is; otherwise `new Error(message, { cause })` with `name` copied from `toErrorLike`; `cause` is `toErrorLike(value).cause` (the error-like's own cause, `undefined` for strings/unknown), not the thrown value. |
+| `getErrorMessage` | `(value: unknown) => string`                                         | `toErrorLike(value).message`.                                                                                                                                                                         |
+| `stringifyError`  | `(error: ErrorLike) => string`                                       | `stack` (or `name: message`), then `Caused by: …` lines following the `cause` chain; a non-error-like `cause` is rendered with `String(cause)`. |
+| `ErrorUtils`      | object                                                               | Namespace bundling all six functions.                                                                                                                                                                 |
