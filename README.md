@@ -12,6 +12,8 @@ A Yarn workspaces monorepo of shared TypeScript packages.
 - **`@cptn-fizzbin/configly`**
     - YAML configuration loader and validator, with schema validation and
       deep-merge support.
+- **`@cptn-fizzbin/dialog-ctrl`**
+    - Promise-based, locally declared dialog controllers for React.
 - **`@cptn-fizzbin/eslint-plugin`**
     - Common ESLint rule configurations shared across projects.
 - **`@cptn-fizzbin/json`**
