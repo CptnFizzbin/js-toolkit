@@ -12,8 +12,9 @@
   `warn=false`), so the conflict is silent.
 - `typescript` and `browser` enable `projectService`; every linted TS file must
   be covered by a `tsconfig.json`, or ESLint reports a parsing error.
-- No preset enforces filename conventions; the `check-file` plugin is a
-  dependency but none of the configs register or enable its rules.
+- `recommended` registers `check-file` and enforces camelCase filenames for
+  `.ts`/`.tsx` files (middle extensions such as `.test` are ignored). Override
+  `check-file/filename-naming-convention` in a later config to change it.
 - For TS files `default-case` is off in favour of
   `@typescript-eslint/switch-exhaustiveness-check`.
 - Unused vars/args/caught errors are allowed only with a `_` prefix.

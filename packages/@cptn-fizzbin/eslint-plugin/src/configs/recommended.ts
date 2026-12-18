@@ -1,5 +1,6 @@
-import type { ConfigObject } from "@eslint/core"
+import type { ConfigObject, Plugin } from "@eslint/core"
 import js from "@eslint/js"
+import checkFile from "eslint-plugin-check-file"
 
 import type { ModuleType } from "../utils/projectDetection.ts"
 import { detectModuleType } from "../utils/projectDetection.ts"
@@ -46,6 +47,18 @@ export function createRecommendedConfig(moduleType: ModuleType = detectModuleTyp
         "no-shadow": "error",
         "no-unused-vars": "off",
         "unicode-bom": ["error", "never"],
+      },
+    },
+    {
+      name: "@cptn-fizzbin/eslint-plugin/recommended/filenames",
+      files: ["**/*.{ts,tsx}"],
+      plugins: { "check-file": checkFile as Plugin },
+      rules: {
+        "check-file/filename-naming-convention": [
+          "error",
+          { "**/*.{ts,tsx}": "CAMEL_CASE" },
+          { ignoreMiddleExtensions: true },
+        ],
       },
     },
     {
