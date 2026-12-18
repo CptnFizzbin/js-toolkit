@@ -8,7 +8,7 @@
     "url": "https://github.com/CptnFizzbin/js-toolkit",
     "directory": "packages/@cptn-fizzbin/nexus-di-express"
   },
-  "license": "UNLICENSED",
+  "license": "MPL-2.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

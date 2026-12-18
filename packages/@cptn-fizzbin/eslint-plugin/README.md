@@ -224,3 +224,7 @@ export default [
 ## Peer Dependencies
 
 - `eslint` ^9.0.0
+
+## License
+
+Licensed under the [MIT License](LICENSE).

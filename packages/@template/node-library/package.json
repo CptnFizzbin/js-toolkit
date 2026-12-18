@@ -9,7 +9,7 @@
     "url": "https://github.com/CptnFizzbin/js-toolkit",
     "directory": "packages/@cptn-fizzbin/<PACKAGE_NAME>"
   },
-  "license": "UNLICENSED",
+  "license": "MPL-2.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

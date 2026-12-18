@@ -483,3 +483,7 @@ const repoRef = createServiceRef<UserRepository>('repo.users')
 const ctx = new TestContext()
   .add(repoRef, () => ({ find: () => testUser })) // `save` omitted — fine for this test
 ```
+
+## License
+
+Licensed under [MPL 2.0](LICENSE). You can use this library in closed-source products, but if you distribute modified versions of its files, you must make the source of those files available under the MPL. Please consider sending improvements back as a pull request!

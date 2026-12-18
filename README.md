@@ -24,3 +24,8 @@ A Yarn workspaces monorepo of shared TypeScript packages.
     - A testing tool for recording and replaying black-box interactions, used to
       keep integration tests fast and deterministic.
 
+## License
+
+Licensed under [MPL 2.0](LICENSE). You can use this library in closed-source products, but if you distribute modified versions of its files, you must make the source of those files available under the MPL. Please consider sending improvements back as a pull request!
+
+The exceptions are `@cptn-fizzbin/api-reports`, `@cptn-fizzbin/json` and `@cptn-fizzbin/eslint-plugin`, which are licensed under the MIT License (see the `LICENSE` file in each of those packages).

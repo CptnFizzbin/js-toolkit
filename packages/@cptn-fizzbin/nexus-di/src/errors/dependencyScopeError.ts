@@ -1,3 +1,7 @@
+/*! This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
 /**
  * Thrown when a service declares a dependency in a scope it cannot see. A service may only depend
  * on services in its own scope, the global scope or the singleton scope; a singleton may only
