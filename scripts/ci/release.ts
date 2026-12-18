@@ -11,7 +11,8 @@ const isDryRun = process.argv.includes("--dry-run")
 const [_runtime, _script, ...args] = process.argv
 
 const targetPackage = args.find(
-  (arg) => !arg.startsWith("--"))
+  (arg) => !arg.startsWith("--"),
+)
 
 if (!targetPackage) {
   console.error("❌ No package name provided. Usage: ci:release <package-name>")

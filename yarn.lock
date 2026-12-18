@@ -573,6 +573,7 @@ __metadata:
     "@vitest/ui": "npm:^5.1.2"
     commander: "npm:^15.1.0"
     eslint: "npm:^9.39.5"
+    eslint-plugin-check-file: "npm:^3.3.2"
     fallow: "npm:^3.54.0"
     happy-dom: "npm:^21.0.4"
     jiti: "npm:^2.7.0"
