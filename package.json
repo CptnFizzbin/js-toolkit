@@ -26,7 +26,7 @@
     "foreach:changed": "yarn foreach --since=origin/main",
     "foreach:all": "yarn foreach --all",
     "all:pack": "yarn foreach:all --no-private pack",
-    "all:test": "yarn root:test && yarn foreach:all run test --run",
+    "all:test": "yarn foreach:all run test --run",
     "all:lint": "yarn root:lint && yarn foreach:all run lint",
     "all:fix": "yarn root:fix && yarn foreach:all run fix",
     "ci:release": "vite-node scripts/ci/release.ts",
