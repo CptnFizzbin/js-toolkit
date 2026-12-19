@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/dialog-ctrl",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Promise-based, locally declared dialog controllers for React: await ctrl.open() for a result.",
   "keywords": [],
   "repository": {
