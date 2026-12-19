@@ -1,4 +1,5 @@
-import type { ErrorLike } from "../types.ts"
+import type { ErrorLike } from "#/types.ts"
+
 import { isErrorLike } from "./isErrorLike.ts"
 
 /**

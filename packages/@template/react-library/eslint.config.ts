@@ -5,6 +5,7 @@ const config: Linter.Config[] = [
   ...toolkit.recommended,
   ...toolkit.typescript,
   ...toolkit.imports,
+  ...toolkit.pathAliases,
   ...toolkit.codeStyle,
   ...toolkit.react,
 ]

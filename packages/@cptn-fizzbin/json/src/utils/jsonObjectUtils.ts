@@ -1,4 +1,4 @@
-import type { JsonObject, JsonValue } from "../types.ts"
+import type { JsonObject, JsonValue } from "#/types.ts"
 
 /** @public */
 export const JsonObjectUtils = {
