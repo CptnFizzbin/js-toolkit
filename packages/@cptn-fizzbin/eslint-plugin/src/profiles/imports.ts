@@ -1,8 +1,9 @@
-import type { ConfigObject } from "@eslint/core"
+import { defineConfig } from "eslint/config"
 import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript"
 import { importX } from "eslint-plugin-import-x"
 
-import { resolvePathAliases } from "../utils/projectDetection.ts"
+import { createProfileFactory } from "../utils/profileFactory.ts"
+import { resolvePathAliases } from "./pathAliases.lib.ts"
 
 /** Escapes a string for literal use inside a regular expression. */
 function escapeRegExp(value: string): string {
@@ -10,22 +11,24 @@ function escapeRegExp(value: string): string {
 }
 
 /**
- * Builds the `imports` config, treating the `#`-prefixed `imports` aliases of the
- * nearest `package.json` (and `tsconfig.json` `paths`) as internal modules.
- * @param cwd - Directory to start searching for `package.json` from.
+ * Profile factory for the `imports` config: `eslint-plugin-import-x` (with the
+ * TypeScript resolver) for import ordering, cycle detection and import hygiene.
+ * The `#`-prefixed `imports` aliases of the nearest `package.json` (and
+ * `tsconfig.json` `paths`) are treated as internal modules.
+ * `cwd` is the directory to start searching for `package.json` from.
  * @internal
  */
-export function createImportsConfig(cwd: string = process.cwd()): readonly ConfigObject[] {
-  const prefixes = Object.keys(resolvePathAliases(cwd, { warn: false }))
+export const imports = createProfileFactory(() => {
+  const prefixes = Object.keys(resolvePathAliases({ warn: false }))
   const internalRegex = prefixes.length > 0
     ? `^(${prefixes.map((prefix) => escapeRegExp(prefix)).join("|")})(/|$)`
     : undefined
 
-  return [
+  return defineConfig(
     importX.flatConfigs.recommended,
     importX.flatConfigs.typescript,
     {
-      name: "@cptn-fizzbin/eslint-plugin/imports",
+      name: "cptn-fizzbin/imports",
       settings: {
         "import-x/resolver-next": [createTypeScriptImportResolver()],
         ...(internalRegex && { "import-x/internal-regex": internalRegex }),
@@ -63,15 +66,5 @@ export function createImportsConfig(cwd: string = process.cwd()): readonly Confi
         ],
       },
     },
-  ]
-}
-
-/**
- * A flat config for import linting and file naming conventions.
- * Enables `eslint-plugin-import-x` (with TypeScript resolver) and
- * `eslint-plugin-check-file` filename naming rules. Path aliases (`#`-prefixed
- * `imports` in `package.json`) are treated as internal imports.
- * Spread this into your `eslint.config.ts` alongside `recommended` and `typescript`.
- * @public
- */
-export const imports: readonly ConfigObject[] = createImportsConfig(process.cwd())
+  )
+})

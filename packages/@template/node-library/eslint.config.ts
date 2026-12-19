@@ -1,9 +1,6 @@
 import toolkit from "@cptn-fizzbin/eslint-plugin"
+import { defineConfig } from "eslint/config"
 
-export default [
-  ...toolkit.recommended,
-  ...toolkit.typescript,
-  ...toolkit.imports,
-  ...toolkit.pathAliases,
-  ...toolkit.codeStyle,
-]
+export default defineConfig(
+  ...toolkit.configs.recommended,
+)

@@ -1,6 +1,7 @@
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
 import json from "@eslint/json"
 import type { Linter } from "eslint"
+import { defineConfig } from "eslint/config"
 
 // The toolkit presets target JS/TS; keep them off the JSON files
 const scripts = (configs: readonly Linter.Config[]): Linter.Config[] =>
@@ -10,11 +11,8 @@ const scripts = (configs: readonly Linter.Config[]): Linter.Config[] =>
       ? config
       : { ...config, files: config.files ?? ["**/*.{js,mjs,cjs,ts,mts,cts}"] })
 
-const config: Linter.Config[] = [
-  ...scripts(fizzbin.recommended),
-  ...scripts(fizzbin.typescript),
-  ...scripts(fizzbin.imports),
-  ...scripts(fizzbin.codeStyle),
+export default defineConfig(
+  ...scripts(fizzbin.configs.recommended),
   {
     files: ["**/*.json"],
     ...json.configs.recommended,
@@ -23,6 +21,4 @@ const config: Linter.Config[] = [
       allowTrailingCommas: true,
     },
   },
-]
-
-export default config
+)

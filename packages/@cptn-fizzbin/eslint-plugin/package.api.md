@@ -7,29 +7,21 @@
 import { ConfigObject } from '@eslint/core';
 import { ESLint } from 'eslint';
 
-// @public
-export const browser: readonly ConfigObject[];
+// @public (undocumented)
+interface EsmProfileOptions {
+    // Warning: (ae-forgotten-export) The symbol "ModuleType" needs to be exported by the entry point index.d.mts
+    moduleType?: ModuleType;
+}
 
-// @public
-export const codeStyle: readonly ConfigObject[];
-
-// @public
-export function createRecommendedConfig(moduleType?: ModuleType): readonly ConfigObject[];
-
-// @public
-export function detectModuleType(cwd?: string): ModuleType;
-
-// @public
-export function detectPathAliases(cwd?: string): boolean;
-
-// @public
-export function detectPrettier(cwd?: string): boolean;
-
-// @public
-export function detectReact(cwd?: string): boolean;
-
-// @public
-export function detectTypescript(cwd?: string): boolean;
+// @public (undocumented)
+interface FilenamesProfileOptions {
+    // (undocumented)
+    filenameConventions: {
+        [pattern: string]: "CAMEL_CASE" | "PASCAL_CASE" | "SNAKE_CASE" | "KEBAB_CASE" | "SCREAMING_SNAKE_CASE" | "FLAT_CASE" | string;
+    };
+    // (undocumented)
+    ignore: string[];
+}
 
 // @public (undocumented)
 const fizzbin: FizzbinEslintPlugin;
@@ -37,40 +29,47 @@ export default fizzbin;
 
 // @public
 export interface FizzbinEslintPlugin {
-    browser: readonly ConfigObject[];
-    codeStyle: readonly ConfigObject[];
-    imports: readonly ConfigObject[];
-    node: readonly ConfigObject[];
-    pathAliases: readonly ConfigObject[];
+    // (undocumented)
+    configs: {
+        recommended: readonly ConfigObject[];
+        base: readonly ConfigObject[];
+        esm: readonly ConfigObject[];
+        filenames: readonly ConfigObject[];
+        browser: readonly ConfigObject[];
+        codeStyle: readonly ConfigObject[];
+        imports: readonly ConfigObject[];
+        node: readonly ConfigObject[];
+        pathAliases: readonly ConfigObject[];
+        react: readonly ConfigObject[];
+        typescript: readonly ConfigObject[];
+    };
+    // (undocumented)
+    customize: (opts: RecommendedConfigOptions) => readonly ConfigObject[];
     plugin: ESLint.Plugin;
-    react: readonly ConfigObject[];
-    recommended: readonly ConfigObject[];
-    typescript: readonly ConfigObject[];
 }
 
-// @public
-export const imports: readonly ConfigObject[];
+// @public (undocumented)
+type ModuleType = "commonjs" | "module";
 
 // @public (undocumented)
-export type ModuleType = "commonjs" | "module";
+type ProfileOptions<TExtra extends object = never> = boolean | ({
+    enabled?: boolean;
+} & Partial<TExtra>);
 
 // @public
-export const node: readonly ConfigObject[];
-
-// @public
-export const pathAliases: readonly ConfigObject[];
-
-// @public
-export const plugin: ESLint.Plugin;
-
-// @public
-export const react: readonly ConfigObject[];
-
-// @public
-export const recommended: readonly ConfigObject[];
-
-// @public
-export const typescript: readonly ConfigObject[];
+export interface RecommendedConfigOptions {
+    // Warning: (ae-forgotten-export) The symbol "ProfileOptions" needs to be exported by the entry point index.d.mts
+    base?: ProfileOptions;
+    codeStyle?: ProfileOptions;
+    // Warning: (ae-forgotten-export) The symbol "EsmProfileOptions" needs to be exported by the entry point index.d.mts
+    esm?: ProfileOptions<EsmProfileOptions>;
+    // Warning: (ae-forgotten-export) The symbol "FilenamesProfileOptions" needs to be exported by the entry point index.d.mts
+    filenames?: ProfileOptions<FilenamesProfileOptions>;
+    imports?: ProfileOptions;
+    pathAliases?: ProfileOptions;
+    react?: ProfileOptions;
+    typescript?: ProfileOptions;
+}
 
 // (No @packageDocumentation comment for this package)
 
