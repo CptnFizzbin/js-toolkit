@@ -13,41 +13,62 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: Build, lint & test
+  # Works out which packages a pull request touches (plus their dependents). Pushes to
+  # main always plan every package.
+  plan:
+    name: Plan
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      changed: ${{ steps.plan.outputs.changed }}
+      build: ${{ steps.plan.outputs.build }}
+      hasChanged: ${{ steps.plan.outputs.hasChanged }}
+      hasTests: ${{ steps.plan.outputs.hasTests }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: ./.github/actions/setup
-      # Build first: api-report checks and some lint rules need dist output.
-      - name: Build all packages
-        run: yarn foreach:all run build
-      - name: Lint all packages (root checks, tsc, eslint, api-reports)
-        run: yarn all:lint
-      - name: Verify packages can be packed
-        run: yarn all:pack
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+        run: node scripts/ci/plan.mjs
 
-  matrix:
-    name: Compute test matrix
+  check:
+    name: Build, lint & pack
+    needs: plan
     runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.matrix.outputs.matrix }}
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - id: matrix
-        run: node scripts/ci/test-matrix.mjs
+      - uses: ./.github/actions/setup
+      - name: Check workspace packages
+        run: yarn root:lint
+      # Build first: api-report checks and some lint rules need dist output.
+      - name: Build changed packages and their dependencies
+        if: needs.plan.outputs.hasChanged == 'true'
+        run: |
+          flags=$(echo '${{ needs.plan.outputs.build }}' | jq -r '.[] | "--include " + .')
+          yarn workspaces foreach -Apt $flags run build
+      - name: Lint changed packages (tsc, eslint, api-reports)
+        if: needs.plan.outputs.hasChanged == 'true'
+        run: |
+          flags=$(echo '${{ needs.plan.outputs.changed }}' | jq -r '.[] | "--include " + .')
+          yarn workspaces foreach -Ap $flags run lint
+      - name: Verify changed packages can be packed
+        if: needs.plan.outputs.hasChanged == 'true'
+        run: |
+          flags=$(echo '${{ needs.plan.outputs.changed }}' | jq -r '.[] | "--include " + .')
+          yarn workspaces foreach -Ap --no-private $flags pack
 
   test:
     name: ${{ matrix.label }}
-    needs: matrix
+    needs: plan
+    if: needs.plan.outputs.hasTests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
