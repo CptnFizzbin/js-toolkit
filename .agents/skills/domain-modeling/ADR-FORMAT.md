@@ -1,9 +1,9 @@
 # ADR Format
 
-ADRs live in `../../../docs/adr` and use sequential numbering:
+ADRs live in `docs/adr/` and use sequential numbering:
 `0001-slug.md`, `0002-slug.md`, etc.
 
-Create the `../../../docs/adr` directory lazily: only when the first ADR is
+Create the `docs/adr/` directory lazily: only when the first ADR is
 needed.
 
 ## Template
@@ -36,7 +36,7 @@ ADR that fails the bar below.
 
 ## Numbering
 
-Scan `../../../docs/adr` for the highest existing number and increment by
+Scan `docs/adr/` for the highest existing number and increment by
 one.
 
 ## When to offer an ADR
