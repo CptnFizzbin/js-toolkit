@@ -2,7 +2,7 @@ import type { ConfigObject } from "@eslint/core"
 import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript"
 import { importX } from "eslint-plugin-import-x"
 
-import { resolvePathAliases } from "#src/utils/projectDetection.ts"
+import { resolvePathAliases } from "../utils/projectDetection.ts"
 
 /** Escapes a string for literal use inside a regular expression. */
 function escapeRegExp(value: string): string {

@@ -2,8 +2,8 @@ import type { ConfigObject, Plugin } from "@eslint/core"
 import js from "@eslint/js"
 import checkFile from "eslint-plugin-check-file"
 
-import type { ModuleType } from "#src/utils/projectDetection.ts"
-import { detectModuleType } from "#src/utils/projectDetection.ts"
+import type { ModuleType } from "../utils/projectDetection.ts"
+import { detectModuleType } from "../utils/projectDetection.ts"
 
 /**
  * File pattern that are ESM in this package, based on the package's type field
