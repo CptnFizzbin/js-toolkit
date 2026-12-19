@@ -43,6 +43,7 @@
   },
   "devDependencies": {
     "@cptn-fizzbin/api-reports": "workspace:^",
+    "@cptn-fizzbin/eslint-plugin": "workspace:^",
     "@cptn-fizzbin/nexus-di": "workspace:^",
     "@microsoft/api-extractor": "^7.60.1",
     "@types/express": "^5.0.6",

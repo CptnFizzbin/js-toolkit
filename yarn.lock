@@ -428,6 +428,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@cptn-fizzbin/api-reports@workspace:packages/@cptn-fizzbin/api-reports"
   dependencies:
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@eslint/json": "npm:^2.1.1"
     eslint: "npm:^9.39.5"
     npm-run-all2: "npm:^9.0.4"
@@ -439,6 +440,7 @@ __metadata:
   resolution: "@cptn-fizzbin/appctl@workspace:packages/@cptn-fizzbin/appctl"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@types/node": "npm:^26.6.6"
     eslint: "npm:^9.39.5"
@@ -457,6 +459,7 @@ __metadata:
   resolution: "@cptn-fizzbin/configly@workspace:packages/@cptn-fizzbin/configly"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@standard-schema/spec": "npm:^1.1.0"
@@ -480,6 +483,7 @@ __metadata:
   resolution: "@cptn-fizzbin/dialog-ctrl@workspace:packages/@cptn-fizzbin/dialog-ctrl"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
@@ -508,6 +512,7 @@ __metadata:
   resolution: "@cptn-fizzbin/errors@workspace:packages/@cptn-fizzbin/errors"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     eslint: "npm:^9.39.5"
     npm-run-all2: "npm:^9.0.4"
@@ -598,6 +603,7 @@ __metadata:
   resolution: "@cptn-fizzbin/json@workspace:packages/@cptn-fizzbin/json"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     eslint: "npm:^9.39.5"
     npm-run-all2: "npm:^9.0.4"
@@ -615,6 +621,7 @@ __metadata:
   resolution: "@cptn-fizzbin/nexus-di-express@workspace:packages/@cptn-fizzbin/nexus-di-express"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/nexus-di": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@types/express": "npm:^5.0.6"
@@ -639,6 +646,7 @@ __metadata:
   resolution: "@cptn-fizzbin/nexus-di@workspace:packages/@cptn-fizzbin/nexus-di"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     eslint: "npm:^9.39.5"
     npm-run-all2: "npm:^9.0.4"
@@ -656,6 +664,7 @@ __metadata:
   resolution: "@cptn-fizzbin/tasker@workspace:packages/@cptn-fizzbin/tasker"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@faker-js/faker": "npm:^10.6.0"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@types/node": "npm:^26.6.6"
@@ -683,6 +692,7 @@ __metadata:
   resolution: "@cptn-fizzbin/vcr@workspace:packages/@cptn-fizzbin/vcr"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@types/node": "npm:^26.6.6"
@@ -1834,6 +1844,7 @@ __metadata:
   resolution: "@template/browser-library@workspace:packages/@template/browser-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     eslint: "npm:^9.39.5"
     npm-run-all2: "npm:^9.0.4"
@@ -1851,6 +1862,7 @@ __metadata:
   resolution: "@template/common-library@workspace:packages/@template/common-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     eslint: "npm:^9.39.5"
     npm-run-all2: "npm:^9.0.4"
@@ -1868,6 +1880,7 @@ __metadata:
   resolution: "@template/node-library@workspace:packages/@template/node-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@types/node": "npm:^26.6.6"
     eslint: "npm:^9.39.5"
@@ -1886,6 +1899,7 @@ __metadata:
   resolution: "@template/react-library@workspace:packages/@template/react-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.60.1"
     "@vitejs/plugin-react": "npm:^6.3.0"
     eslint: "npm:^9.39.5"
