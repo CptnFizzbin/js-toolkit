@@ -145,12 +145,12 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          IS_RELEASE_PR: ${{ github.head_ref == 'changeset-release/main' && github.event.pull_request.head.repo.full_name == github.repository }}
+          IS_RELEASE_PR: ${{ github.head_ref == 'release' && github.event.pull_request.head.repo.full_name == github.repository }}
         run: node scripts/ci/check-versions.mjs
 
   changeset:
     name: Changeset
-    if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+    if: github.event_name == 'pull_request' && github.head_ref != 'release'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

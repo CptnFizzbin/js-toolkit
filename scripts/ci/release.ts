@@ -1,5 +1,3 @@
-#!/usr/bin/env vite-node
-
 import { execSync } from "node:child_process"
 import { access } from "node:fs/promises"
 import { resolve } from "node:path"

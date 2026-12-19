@@ -42,7 +42,7 @@
     "api-report:check": "api-extractor run",
     "api-report:fix": "yarn build:api-report",
     "clean": "rimraf dist types node_modules/.tmp",
-    "changeset": "yarn --cwd ../../.. changeset"
+    "changeset": "yarn root:changeset"
   },
   "dependencies": {
     "@dword-design/eslint-plugin-import-alias": "^8.1.8",

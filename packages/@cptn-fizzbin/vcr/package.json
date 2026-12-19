@@ -29,6 +29,9 @@
     "build": "yarn clean && tsdown",
     "fix": "npm-run-all -lsn '*:fix'",
     "lint": "npm-run-all -lsn '*:lint'",
+    "test": "vitest",
+    "test:watch": "yarn test --watch",
+    "test:ui": "yarn test --ui",
     "tsc": "tsc -b",
     "tsc:fix": "yarn tsc",
     "tsc:lint": "yarn tsc",
@@ -39,9 +42,7 @@
     "api-report:check": "api-extractor run",
     "api-report:fix": "yarn build:api-report",
     "clean": "rimraf dist types node_modules/.tmp",
-    "test": "vitest",
-    "test:watch": "yarn test --watch",
-    "test:ui": "yarn test --ui"
+    "changeset": "yarn root:changeset"
   },
   "dependencies": {
     "@cptn-fizzbin/json": "workspace:^"

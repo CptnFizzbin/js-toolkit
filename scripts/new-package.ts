@@ -1,5 +1,3 @@
-#!/usr/bin/env tsx
-
 import { execSync } from "node:child_process"
 import type { Dirent } from "node:fs"
 import { access, cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises"
@@ -33,7 +31,11 @@ function exec(cmd: string): void {
   execSync(cmd, { cwd: WORKSPACE_ROOT, stdio: "inherit" })
 }
 
-function validatePackageName(name: string): string | undefined {
+function validatePackageName(name: undefined | string): undefined | string {
+  if (!name) {
+    return "Package name is required"
+  }
+
   if (!name.startsWith(SCOPE)) {
     return `Package name must start with "${SCOPE}"`
   }

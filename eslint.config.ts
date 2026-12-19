@@ -1,14 +1,18 @@
+import { defineConfig, globalIgnores } from "eslint/config"
+
 import toolkit from "@cptn-fizzbin/eslint-plugin"
-import { defineConfig } from "eslint/config"
 
 export default defineConfig(
+  globalIgnores([
+    "packages/**", // Packages are linted by their own eslint.config.ts
+  ]),
   ...toolkit.configs.recommended,
-  // Packages are linted by their own eslint.config.ts
-  { ignores: ["packages/**"] },
+  ...toolkit.configs.node,
   {
-    files: ["scripts/**/*.ts"],
+    files: ["scripts/**"],
     rules: {
       "no-console": "off",
+      "n/no-process-exit": "off",
       "check-file/filename-naming-convention": [
         "error",
         {
