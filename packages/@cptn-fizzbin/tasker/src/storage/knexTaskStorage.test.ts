@@ -2,7 +2,8 @@ import { faker } from "@faker-js/faker"
 import type { Knex } from "knex"
 import { describe, expect, it, vi } from "vitest"
 
-import { TaskerNothingToClaimError } from "../errors/nothingToClaimError.ts"
+import { TaskerNothingToClaimError } from "#/errors/nothingToClaimError.ts"
+
 import { KnexTaskStorage } from "./knexTaskStorage.ts"
 /**
  * Minimal stand-in for a knex query builder. Only implements the chain of

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 
-import type { JsonValue } from "../types.ts"
+import type { JsonValue } from "#/types.ts"
+
 import { deepMap } from "./deepMap.ts"
 
 describe.concurrent("deepMap", () => {

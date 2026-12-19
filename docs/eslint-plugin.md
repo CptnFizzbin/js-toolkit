@@ -64,7 +64,8 @@ export default [
 ones you want into your config array; later entries win, so put your own
 overrides last. Nothing is auto-selected for you.
 
-**Project detection.** `recommended` (module type) and `pathAliases` read the
+**Project detection.** `recommended` (module type), `imports` and `pathAliases` (the latter two read path
+aliases) read the
 nearest `package.json` above `process.cwd()` (and the `tsconfig.json` beside it)
 when loaded. Run ESLint from the package directory so detection sees the right
 project. The `detect*` helpers are exported for deciding what to include.
@@ -98,7 +99,7 @@ only when `"type": "module"`; never `.cjs`/`.cts`.
 |--------|---------|
 | `recommended` | Ignores `dist`, `types`, `node_modules`; `@eslint/js` recommended; camelCase TS filenames; `eqeqeq`, `no-console`, `no-eval`, `no-shadow`, `max-depth` 4, `max-classes-per-file` 1, `default-case`, ESM globals ban |
 | `typescript` | typescript-eslint recommended, type-aware via `projectService`, consistent type imports/exports, exhaustive switches, `_`-prefixed unused vars allowed, `@cptn-fizzbin/no-as-unknown-as` |
-| `imports` | import-x with TS resolver; ordered/alphabetized groups, no cycles, no duplicates, required file extensions |
+| `imports` | import-x with TS resolver; ordered/alphabetized groups (`#`-prefixed aliases from `package.json` `imports` are treated as internal), no cycles, no duplicates, required file extensions |
 | `pathAliases` | `@dword-design/import-alias/prefer-alias` using aliases from `package.json` `imports` / `tsconfig` `paths`; only include when the project defines aliases |
 | `codeStyle` | `@stylistic`: 2 spaces, double quotes, no semicolons, 1tbs; skip when using Prettier |
 | `react` | react + react-hooks recommended, React 19 JSX transform |

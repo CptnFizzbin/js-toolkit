@@ -4,5 +4,6 @@ export default [
   ...toolkit.recommended,
   ...toolkit.typescript,
   ...toolkit.imports,
+  ...toolkit.pathAliases,
   ...toolkit.codeStyle,
 ]
