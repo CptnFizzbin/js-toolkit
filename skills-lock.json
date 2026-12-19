@@ -1,30 +1,24 @@
 {
   "skills": {
     "changesets": {
-      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "commit": "85e3a3919d9e0ec7f7302a5143ec4b3e66f5f6ad",
       "computedHash": "8cecb5f2fd1002f2888ad090425bc20c1dc64b1c9b7a7dd5de4470888b54b07e",
-      "installMode": "copy",
-      "ref": "claude/exciting-darwin-g53wok",
       "skillPath": "skills/changesets/SKILL.md",
-      "source": "CptnFizzbin/agent-skills",
+      "source": "oakoss/agent-skills",
       "sourceType": "github"
     },
     "code-review": {
-      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
-      "computedHash": "b67b13fcf57b0ed24f7c7dab96552497a1220f30e48a320272249d04106d965a",
-      "installMode": "copy",
-      "ref": "claude/exciting-darwin-g53wok",
-      "skillPath": "skills/code-review/SKILL.md",
-      "source": "CptnFizzbin/agent-skills",
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "domain-modeling": {
-      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
-      "computedHash": "daaff549da4c137fd7038f21e8851a2ccfa5d269b53c80d2c9f8b7209bf4db27",
-      "installMode": "copy",
-      "ref": "claude/exciting-darwin-g53wok",
-      "skillPath": "skills/domain-modeling/SKILL.md",
-      "source": "CptnFizzbin/agent-skills",
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "0309daaa3e5520b6a1d9c8496bb20284c478748148910730294311ee5690e364",
+      "skillPath": "skills/engineering/domain-modeling/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "fallow": {
@@ -42,39 +36,31 @@
       "sourceType": "github"
     },
     "grill-me": {
-      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
       "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
-      "installMode": "copy",
-      "ref": "claude/exciting-darwin-g53wok",
-      "skillPath": "skills/grill-me/SKILL.md",
-      "source": "CptnFizzbin/agent-skills",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "grill-with-docs": {
-      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
       "computedHash": "02e258f41d210f9b2e7cce9faf62b3c59e8fcebe5d2736369c3cd07d471324f8",
-      "installMode": "copy",
-      "ref": "claude/exciting-darwin-g53wok",
-      "skillPath": "skills/grill-with-docs/SKILL.md",
-      "source": "CptnFizzbin/agent-skills",
+      "skillPath": "skills/engineering/grill-with-docs/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "grilling": {
-      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
-      "computedHash": "485451958784497cd4c4dbea13cb5bbb579da58fac0d0e45f3bcb310fab68ac7",
-      "installMode": "copy",
-      "ref": "claude/exciting-darwin-g53wok",
-      "skillPath": "skills/grilling/SKILL.md",
-      "source": "CptnFizzbin/agent-skills",
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
+      "computedHash": "2ec305e94fd9cc7fb73af2d068c70ab9afe7f9a90d5a0dfb982b00a8f8f350a3",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     },
     "handoff": {
-      "commit": "8fc78d7127bae458d672fe795533703b9164846c",
+      "commit": "9169c92c5e536f285f006f878095963b4afc675e",
       "computedHash": "1b0bcb3a4fc86b2fd3ced50146d519ae7a244097b56c9ae5c806e81654fddafb",
-      "installMode": "copy",
-      "ref": "claude/exciting-darwin-g53wok",
-      "skillPath": "skills/handoff/SKILL.md",
-      "source": "CptnFizzbin/agent-skills",
+      "skillPath": "skills/productivity/handoff/SKILL.md",
+      "source": "mattpocock/skills",
       "sourceType": "github"
     }
   },
