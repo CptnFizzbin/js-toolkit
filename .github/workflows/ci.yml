@@ -84,6 +84,25 @@ jobs:
       - name: Test ${{ matrix.package }}
         run: yarn workspace ${{ matrix.package }} run test --run
 
+  # Versions change only in the release PR, and that PR must fast-forward from main.
+  version-rules:
+    name: Version rules
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Fetch main
+        run: git fetch origin main
+      - name: Check version rules
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IS_RELEASE_PR: ${{ github.head_ref == 'changeset-release/main' && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: node scripts/ci/check-versions.mjs
+
   changeset:
     name: Changeset present
     if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'

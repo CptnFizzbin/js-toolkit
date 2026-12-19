@@ -1,13 +1,13 @@
 name: Version
 
-# When changesets land on main, open (or update) a single PR that bumps versions and
-# changelogs for every affected package. Merging that PR changes package.json files on main,
-# which triggers the Release workflow.
+# Keeps a single PR open that bumps versions and changelogs for every package with pending
+# changesets. This is the only way versions change (see the "Version rules" CI check).
+# It runs on every push to main, not just when changesets change, so the PR branch is always
+# regenerated on top of the latest main and stays a fast-forward of it.
+# Merging that PR changes package.json files on main, which triggers the Release workflow.
 on:
   push:
     branches: [main]
-    paths:
-      - ".changeset/*.md"
 
 concurrency:
   group: version
