@@ -158,7 +158,7 @@ export const DialogCtrlProvider: FC<PropsWithChildren<DialogCtrlConfig>> = ({
     manager.configure({ history, onDialogOpened, onDialogClosed, onAllDialogsClosed })
   }, [manager, history, onDialogOpened, onDialogClosed, onAllDialogsClosed])
 
-  return <DialogManagerContext value={manager}>{children}</DialogManagerContext>
+  return <DialogManagerContext.Provider value={manager}>{children}</DialogManagerContext.Provider>
 }
 
 /**
