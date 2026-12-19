@@ -2,7 +2,10 @@ import toolkit from "@cptn-fizzbin/eslint-plugin"
 import type { Linter } from "eslint"
 
 const config: Linter.Config[] = [
-  ...toolkit.configFactory(),
+  ...toolkit.recommended,
+  ...toolkit.typescript,
+  ...toolkit.imports,
+  ...toolkit.codeStyle,
 ]
 
 export default config

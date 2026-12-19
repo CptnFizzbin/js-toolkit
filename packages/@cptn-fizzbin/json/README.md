@@ -137,3 +137,7 @@ import { JsonObjectUtils } from '@cptn-fizzbin/json';
 
 JsonObjectUtils.dotNotation({ a: { b: 1 } }, 'a.b'); // 1
 ```
+
+## License
+
+Licensed under the [MIT License](LICENSE).

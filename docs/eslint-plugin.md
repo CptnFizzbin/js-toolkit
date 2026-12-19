@@ -1,9 +1,9 @@
 # @cptn-fizzbin/eslint-plugin
 
-Shared ESLint 9 flat-config presets and custom rules. A single `configFactory()` call builds a complete config array,
-auto-detecting TypeScript, React, Prettier, path aliases, and the module type
-from the nearest `package.json`. The individual presets and the custom
-`@cptn-fizzbin/no-as-unknown-as` rule are also exported for manual composition.
+Shared ESLint 9 flat-config presets and custom rules. Each preset is exported
+as a plain flat config array (`fizzbin.recommended`, `fizzbin.typescript`,
+`fizzbin.codeStyle`, ...) that you spread into your `eslint.config.ts`, along
+with the custom `@cptn-fizzbin/no-as-unknown-as` rule.
 
 Source: `packages/@cptn-fizzbin/eslint-plugin`
 
@@ -29,15 +29,25 @@ is required.
 // eslint.config.ts
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
-export default fizzbin.configFactory()
+export default [
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
+  ...fizzbin.imports,
+  ...fizzbin.codeStyle,
+]
 ```
 
-Force a feature and add project overrides:
+Add presets as needed and put project overrides last:
 
 ```ts
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
-export default fizzbin.configFactory({ react: true }, [
+export default [
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
+  ...fizzbin.imports,
+  ...fizzbin.codeStyle,
+  ...fizzbin.react,
   {
     files: ["**/*.test.*"],
     rules: {
@@ -45,18 +55,19 @@ export default fizzbin.configFactory({ react: true }, [
       "max-classes-per-file": "off",
     },
   },
-])
+]
 ```
 
 ## Concepts
 
-**Flat config arrays.** Every preset is a `readonly ConfigObject[]`. The
-factory concatenates them in a fixed order, then appends your `additional`
-configs so they win.
+**Flat config arrays.** Every preset is a `readonly ConfigObject[]`. Spread the
+ones you want into your config array; later entries win, so put your own
+overrides last. Nothing is auto-selected for you.
 
-**Project detection.** Unset flags are resolved by inspecting the nearest
-`package.json` above `process.cwd()` (and the `tsconfig.json` beside it). Run
-ESLint from the package directory so detection sees the right project.
+**Project detection.** `recommended` (module type) and `pathAliases` read the
+nearest `package.json` above `process.cwd()` (and the `tsconfig.json` beside it)
+when loaded. Run ESLint from the package directory so detection sees the right
+project. The `detect*` helpers are exported for deciding what to include.
 
 **ESM-aware globals.** `recommended` bans `__dirname`/`__filename` only in
 files that actually run as ESM: always `.mjs`/`.mts`; plain `.js/.jsx/.ts/.tsx`
@@ -70,10 +81,8 @@ only when `"type": "module"`; never `.cjs`/`.cts`.
 
 | Export | Kind | Description |
 |--------|------|-------------|
-| `default` (`fizzbin`) | `FizzbinEslintPlugin` | `{ configFactory, configs, plugin }` |
-| `configFactory(additional?)` / `configFactory(options, additional?)` | function | Returns a composed `Linter.Config[]` |
-| `ConfigFactoryOptions` | interface | Feature flags (below) |
-| `configs` | object | Individual presets (below) |
+| `default` (`fizzbin`) | `FizzbinEslintPlugin` | `{ recommended, typescript, imports, pathAliases, codeStyle, react, browser, node, plugin }` |
+| `recommended`, `typescript`, `imports`, `pathAliases`, `codeStyle`, `react`, `browser`, `node` | `readonly ConfigObject[]` | Presets (below); also named exports |
 | `plugin` | `ESLint.Plugin` | Custom rules (`no-as-unknown-as`) |
 | `createRecommendedConfig(moduleType?)` | function | `recommended` for an explicit module type |
 | `detectTypescript(cwd?)` | function | `typescript` dep or sibling `tsconfig.json` |
@@ -83,41 +92,36 @@ only when `"type": "module"`; never `.cjs`/`.cts`.
 | `detectModuleType(cwd?)` | function | `"module"` or `"commonjs"` |
 | `ModuleType` | type | `"commonjs" \| "module"` |
 
-### Presets (`configs`)
+### Presets
 
-| Preset | Included by factory | Summary |
-|--------|---------------------|---------|
-| `recommended` | `recommend` (default `true`) | Ignores `dist`, `types`, `node_modules`; `@eslint/js` recommended; camelCase TS filenames; `eqeqeq`, `no-console`, `no-eval`, `no-shadow`, `max-depth` 4, `max-classes-per-file` 1, `default-case`, ESM globals ban |
-| `typescript` | `typescript` (detected) | typescript-eslint recommended, type-aware via `projectService`, consistent type imports/exports, exhaustive switches, `_`-prefixed unused vars allowed, `@cptn-fizzbin/no-as-unknown-as` |
-| `imports` | `imports` (default `true`) | import-x with TS resolver; ordered/alphabetized groups, no cycles, no duplicates, required file extensions |
-| `pathAliases` | `pathAliases` (detected) | `@dword-design/import-alias/prefer-alias` using aliases from `package.json` `imports` / `tsconfig` `paths` |
-| `codestyle` | `codestyle` (on unless Prettier detected) | `@stylistic`: 2 spaces, double quotes, no semicolons, 1tbs |
-| `react` | `react` (detected) | react + react-hooks recommended, React 19 JSX transform |
-| `browser` | never | Browser globals + `projectService` |
-| `node` | never | Node.js globals |
+| Preset | Summary |
+|--------|---------|
+| `recommended` | Ignores `dist`, `types`, `node_modules`; `@eslint/js` recommended; camelCase TS filenames; `eqeqeq`, `no-console`, `no-eval`, `no-shadow`, `max-depth` 4, `max-classes-per-file` 1, `default-case`, ESM globals ban |
+| `typescript` | typescript-eslint recommended, type-aware via `projectService`, consistent type imports/exports, exhaustive switches, `_`-prefixed unused vars allowed, `@cptn-fizzbin/no-as-unknown-as` |
+| `imports` | import-x with TS resolver; ordered/alphabetized groups, no cycles, no duplicates, required file extensions |
+| `pathAliases` | `@dword-design/import-alias/prefer-alias` using aliases from `package.json` `imports` / `tsconfig` `paths`; only include when the project defines aliases |
+| `codeStyle` | `@stylistic`: 2 spaces, double quotes, no semicolons, 1tbs; skip when using Prettier |
+| `react` | react + react-hooks recommended, React 19 JSX transform |
+| `browser` | Browser globals + `projectService` |
+| `node` | Node.js globals |
 
 ## Configuration
 
-| Option | Type | Default |
-|--------|------|---------|
-| `recommend` | `boolean` | `true` |
-| `typescript` | `boolean` | auto-detected |
-| `imports` | `boolean` | `true` |
-| `pathAliases` | `boolean` | auto-detected |
-| `codestyle` | `boolean` | `true` unless Prettier is detected |
-| `react` | `boolean` | auto-detected |
-| `moduleType` | `"commonjs" \| "module"` | auto-detected |
+There are no options. To change a preset, add a config after it, or call
+`createRecommendedConfig(moduleType)` instead of spreading `recommended` to
+force the module type.
 
 Scope `browser` and `node` to file globs yourself. Each is a one-element array:
 
 ```ts
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
-const [browser] = fizzbin.configs.browser
-const [node] = fizzbin.configs.node
+const [browser] = fizzbin.browser
+const [node] = fizzbin.node
 
 export default [
-  ...fizzbin.configFactory(),
+  ...fizzbin.recommended,
+  ...fizzbin.typescript,
   { ...browser, files: ["src/client/**"] },
   { ...node, files: ["src/server/**", "*.config.ts"] },
 ]
@@ -133,5 +137,5 @@ so each linted TypeScript file must be part of a `tsconfig.json`.
 ## Testing
 
 The package has no unit tests yet. Its own `eslint.config.ts` uses
-`configFactory()`, and every workspace in the repo lints with it, so
+the presets, and every workspace in the repo lints with it, so
 `yarn eslint` (per package) or `yarn lint` (root) exercises the presets.

@@ -8,7 +8,7 @@
     "directory": "packages/@cptn-fizzbin/api-reports"
   },
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "publishConfig": {
     "access": "public",
     "exports": {

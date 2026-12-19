@@ -185,3 +185,6 @@ Calling `wrap`/`wrapAsync`/`wrapGenerator`/`wrapAsyncGenerator` more than once
 with the same `key` within a single cassette is supported: each call reads or
 writes the next value in that key's recorded sequence, in call order.
 
+## License
+
+Licensed under [MPL 2.0](LICENSE). You can use this library in closed-source products, but if you distribute modified versions of its files, you must make the source of those files available under the MPL. Please consider sending improvements back as a pull request!

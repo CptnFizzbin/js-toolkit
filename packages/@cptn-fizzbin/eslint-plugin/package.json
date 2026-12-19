@@ -11,7 +11,7 @@
     "url": "https://github.com/CptnFizzbin/js-toolkit",
     "directory": "packages/@cptn-fizzbin/eslint-plugin"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

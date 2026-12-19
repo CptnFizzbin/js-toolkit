@@ -132,7 +132,8 @@ async function scaffoldPackage(type: string, name: string): Promise<string> {
   if (apiReportContents) {
     await writeFile(
       apiReportFile,
-      apiReportContents.replace(`@template/${type}-library`, name))
+      apiReportContents.replace(`@template/${type}-library`, name),
+    )
   }
 
   return targetDir

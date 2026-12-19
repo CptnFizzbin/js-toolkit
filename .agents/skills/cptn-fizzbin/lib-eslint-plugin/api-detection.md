@@ -1,5 +1,9 @@
 # Project detection
 
+The presets do not auto-select themselves; these helpers are exported so you can
+decide what to include programmatically. `recommended` and `pathAliases` also
+read the project at `process.cwd()` when loaded.
+
 All detectors take an optional `cwd` (default `process.cwd()`) and walk up to
 the nearest `package.json`; `tsconfig.json` and `.prettierrc*` are looked up
 beside it.
@@ -18,8 +22,8 @@ and only `**/*.{mjs,mts}` for `"commonjs"`.
 
 ## Exports
 
-Default export `fizzbin` = `{ configFactory, configs, plugin }`. Named:
-`configFactory`, `configs`, `plugin`, `createRecommendedConfig`,
-`detectModuleType`, `detectPathAliases`, `detectPrettier`, `detectReact`,
-`detectTypescript`; types `ConfigFactoryOptions`, `ModuleType`,
-`FizzbinEslintPlugin`.
+Default export `fizzbin` = `{ recommended, typescript, imports, pathAliases,
+codeStyle, react, browser, node, plugin }`. Named: the same presets and
+`plugin`, plus `createRecommendedConfig`, `detectModuleType`,
+`detectPathAliases`, `detectPrettier`, `detectReact`, `detectTypescript`; types
+`ModuleType`, `FizzbinEslintPlugin`.
