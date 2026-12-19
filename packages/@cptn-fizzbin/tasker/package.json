@@ -45,24 +45,24 @@
     "changeset": "yarn root:changeset"
   },
   "dependencies": {
-    "cron-parser": "^5.10.6",
+    "cron-parser": "^5.10.7",
     "date-fns": "^4.4.0"
   },
   "devDependencies": {
     "@cptn-fizzbin/api-reports": "workspace:^",
     "@cptn-fizzbin/eslint-plugin": "workspace:^",
     "@faker-js/faker": "^10.6.0",
-    "@microsoft/api-extractor": "^7.60.1",
-    "@types/node": "^26.6.6",
+    "@microsoft/api-extractor": "^7.61.1",
+    "@types/node": "^26.6.12",
     "eslint": "^9.39.5",
     "knex": "^3.3.0",
-    "npm-run-all2": "^9.0.4",
-    "rimraf": "^6.1.4",
-    "tsdown": "^0.23.7",
+    "npm-run-all2": "^9.1.0",
+    "rimraf": "^6.1.5",
+    "tsdown": "^0.23.11",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-7": "npm:typescript@^7.0.0",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "typescript-7": "npm:typescript@^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "knex": "^3.3.0"
