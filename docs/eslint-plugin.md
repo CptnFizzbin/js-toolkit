@@ -64,7 +64,8 @@ export default [
 ones you want into your config array; later entries win, so put your own
 overrides last. Nothing is auto-selected for you.
 
-**Project detection.** `recommended` (module type) and `pathAliases` read the
+**Project detection.** `recommended` (module type), `imports` and `pathAliases` (the latter two read path
+aliases) read the
 nearest `package.json` above `process.cwd()` (and the `tsconfig.json` beside it)
 when loaded. Run ESLint from the package directory so detection sees the right
 project. The `detect*` helpers are exported for deciding what to include.

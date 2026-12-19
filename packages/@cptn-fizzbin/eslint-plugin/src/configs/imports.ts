@@ -11,8 +11,7 @@ function escapeRegExp(value: string): string {
 
 /**
  * Builds the `imports` config, treating the `#`-prefixed `imports` aliases of the
- * nearest `package.json` (and `tsconfig.json` `paths`) as internal modules:
- * they are classified as `internal` by `import-x` and ordered with that group.
+ * nearest `package.json` (and `tsconfig.json` `paths`) as internal modules.
  * @param cwd - Directory to start searching for `package.json` from.
  * @internal
  */
@@ -71,8 +70,7 @@ export function createImportsConfig(cwd: string = process.cwd()): readonly Confi
  * A flat config for import linting and file naming conventions.
  * Enables `eslint-plugin-import-x` (with TypeScript resolver) and
  * `eslint-plugin-check-file` filename naming rules. Path aliases (`#`-prefixed
- * `imports` in `package.json`) of the project at `process.cwd()` are treated as
- * internal imports when this module is loaded.
+ * `imports` in `package.json`) are treated as internal imports.
  * Spread this into your `eslint.config.ts` alongside `recommended` and `typescript`.
  * @public
  */
