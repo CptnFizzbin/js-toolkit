@@ -56,8 +56,8 @@
   },
   "devDependencies": {
     "@cptn-fizzbin/eslint-plugin": "workspace:^",
-    "@eslint/json": "^2.1.1",
+    "@eslint/json": "^2.1.2",
     "eslint": "^9.39.5",
-    "npm-run-all2": "^9.0.4"
+    "npm-run-all2": "^9.1.0"
   }
 }
