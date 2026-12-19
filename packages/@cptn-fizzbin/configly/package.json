@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/configly",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "YAML configuration loader and validator",
   "repository": {
     "type": "git",
