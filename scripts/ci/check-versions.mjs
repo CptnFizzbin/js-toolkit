@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Enforces the release rules on a pull request:
 //
 //   1. Package versions may only change in the release PR (the one the Version workflow
@@ -42,9 +41,9 @@ for (const file of changed) {
 
 if (versionChanges.length > 0 && !isRelease) {
   errors.push(
-    "Package versions can only be changed by the release PR (branch changeset-release/main), " +
-      "which the Version workflow opens from pending changesets. Add a changeset instead:\n  " +
-      versionChanges.join("\n  "),
+    "Package versions can only be changed by the release PR (branch changeset-release/main), "
+    + "which the Version workflow opens from pending changesets. Add a changeset instead:\n  "
+    + versionChanges.join("\n  "),
   )
 }
 if (isRelease && versionChanges.length === 0) {
@@ -57,8 +56,8 @@ if (isRelease) {
     git("merge-base", "--is-ancestor", MAIN_REF, HEAD_SHA)
   } catch {
     errors.push(
-      `The release PR is not a fast-forward of ${MAIN_REF}: main has commits the branch lacks. ` +
-        "The Version workflow regenerates the PR on every push to main; wait for it to update the branch.",
+      `The release PR is not a fast-forward of ${MAIN_REF}: main has commits the branch lacks. `
+      + "The Version workflow regenerates the PR on every push to main; wait for it to update the branch.",
     )
   }
 }

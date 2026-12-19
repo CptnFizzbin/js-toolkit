@@ -1,5 +1,3 @@
-#!/usr/bin/env vite-node
-
 import { writeFile } from "node:fs/promises"
 import { resolve } from "node:path"
 
@@ -38,6 +36,7 @@ const REQUIRED_SCRIPTS: Record<string, string> = {
   "api-report:check": "api-extractor run",
   "api-report:fix": "yarn build:api-report",
   "clean": "rimraf dist",
+  "changeset": "yarn root:changeset",
 }
 
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "peerDependencies"] as const

@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Plans a CI run. Emits (to stdout as JSON, and to $GITHUB_OUTPUT when set):
 //
 //   matrix   test matrix ({ include: [...] }) for the packages that need testing
@@ -81,7 +80,7 @@ if (baseSha) {
   if (!everything) {
     affected = new Set(direct)
     // Add dependents until stable.
-    for (let grew = true; grew; ) {
+    for (let grew = true; grew;) {
       grew = false
       for (const p of packages.values()) {
         if (!affected.has(p.name) && [...p.deps].some((d) => affected.has(d))) {

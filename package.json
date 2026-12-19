@@ -11,7 +11,7 @@
   "scripts": {
     "new": "scripts/new-package.ts",
     "build": "yarn foreach:changed run build",
-    "tsc": "yarn foreach:changed run tsc",
+    "tsc": "yarn root:tsc && yarn foreach:changed run tsc",
     "fix": "yarn root:fix && yarn foreach:changed run fix",
     "lint": "yarn root:lint && yarn foreach:changed run lint",
     "eslint": "yarn foreach:changed run eslint",
@@ -32,10 +32,17 @@
     "ci:release": "vite-node scripts/ci/release.ts",
     "ci:release:all": "scripts/release-all.sh",
     "ci:check-packages": "vite-node scripts/ci/check-packages.ts",
+    "ci:check-packages:lint": "yarn ci:check-packages",
     "ci:check-packages:fix": "yarn ci:check-packages --fix",
     "gitleaks": "scripts/gitleaks.sh",
-    "root:lint": "yarn ci:check-packages",
-    "root:fix": "yarn ci:check-packages:fix",
+    "root:lint": "npm-run-all -lsn 'root:*:lint' 'ci:*:lint'",
+    "root:fix": "npm-run-all -lsn 'root:*:fix' 'ci:*:fix'",
+    "root:tsc": "tsc -b",
+    "root:tsc:lint": "yarn root:tsc",
+    "root:tsc:fix": "yarn root:tsc",
+    "root:eslint": "eslint .",
+    "root:eslint:lint": "yarn root:eslint",
+    "root:eslint:fix": "yarn root:eslint --fix",
     "root:changeset": "changeset"
   },
   "dependencies": {

@@ -334,7 +334,7 @@ For scoped packages on a private registry:
 The automated Version Packages PR can develop merge conflicts when multiple PRs with changesets merge in sequence. The `changesets/action` automatically updates the PR on each push to `main`, resolving most conflicts. If manual intervention is needed:
 
 ```bash
-git checkout changeset-release/main
+git checkout release
 git merge main
 npx @changesets/cli version
 git add .

@@ -41,8 +41,7 @@
     "api-report": "yarn build && api-extractor run",
     "api-report:check": "api-extractor run",
     "api-report:fix": "yarn build:api-report",
-    "clean": "rimraf dist types node_modules/.tmp",
-    "changeset": "yarn --cwd ../../.. changeset"
+    "clean": "rimraf dist types node_modules/.tmp"
   },
   "devDependencies": {
     "@cptn-fizzbin/api-reports": "workspace:^",
