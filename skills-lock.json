@@ -1,5 +1,14 @@
 {
   "skills": {
+    "architecture-review": {
+      "commit": "f1319aa483cb73f08297ccd3063560212ed9cd4b",
+      "computedHash": "f0cc694d2eb2a3ebd50f347522137e2692b562b30ed921299e2c2c454202fc8b",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "skills/architecture-review/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
+      "sourceType": "github"
+    },
     "changesets": {
       "commit": "85e3a3919d9e0ec7f7302a5143ec4b3e66f5f6ad",
       "computedHash": "8cecb5f2fd1002f2888ad090425bc20c1dc64b1c9b7a7dd5de4470888b54b07e",
@@ -12,6 +21,15 @@
       "computedHash": "0754aabfc90c431bd4c6136283c4f950deaec881673747d2e4ea01c5d6081e39",
       "skillPath": "skills/engineering/code-review/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "comment-review": {
+      "commit": "f1319aa483cb73f08297ccd3063560212ed9cd4b",
+      "computedHash": "68e56d47cc7d4224371e631e8a12f4c497feb8df27598d9d3d20fbae730d4c86",
+      "installMode": "copy",
+      "ref": "main",
+      "skillPath": "skills/comment-review/SKILL.md",
+      "source": "CptnFizzbin/agent-skills",
       "sourceType": "github"
     },
     "domain-modeling": {
