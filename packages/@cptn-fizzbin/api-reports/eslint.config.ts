@@ -11,10 +11,10 @@ const scripts = (configs: readonly Linter.Config[]): Linter.Config[] =>
       : { ...config, files: config.files ?? ["**/*.{js,mjs,cjs,ts,mts,cts}"] })
 
 const config: Linter.Config[] = [
-  ...scripts(fizzbin.recommended as Linter.Config[]),
-  ...scripts(fizzbin.typescript as Linter.Config[]),
-  ...scripts(fizzbin.imports as Linter.Config[]),
-  ...scripts(fizzbin.codeStyle as Linter.Config[]),
+  ...scripts(fizzbin.recommended),
+  ...scripts(fizzbin.typescript),
+  ...scripts(fizzbin.imports),
+  ...scripts(fizzbin.codeStyle),
   {
     files: ["**/*.json"],
     ...json.configs.recommended,
