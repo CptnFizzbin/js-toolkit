@@ -12,7 +12,7 @@ The package is headless. It manages open state, results, remounting, a count of 
 and leaves the dialog UI to you: any modal component that takes an `open` flag and an `onClose` callback works. Dialogs
 work with no setup; render one `DialogCtrlProvider` near the root to configure them all in one place.
 
-**Requires:** React 19.
+**Requires:** React 18 or 19.
 
 ## Concepts
 

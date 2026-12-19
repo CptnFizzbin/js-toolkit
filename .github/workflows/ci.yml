@@ -1,0 +1,161 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Works out which packages a pull request touches (plus their dependents). Pushes to
+  # main always plan every package.
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      changed: ${{ steps.plan.outputs.changed }}
+      build: ${{ steps.plan.outputs.build }}
+      hasChanged: ${{ steps.plan.outputs.hasChanged }}
+      hasTests: ${{ steps.plan.outputs.hasTests }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
+        run: node scripts/ci/plan.mjs
+
+  check:
+    name: Lint
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Check workspace packages
+        run: yarn root:lint
+      # Build first: api-report checks and some lint rules need dist output.
+      - name: Build changed packages and their dependencies
+        if: needs.plan.outputs.hasChanged == 'true'
+        run: |
+          flags=$(echo '${{ needs.plan.outputs.build }}' | jq -r '.[] | "--include " + .')
+          yarn workspaces foreach -Apt $flags run build
+      - name: Lint changed packages (tsc, eslint, api-reports)
+        if: needs.plan.outputs.hasChanged == 'true'
+        run: |
+          flags=$(echo '${{ needs.plan.outputs.changed }}' | jq -r '.[] | "--include " + .')
+          yarn workspaces foreach -Ap $flags run lint
+      - name: Verify changed packages can be packed
+        if: needs.plan.outputs.hasChanged == 'true'
+        run: |
+          flags=$(echo '${{ needs.plan.outputs.changed }}' | jq -r '.[] | "--include " + .')
+          yarn workspaces foreach -Ap --no-private $flags pack
+
+  test:
+    name: ${{ matrix.label }}
+    needs: plan
+    if: needs.plan.outputs.hasTests == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install React ${{ matrix.react }}
+        if: matrix.react != ''
+        run: |
+          jq '.resolutions = {"react": "${{ matrix.react }}", "react-dom": "${{ matrix.react }}"}' package.json > package.json.tmp
+          mv package.json.tmp package.json
+          yarn install --no-immutable
+          yarn why react
+      - name: Test ${{ matrix.package }}
+        run: yarn workspace ${{ matrix.package }} run test --run
+
+  # Stable-named gates for the branch ruleset. The per-package `test` matrix has dynamic job
+  # names, so it can't be required directly; each gate here always runs and fails only when a
+  # test job in its own category failed. Require these names (and "Lint", "Versioning",
+  # "Changeset") in the ruleset.
+  test-gate:
+    name: ${{ matrix.gate.name }}
+    needs: [plan, test]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        gate:
+          - { name: "Tests - Node latest", suffix: " · node latest" }
+          - { name: "Tests - Node 26", suffix: " · node 26" }
+          - { name: "Tests - Node 24", suffix: " · node 24" }
+          - { name: "Tests - Node 22", suffix: " · node 22" }
+          - { name: "Tests - React 19", suffix: " · react 19" }
+          - { name: "Tests - React 18", suffix: " · react 18" }
+    steps:
+      - name: Evaluate ${{ matrix.gate.name }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          SUFFIX: ${{ matrix.gate.suffix }}
+        run: |
+          if [ "$PLAN_RESULT" != "success" ]; then
+            echo "::error::Planning failed ($PLAN_RESULT)"; exit 1
+          fi
+          # No tests planned (skipped) or all green.
+          if [ "$TEST_RESULT" = "success" ] || [ "$TEST_RESULT" = "skipped" ]; then
+            echo "No test failures."; exit 0
+          fi
+          # Some test job failed: only fail this gate if one of *its* jobs did.
+          bad=$(gh api --paginate \
+            "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            --jq ".jobs[] | select(.name | endswith(\"$SUFFIX\")) | select(.conclusion != null and .conclusion != \"success\" and .conclusion != \"skipped\") | .name")
+          if [ -n "$bad" ]; then
+            echo "::error::Failing test jobs:"; echo "$bad"; exit 1
+          fi
+          echo "No failures in this category."
+
+  # Versions change only in the release PR, and that PR must fast-forward from main.
+  version-rules:
+    name: Versioning
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: Fetch main
+        run: git fetch origin main
+      - name: Check version rules
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          IS_RELEASE_PR: ${{ github.head_ref == 'changeset-release/main' && github.event.pull_request.head.repo.full_name == github.repository }}
+        run: node scripts/ci/check-versions.mjs
+
+  changeset:
+    name: Changeset
+    if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - name: Check for a changeset
+        run: yarn changeset status --since=origin/${{ github.base_ref }}
