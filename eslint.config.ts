@@ -1,12 +1,8 @@
-import type { Linter } from "eslint"
-
 import toolkit from "@cptn-fizzbin/eslint-plugin"
+import { defineConfig } from "eslint/config"
 
-const config: Linter.Config[] = [
-  ...toolkit.recommended,
-  ...toolkit.typescript,
-  ...toolkit.imports,
-  ...toolkit.codeStyle,
+export default defineConfig(
+  ...toolkit.configs.recommended,
   // Packages are linted by their own eslint.config.ts
   { ignores: ["packages/**"] },
   {
@@ -21,6 +17,4 @@ const config: Linter.Config[] = [
       ],
     },
   },
-]
-
-export default config
+)

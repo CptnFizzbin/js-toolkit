@@ -9,6 +9,9 @@
   },
   "license": "MIT",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "exports": {
     ".": "./src/index.ts",
     "./package.json": "./package.json"
@@ -41,6 +44,7 @@
   },
   "devDependencies": {
     "@cptn-fizzbin/api-reports": "workspace:^",
+    "@cptn-fizzbin/eslint-plugin": "workspace:^",
     "@microsoft/api-extractor": "^7.60.1",
     "eslint": "^9.39.5",
     "npm-run-all2": "^9.0.4",

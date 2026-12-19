@@ -1,5 +1,5 @@
-import type { JsonArray, JsonObject, JsonValue } from "../types.ts"
-import { isJsonArray, isJsonObject } from "../types.ts"
+import type { JsonArray, JsonObject, JsonValue } from "#/types.ts"
+import { isJsonArray, isJsonObject } from "#/types.ts"
 
 /** @public */
 export interface DeepMapData {

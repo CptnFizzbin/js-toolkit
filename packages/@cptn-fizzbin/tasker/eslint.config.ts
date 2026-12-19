@@ -1,8 +1,6 @@
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
+import { defineConfig } from "eslint/config"
 
-export default [
-  ...fizzbin.recommended,
-  ...fizzbin.typescript,
-  ...fizzbin.imports,
-  ...fizzbin.codeStyle,
-]
+export default defineConfig(
+  ...fizzbin.configs.recommended,
+)

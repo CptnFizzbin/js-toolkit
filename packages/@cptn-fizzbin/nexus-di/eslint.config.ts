@@ -1,12 +1,8 @@
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
-import type { Linter } from "eslint"
+import { defineConfig } from "eslint/config"
 
-const config: Linter.Config[] = [
-  ...fizzbin.recommended,
-  ...fizzbin.typescript,
-  ...fizzbin.imports,
-  ...fizzbin.pathAliases,
-  ...fizzbin.codeStyle,
+export default defineConfig(
+  ...fizzbin.configs.recommended,
   {
     files: ["**/*.test.*"],
     rules: {
@@ -14,6 +10,4 @@ const config: Linter.Config[] = [
       "max-classes-per-file": "off",
     },
   },
-]
-
-export default config
+)

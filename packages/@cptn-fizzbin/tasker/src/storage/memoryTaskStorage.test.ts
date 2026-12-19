@@ -1,7 +1,8 @@
 import { faker } from "@faker-js/faker"
 import { describe, expect, it } from "vitest"
 
-import { TaskerNothingToClaimError } from "../errors/nothingToClaimError.ts"
+import { TaskerNothingToClaimError } from "#/errors/nothingToClaimError.ts"
+
 import { MemoryTaskStorage } from "./memoryTaskStorage.ts"
 
 describe("MemoryTaskStorage", () => {

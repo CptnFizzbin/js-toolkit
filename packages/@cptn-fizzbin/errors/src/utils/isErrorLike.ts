@@ -1,4 +1,4 @@
-import type { ErrorLike } from "../types.ts"
+import type { ErrorLike } from "#/types.ts"
 
 /**
  * Checks whether a value structurally matches {@link ErrorLike} — i.e. it has

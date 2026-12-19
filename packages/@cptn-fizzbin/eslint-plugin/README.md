@@ -19,10 +19,8 @@ yarn add -D @cptn-fizzbin/eslint-plugin eslint
 import fizzbin from "@cptn-fizzbin/eslint-plugin"
 
 export default [
-  ...fizzbin.recommended,
-  ...fizzbin.typescript,
+  ...fizzbin.recommended, // also enables typescript, react, codeStyle and pathAliases as detected
   ...fizzbin.imports,
-  ...fizzbin.codeStyle,
 ]
 ```
 
@@ -33,7 +31,10 @@ config array. Later entries win, so put project-specific overrides last.
 
 | Config        | Description                                                                         |
 |---------------|-------------------------------------------------------------------------------------|
-| `recommended` | `@eslint/js` recommended + correctness rules + camelCase `.ts`/`.tsx` filenames. Use first |
+| `recommended` | Auto-configured list of the profiles below, chosen from `package.json`. Use first |
+| `base`        | Ignores `dist`/`types`/`node_modules`, `@eslint/js` recommended + correctness rules |
+| `esm`         | Restricts `__dirname`/`__filename` in ESM files                                     |
+| `filenames`   | camelCase `.ts`/`.tsx` filenames (TanStack Router `**/routes/**` is exempt)         |
 | `typescript`  | TypeScript parser, `typescript-eslint` recommended and type-aware rules (incl. `no-as-unknown-as`) |
 | `imports`     | Import ordering (`import-x`), cycle detection, and file extension rules             |
 | `codeStyle`   | `@stylistic` formatting (2 spaces, double quotes, no semicolons, 1tbs). Skip when using Prettier |
@@ -42,7 +43,21 @@ config array. Later entries win, so put project-specific overrides last.
 | `browser`     | Browser globals and type-aware linting, for files that run in a browser             |
 | `node`        | Node.js globals, for config files, build scripts and server-side entry points       |
 
-`recommended` also ignores `dist`, `types` and `node_modules`.
+`recommended` is just a list of profiles, included based on `package.json`:
+
+| Profile       | Enabled when                                                                 |
+|---------------|------------------------------------------------------------------------------|
+| `base`, `esm` | Always                                                                       |
+| `filenames`   | Same as `typescript`                                                         |
+| `typescript`  | `typescript` is a dependency, or a `tsconfig.json` sits next to `package.json` |
+| `react`       | `react` is a dependency                                                      |
+| `codeStyle`   | Prettier is **not** detected                                                 |
+| `pathAliases` | `package.json` `imports` or `tsconfig.json` `paths` define aliases           |
+
+`imports`, `browser` and `node` are never auto-enabled. Override any profile with
+`createRecommendedConfig({ typescript: false, codeStyle: true, ... })`.
+Exempt more paths from `filenames` with `createRecommendedConfig({ filenamesIgnore: ["**/generated/**"] })`
+(added to the default `**/routes/**`).
 `typescript` and `browser` enable `projectService`, so every linted TypeScript
 file must be covered by a `tsconfig.json`.
 
@@ -88,8 +103,7 @@ export default [
 
 ### Detection helpers
 
-The configs do not auto-detect your project, but the helpers used for
-`pathAliases` and the module type are exported if you want to decide
+`recommended` uses these helpers to pick its profiles; they are also exported if you want to decide
 programmatically what to include:
 
 ```ts
@@ -127,14 +141,13 @@ scoped automatically so it doesn't misfire on CommonJS projects:
 
 The `recommended` config detects the module type of the project at
 `process.cwd()` when it is loaded. To override detection, spread
-`createRecommendedConfig(moduleType)` instead of `recommended`:
+`createRecommendedConfig({ moduleType })` instead of `recommended`:
 
 ```ts
 import fizzbin, { createRecommendedConfig } from "@cptn-fizzbin/eslint-plugin"
 
 export default [
-  ...createRecommendedConfig("commonjs"),
-  ...fizzbin.typescript,
+  ...createRecommendedConfig({ moduleType: "commonjs" }),
 ]
 ```
 
