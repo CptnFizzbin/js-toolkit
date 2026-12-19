@@ -1,8 +1,8 @@
 import type { Knex } from "knex"
 
-import { TaskerNothingToClaimError } from "../errors/nothingToClaimError.ts"
-import type { TaskClaim } from "../lib/taskClaim.ts"
-import type { TaskStorage } from "../lib/taskStorage.ts"
+import { TaskerNothingToClaimError } from "#/errors/nothingToClaimError.ts"
+import type { TaskClaim } from "#/lib/taskClaim.ts"
+import type { TaskStorage } from "#/lib/taskStorage.ts"
 
 /** @public */
 export interface KnexTaskStorageOptions {

@@ -1,7 +1,7 @@
 import type { ConfigObject } from "@eslint/core"
 import tseslint from "typescript-eslint"
 
-import { plugin } from "../plugin.ts"
+import { plugin } from "#src/plugin.ts"
 
 const tsFileGlobs = [
   "**/*.ts",

@@ -1,7 +1,7 @@
 import importAlias from "@dword-design/eslint-plugin-import-alias"
 import type { ConfigObject } from "@eslint/core"
 
-import { resolvePathAliases } from "../utils/projectDetection.ts"
+import { resolvePathAliases } from "#src/utils/projectDetection.ts"
 
 /**
  * Builds a flat config that enforces import path aliases via `@dword-design/import-alias`.
