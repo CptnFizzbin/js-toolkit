@@ -30,7 +30,7 @@ jobs:
       - uses: changesets/action@v2
         with:
           # Runs `changeset version` then `yarn install` to refresh yarn.lock.
-          version: yarn prepare-release
+          version-script: yarn prepare-release
         env:
           # The version bump changes yarn.lock; CI defaults to immutable installs.
           YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
