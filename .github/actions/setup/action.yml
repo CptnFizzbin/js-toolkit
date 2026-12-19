@@ -1,0 +1,20 @@
+name: Setup
+description: Install Node.js and yarn dependencies
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "24"
+    - name: Enable corepack
+      shell: bash
+      run: corepack enable
+    - name: Cache yarn
+      uses: actions/cache@v4
+      with:
+        path: .yarn/cache
+        key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+        restore-keys: yarn-${{ runner.os }}-
+    - name: Install dependencies
+      shell: bash
+      run: yarn install --immutable
