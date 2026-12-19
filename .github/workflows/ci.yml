@@ -34,7 +34,7 @@ jobs:
         run: node scripts/ci/plan.mjs
 
   check:
-    name: Build, lint & pack
+    name: Lint
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -84,9 +84,54 @@ jobs:
       - name: Test ${{ matrix.package }}
         run: yarn workspace ${{ matrix.package }} run test --run
 
+  # Stable-named gates for the branch ruleset. The per-package `test` matrix has dynamic job
+  # names, so it can't be required directly; each gate here always runs and fails only when a
+  # test job in its own category failed. Require these names (and "Lint", "Versioning",
+  # "Changeset") in the ruleset.
+  test-gate:
+    name: ${{ matrix.gate.name }}
+    needs: [plan, test]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        gate:
+          - { name: "Tests - Node latest", suffix: " · node latest" }
+          - { name: "Tests - Node 26", suffix: " · node 26" }
+          - { name: "Tests - Node 24", suffix: " · node 24" }
+          - { name: "Tests - Node 22", suffix: " · node 22" }
+          - { name: "Tests - React 19", suffix: " · react 19" }
+          - { name: "Tests - React 18", suffix: " · react 18" }
+    steps:
+      - name: Evaluate ${{ matrix.gate.name }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+          SUFFIX: ${{ matrix.gate.suffix }}
+        run: |
+          if [ "$PLAN_RESULT" != "success" ]; then
+            echo "::error::Planning failed ($PLAN_RESULT)"; exit 1
+          fi
+          # No tests planned (skipped) or all green.
+          if [ "$TEST_RESULT" = "success" ] || [ "$TEST_RESULT" = "skipped" ]; then
+            echo "No test failures."; exit 0
+          fi
+          # Some test job failed: only fail this gate if one of *its* jobs did.
+          bad=$(gh api --paginate \
+            "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            --jq ".jobs[] | select(.name | endswith(\"$SUFFIX\")) | select(.conclusion != null and .conclusion != \"success\" and .conclusion != \"skipped\") | .name")
+          if [ -n "$bad" ]; then
+            echo "::error::Failing test jobs:"; echo "$bad"; exit 1
+          fi
+          echo "No failures in this category."
+
   # Versions change only in the release PR, and that PR must fast-forward from main.
   version-rules:
-    name: Version rules
+    name: Versioning
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -104,7 +149,7 @@ jobs:
         run: node scripts/ci/check-versions.mjs
 
   changeset:
-    name: Changeset present
+    name: Changeset
     if: github.event_name == 'pull_request' && github.head_ref != 'changeset-release/main'
     runs-on: ubuntu-latest
     steps:

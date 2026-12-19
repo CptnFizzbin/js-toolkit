@@ -34,6 +34,8 @@ jobs:
           title: "chore: version packages"
           commit: "chore: version packages"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Prefer a PAT/App token: PRs and pushes made with the default GITHUB_TOKEN do not
+          # trigger CI, so the required checks would never run on the version PR.
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PR_TOKEN || secrets.GITHUB_TOKEN }}
           # The version bump changes yarn.lock; CI defaults to immutable installs.
           YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
