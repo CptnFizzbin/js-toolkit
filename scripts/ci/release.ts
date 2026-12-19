@@ -129,3 +129,7 @@ for await (const { pkg, pkgDir } of getWorkspacePackages({ publicOnly: true })) 
 console.log(
   `\n✅  Done — ${released} package(s) ${isDryRun ? "would be " : ""}released, ${skipped} skipped, ${failed} failed.`,
 )
+
+if (failed > 0) {
+  process.exit(1)
+}

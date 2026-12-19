@@ -1,7 +1,6 @@
 # IDE and editor files
 .idea/
 .vscode/
-.github/
 
 # Yarn files
 .yarn/*
