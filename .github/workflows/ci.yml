@@ -27,10 +27,41 @@ jobs:
         run: yarn foreach:all run build
       - name: Lint all packages (root checks, tsc, eslint, api-reports)
         run: yarn all:lint
-      - name: Test all packages
-        run: yarn all:test
       - name: Verify packages can be packed
         run: yarn all:pack
+
+  matrix:
+    name: Compute test matrix
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: matrix
+        run: node scripts/ci/test-matrix.mjs
+
+  test:
+    name: ${{ matrix.label }}
+    needs: matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install React ${{ matrix.react }}
+        if: matrix.react != ''
+        run: |
+          jq '.resolutions = {"react": "${{ matrix.react }}", "react-dom": "${{ matrix.react }}"}' package.json > package.json.tmp
+          mv package.json.tmp package.json
+          yarn install --no-immutable
+          yarn why react
+      - name: Test ${{ matrix.package }}
+        run: yarn workspace ${{ matrix.package }} run test --run
 
   changeset:
     name: Changeset present
