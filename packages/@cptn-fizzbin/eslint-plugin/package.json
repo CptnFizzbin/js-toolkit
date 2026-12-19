@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/eslint-plugin",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Common ESLint rules and configs",
   "keywords": [
     "eslint",

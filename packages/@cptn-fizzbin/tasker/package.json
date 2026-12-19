@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/tasker",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Task scheduler and runner for Node applications",
   "keywords": [],
   "repository": {

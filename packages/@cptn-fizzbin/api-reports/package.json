@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/api-reports",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Shared API Extractor base configuration for @cptn-fizzbin packages",
   "repository": {
     "type": "git",
