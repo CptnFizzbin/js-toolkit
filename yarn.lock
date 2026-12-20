@@ -437,7 +437,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -459,7 +459,7 @@ __metadata:
     ts-deepmerge: "npm:^8.0.0"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
     yaml: "npm:^2.9.1"
@@ -488,7 +488,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   peerDependencies:
@@ -508,7 +508,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -540,7 +540,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     typescript-eslint: "npm:^8.76.0"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
@@ -576,7 +576,7 @@ __metadata:
     react-dom: "npm:^19.3.1"
     tsx: "npm:^4.23.16"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vite-node: "npm:^6.0.0"
     vitest: "npm:^5.1.2"
@@ -600,7 +600,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -622,7 +622,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   peerDependencies:
@@ -643,7 +643,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -668,7 +668,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   peerDependencies:
@@ -697,7 +697,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   peerDependencies:
@@ -722,7 +722,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -1926,7 +1926,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -1944,7 +1944,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -1963,7 +1963,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
@@ -1983,7 +1983,7 @@ __metadata:
     rimraf: "npm:^6.1.5"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
-    typescript-7: "npm:typescript@^7.1.2"
+    typescript-7: "npm:typescript@^7.0.2"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   peerDependencies:
@@ -7747,7 +7747,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript-7@npm:typescript@^7.1.2":
+"typescript-7@npm:typescript@^7.0.2":
   version: 7.1.2
   resolution: "typescript@npm:7.1.2"
   dependencies:
