@@ -26,9 +26,6 @@ const REQUIRED_SCRIPTS: Record<string, string> = {
   "tsc": "tsc -b",
   "tsc:fix": "yarn tsc",
   "tsc:lint": "yarn tsc",
-  "eslint": "eslint .",
-  "eslint:fix": "yarn eslint --fix",
-  "eslint:lint": "yarn eslint",
   "test": "vitest",
   "test:watch": "yarn test --watch",
   "test:ui": "yarn test --ui",
@@ -37,6 +34,31 @@ const REQUIRED_SCRIPTS: Record<string, string> = {
   "api-report:fix": "yarn build:api-report",
   "clean": "rimraf dist",
   "changeset": "yarn root:changeset",
+}
+
+/** Linting scripts for packages that lint with ESLint alone. */
+const ESLINT_SCRIPTS: Record<string, string> = {
+  "eslint": "eslint .",
+  "eslint:fix": "yarn eslint --fix",
+  "eslint:lint": "yarn eslint",
+}
+
+/**
+ * Linting scripts for packages that lint with Oxlint, using ESLint purely as
+ * a formatter (the `oxlint` hybrid setup of `@cptn-fizzbin/eslint-plugin`).
+ */
+const OXLINT_SCRIPTS: Record<string, string> = {
+  "format": "eslint .",
+  "format:fix": "yarn format --fix",
+  "format:lint": "yarn format",
+  "code:fix": "oxlint --fix",
+  "code:lint": "oxlint",
+}
+
+/** A package uses the Oxlint hybrid when it declares `oxlint` or already has a `code:lint` script. */
+function usesOxlint(pkg: PackageJson): boolean {
+  const devDependencies = pkg.devDependencies as Record<string, string> | undefined
+  return Boolean(devDependencies?.["oxlint"] || pkg.scripts?.["code:lint"])
 }
 
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "peerDependencies"] as const
@@ -121,7 +143,8 @@ for (const entry of allPackages) {
   const scripts = pkg.scripts ?? {}
   const isPublic = pkg.private !== true
 
-  for (const [name, defaultValue] of Object.entries(REQUIRED_SCRIPTS)) {
+  const requiredScripts = { ...REQUIRED_SCRIPTS, ...(usesOxlint(pkg) ? OXLINT_SCRIPTS : ESLINT_SCRIPTS) }
+  for (const [name, defaultValue] of Object.entries(requiredScripts)) {
     const hasScript = name in scripts
     if (!hasScript) {
       issues.push(`Missing script: "${name}"`)

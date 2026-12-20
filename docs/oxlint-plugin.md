@@ -55,7 +55,20 @@ with profiles forced on/off or configured.
 | `react` | `react` plugin incl. hooks rules, React 19 |
 | `browser`, `node` | Environment globals (`browser` also enables type-aware linting) |
 
-## Not ported
+## Hybrid with ESLint
 
 `codeStyle` (`@stylistic`), `import-x/order` and `eslint-plugin-package-json`
-have no Oxlint equivalent; use `oxfmt` for formatting and import sorting.
+have no Oxlint equivalent. They stay in ESLint: when `oxlint` is a dependency,
+[`@cptn-fizzbin/eslint-plugin`](eslint-plugin.md)'s `recommended` switches to a
+formatting-only mode. Use these scripts (the root `lint`/`fix` pick them up
+through `*:lint` / `*:fix`):
+
+```jsonc
+{
+  "format": "eslint .",
+  "format:fix": "yarn format --fix",
+  "format:lint": "yarn format",
+  "code:fix": "oxlint --fix",
+  "code:lint": "oxlint"
+}
+```

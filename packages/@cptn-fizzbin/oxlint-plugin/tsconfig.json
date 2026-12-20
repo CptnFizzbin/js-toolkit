@@ -18,6 +18,7 @@
     "noEmit": true
   },
   "include": [
+    "oxlint.config.ts",
     "src",
     "tsdown.config.ts",
     "eslint.config.ts",

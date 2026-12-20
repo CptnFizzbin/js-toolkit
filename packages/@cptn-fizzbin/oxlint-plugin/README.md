@@ -68,12 +68,42 @@ export default defineConfig({
 })
 ```
 
+## Hybrid with ESLint for formatting
+
+Oxlint does not format code or order imports. Pair it with
+`@cptn-fizzbin/eslint-plugin`, which switches itself to a formatting-only
+mode whenever `oxlint` is a dependency, so each tool does one job:
+
+```jsonc
+// package.json
+{
+  "scripts": {
+    "format": "eslint .",
+    "format:fix": "yarn format --fix",
+    "format:lint": "yarn format",
+    "code:fix": "oxlint --fix",
+    "code:lint": "oxlint"
+  }
+}
+```
+
+```ts
+// eslint.config.ts: becomes formatting-only because oxlint is installed
+import fizzbin from "@cptn-fizzbin/eslint-plugin"
+
+export default [...fizzbin.configs.recommended]
+```
+
+The root `lint` / `fix` scripts (`npm-run-all '*:lint'` / `'*:fix'`) pick up
+`format:*` and `code:*` automatically. `yarn ci:check-packages` requires this
+script set instead of `eslint*` for packages that depend on `oxlint`.
+
 ## Differences from the ESLint plugin
 
 | ESLint plugin                           | Oxlint port                                                            |
 |-----------------------------------------|------------------------------------------------------------------------|
-| `codeStyle` (`@stylistic`)              | Not ported. Oxlint has no formatting rules; use `oxfmt` (or Prettier)  |
-| `import-x/order` (alphabetized groups)  | Not ported. Use the formatter's import sorting (`oxfmt`)               |
+| `codeStyle` (`@stylistic`)              | Not ported. Stays in ESLint, which runs formatting-only (see above)    |
+| `import-x/order` (alphabetized groups)  | Not ported. Stays in ESLint's formatting-only mode                     |
 | `eslint-plugin-package-json`            | Not ported                                                             |
 | `check-file/filename-naming-convention` | `unicorn/filename-case`: only camel/pascal/snake/kebab; also enables unicorn's `correctness` rules |
 | `typescript-eslint` recommended         | Oxlint `typescript` plugin `correctness` rules                         |
