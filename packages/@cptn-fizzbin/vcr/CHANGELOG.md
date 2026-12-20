@@ -1,5 +1,13 @@
 # @cptn-fizzbin/vcr
 
+## 0.1.1
+
+### Patch Changes
+
+- Testing automatic publishing
+- Updated dependencies
+  - @cptn-fizzbin/json@0.1.1
+
 ## 0.1.0
 
 ### Minor Changes
