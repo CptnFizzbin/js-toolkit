@@ -1,6 +1,7 @@
 import type { OxlintConfig } from "oxlint"
 
-import type { EsmProfileOptions, FilenamesProfileOptions, TypescriptProfileOptions } from "./profiles.ts"
+import type { CodeStyleProfileOptions, EsmProfileOptions, FilenamesProfileOptions, TypescriptProfileOptions } from "./profiles.ts"
+import { detectCodeStyle } from "./profiles.ts"
 import * as profiles from "./profiles.ts"
 import type { ProfileOptions } from "./utils/profileFactory.ts"
 import { createProfileFactory } from "./utils/profileFactory.ts"
@@ -30,6 +31,12 @@ export interface RecommendedConfigOptions {
   /** Include the `react` config. @defaultValue `true` when `react` is a dependency */
   react?: ProfileOptions
 
+  /**
+   * Include the `codeStyle` config (`@stylistic` rules and import order, run inside Oxlint).
+   * @defaultValue `true` unless Prettier or `@cptn-fizzbin/eslint-plugin` (which formats under the hybrid setup) is detected
+   */
+  codeStyle?: ProfileOptions<CodeStyleProfileOptions>
+
   /** Include the `pathAliases` config. @defaultValue `true` when `package.json` `imports` or `tsconfig.json` `paths` define aliases */
   pathAliases?: ProfileOptions
 }
@@ -52,6 +59,7 @@ export const recommended = createProfileFactory<RecommendedConfigOptions>((opts 
       profiles.imports.create(opts.imports),
       profiles.filenames.create(filenamesDefault(opts)),
       profiles.react.create(opts.react),
+      profiles.codeStyle.create(opts.codeStyle ?? detectCodeStyle()),
       profiles.pathAliases.create(opts.pathAliases),
     ],
   }

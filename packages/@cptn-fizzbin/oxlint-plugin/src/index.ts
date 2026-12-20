@@ -6,8 +6,8 @@ import * as profiles from "./profiles.ts"
 import type { RecommendedConfigOptions } from "./recommended.ts"
 import { recommended } from "./recommended.ts"
 
-export type { EsmProfileOptions, FilenamesProfileOptions, TypescriptProfileOptions } from "./profiles.ts"
-export { detectModuleType, detectPathAliases, detectReact, detectTypescript } from "./profiles.ts"
+export type { CodeStyleProfileOptions, EsmProfileOptions, FilenamesProfileOptions, TypescriptProfileOptions } from "./profiles.ts"
+export { detectCodeStyle, detectEslintFormatter, detectModuleType, detectPathAliases, detectReact, detectTypescript } from "./profiles.ts"
 export type { RecommendedConfigOptions }
 
 /**
@@ -23,6 +23,8 @@ export interface FizzbinOxlintPlugin {
     /** Auto-configured set of profiles (`base`, `esm`, `imports`, plus `typescript`, `filenames`, `react`, `pathAliases` as detected from `package.json`). */
     recommended: OxlintConfig
 
+    /** `@stylistic` formatting and import order, run inside Oxlint. Skip when using Prettier or the ESLint formatter. */
+    codeStyle: OxlintConfig
     /** Ignores build output, enables the `correctness` category and baseline correctness rules. */
     base: OxlintConfig
     /** Restricts `__dirname`/`__filename` in ESM files. */
@@ -66,6 +68,10 @@ const fizzbin: FizzbinOxlintPlugin = {
 
     get browser() {
       return profiles.browser.create()
+    },
+
+    get codeStyle() {
+      return profiles.codeStyle.create()
     },
 
     get esm() {

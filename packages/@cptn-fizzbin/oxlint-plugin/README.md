@@ -43,13 +43,15 @@ available from `.oxlintrc.json`.
 | `esm`         | Restricts `__dirname`/`__filename` in ESM files                                      |
 | `typescript`  | Oxlint `typescript` plugin, type-aware rules, consistent type imports, `no-as-unknown-as` |
 | `filenames`   | camelCase `.ts`/`.tsx` filenames (`**/routes/**` is exempt) via `unicorn/filename-case` |
+| `codeStyle`   | Your `@stylistic` rules and import order, run inside Oxlint as JS plugins (no ESLint needed). Skipped when Prettier or `@cptn-fizzbin/eslint-plugin` is detected |
 | `imports`     | Oxlint `import` plugin: cycles, duplicates, extensions, import hygiene               |
 | `pathAliases` | Enforces aliases from `package.json` `imports` / `tsconfig.json` `paths`. Only include when the project defines aliases |
 | `react`       | Oxlint `react` plugin (includes hooks rules), React 19 JSX transform                 |
 | `browser`     | Browser globals and type-aware linting                                               |
 | `node`        | Node.js globals and the `node` plugin                                                |
 
-`recommended` includes `base`, `esm`, `imports`, and, when detected: `typescript`
+`recommended` includes `base`, `esm`, `imports`, and, when detected:
+`codeStyle` (unless Prettier or `@cptn-fizzbin/eslint-plugin` is a dependency), `typescript`
 (a `typescript` dependency or sibling `tsconfig.json`), `filenames` (same as
 `typescript`), `react` (a `react` dependency) and `pathAliases` (aliases defined).
 Customize it with `fizzbin.customize({ typescript: { typeAware: false }, react: false })`.
@@ -68,9 +70,26 @@ export default defineConfig({
 })
 ```
 
+## Formatting with `codeStyle` (Oxlint only)
+
+Oxlint has no formatting rules of its own, but it can run ESLint plugins. The
+`codeStyle` config loads `@stylistic/eslint-plugin` with the same settings as
+the ESLint plugin (2-space indent, double quotes, no semicolons, `1tbs`,
+operator line breaks) as an Oxlint JS plugin, so rule names keep their
+`@stylistic/` prefix and existing disable comments carry over. Import order
+uses `perfectionist/sort-imports`, configured to match `import-x/order`
+(builtin, external, internal aliases, parent/sibling/index, blank lines
+between groups, alphabetized). Run `oxlint --fix` twice for fixes that overlap.
+Pass `codeStyle: { sortImports: false }` to `customize` to skip the import order.
+
+On the repo's own sources (already formatted by the ESLint setup), `codeStyle`
+reports nothing. Not covered: `package.json` style (`eslint-plugin-package-json`).
+
 ## Hybrid with ESLint for formatting
 
-Oxlint does not format code or order imports. Pair it with
+If you would rather keep ESLint as the formatter (e.g. for `package.json`
+style rules), `codeStyle` is skipped automatically once
+`@cptn-fizzbin/eslint-plugin` is a dependency. Pair it with
 `@cptn-fizzbin/eslint-plugin`, which switches itself to a formatting-only
 mode whenever `oxlint` is a dependency, so each tool does one job:
 
@@ -102,9 +121,9 @@ script set instead of `eslint*` for packages that depend on `oxlint`.
 
 | ESLint plugin                           | Oxlint port                                                            |
 |-----------------------------------------|------------------------------------------------------------------------|
-| `codeStyle` (`@stylistic`)              | Not ported. Stays in ESLint, which runs formatting-only (see above)    |
-| `import-x/order` (alphabetized groups)  | Not ported. Stays in ESLint's formatting-only mode                     |
-| `eslint-plugin-package-json`            | Not ported                                                             |
+| `codeStyle` (`@stylistic`)              | `codeStyle`: the same rules via JS plugin                              |
+| `import-x/order` (alphabetized groups)  | `perfectionist/sort-imports` configured to match                       |
+| `eslint-plugin-package-json`            | Not ported (use the ESLint hybrid)                                     |
 | `check-file/filename-naming-convention` | `unicorn/filename-case`: only camel/pascal/snake/kebab; also enables unicorn's `correctness` rules |
 | `typescript-eslint` recommended         | Oxlint `typescript` plugin `correctness` rules                         |
 | `eslint-plugin-react` + hooks           | Oxlint `react` plugin (hooks rules are built in)                       |

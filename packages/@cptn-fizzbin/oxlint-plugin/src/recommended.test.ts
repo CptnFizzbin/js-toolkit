@@ -1,11 +1,13 @@
 import { execFileSync } from "node:child_process"
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { afterAll, beforeAll, describe, expect, it } from "vitest"
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest"
 
 import fizzbin from "./index.ts"
+import { detectCodeStyle } from "./profiles.ts"
 
 const packageDir = join(dirname(fileURLToPath(import.meta.url)), "..")
 const oxlintBin = join(dirname(fileURLToPath(import.meta.resolve("oxlint/package.json"))), "bin", "oxlint")
@@ -30,7 +32,8 @@ const files: Record<string, string> = {
     `import { defineConfig } from "oxlint"`,
     `import fizzbin from "@cptn-fizzbin/oxlint-plugin"`,
     ``,
-    `export default defineConfig({ extends: [fizzbin.configs.recommended] })`,
+    `// The fixture sits inside a package that depends on the ESLint formatter, which turns codeStyle off by default`,
+    `export default defineConfig({ extends: [fizzbin.customize({ codeStyle: true })] })`,
   ].join("\n"),
   "src/a.ts": [
     `export const x = 1 as unknown as string`,
@@ -38,6 +41,12 @@ const files: Record<string, string> = {
     `console.log(__dirname)`,
     `type U = "a" | "b"`,
     `export function g(u: U) { switch (u) { case "a": return 1 } return 2 }`,
+    ``,
+  ].join("\n"),
+  "src/style.ts": [
+    `import { join } from "./a.ts"`,
+    `import { sep } from "node:path"`,
+    `export const q = {a:1};`,
     ``,
   ].join("\n"),
   "src/Bad_Name.ts": `export const q = 1\n`,
@@ -104,9 +113,55 @@ describe("recommended config (integration)", () => {
     expect(codes).toContain("@dword-design/import-alias(prefer-alias)")
   })
 
+  it("runs @stylistic rules as JS plugin rules", () => {
+    expect(codes).toContain("@stylistic(semi)")
+    expect(codes).toContain("@stylistic(key-spacing)")
+  })
+
+  it("enforces import order", () => {
+    expect(codes).toContain("perfectionist(sort-imports)")
+  })
+
   it("enforces camelCase filenames, except for routes", () => {
     const filenameHits = diagnostics.filter((diagnostic) => diagnostic.code === "unicorn(filename-case)")
     expect(filenameHits.map((diagnostic) => diagnostic.filename)).toEqual(["src/Bad_Name.ts"])
+  })
+})
+
+describe("codeStyle detection", () => {
+  const dirs: string[] = []
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+  })
+
+  function inProject(pkg: object): void {
+    const dir = mkdtempSync(join(tmpdir(), "fizzbin-codestyle-"))
+    dirs.push(dir)
+    writeFileSync(join(dir, "package.json"), JSON.stringify(pkg))
+    vi.spyOn(process, "cwd").mockReturnValue(dir)
+  }
+
+  it("is on by default", () => {
+    inProject({ devDependencies: {} })
+    expect(detectCodeStyle()).toBe(true)
+  })
+
+  it("is off when Prettier is a dependency", () => {
+    inProject({ devDependencies: { prettier: "^3.0.0" } })
+    expect(detectCodeStyle()).toBe(false)
+  })
+
+  it("is off when the ESLint formatter is a dependency", () => {
+    inProject({ devDependencies: { "@cptn-fizzbin/eslint-plugin": "*" } })
+    expect(detectCodeStyle()).toBe(false)
+  })
+
+  it("can be disabled or limited to @stylistic", () => {
+    inProject({ devDependencies: {} })
+    expect(JSON.stringify(fizzbin.customize({ codeStyle: false }))).not.toContain("@stylistic")
+    expect(JSON.stringify(fizzbin.customize({ codeStyle: { sortImports: false } }))).not.toContain("perfectionist")
   })
 })
 

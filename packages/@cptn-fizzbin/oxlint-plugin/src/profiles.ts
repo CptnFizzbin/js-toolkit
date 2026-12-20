@@ -1,5 +1,6 @@
 export * from "./profiles/base.ts"
 export * from "./profiles/browser.ts"
+export * from "./profiles/codeStyle.ts"
 export * from "./profiles/esm.ts"
 export * from "./profiles/filenames.ts"
 export * from "./profiles/imports.ts"

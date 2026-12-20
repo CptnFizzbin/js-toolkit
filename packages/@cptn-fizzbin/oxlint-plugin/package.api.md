@@ -7,6 +7,17 @@
 import { ESLint } from 'eslint';
 import { OxlintConfig } from 'oxlint';
 
+// @public (undocumented)
+export interface CodeStyleProfileOptions {
+    sortImports?: boolean;
+}
+
+// @public
+export function detectCodeStyle(): boolean;
+
+// @public
+export function detectEslintFormatter(): boolean;
+
 // Warning: (ae-forgotten-export) The symbol "ModuleType" needs to be exported by the entry point index.d.mts
 //
 // @public
@@ -47,6 +58,7 @@ export interface FizzbinOxlintPlugin {
     // (undocumented)
     configs: {
         recommended: OxlintConfig;
+        codeStyle: OxlintConfig;
         base: OxlintConfig;
         esm: OxlintConfig;
         filenames: OxlintConfig;
@@ -74,6 +86,7 @@ type ProfileOptions<TExtra extends object = never> = boolean | ({
 export interface RecommendedConfigOptions {
     // Warning: (ae-forgotten-export) The symbol "ProfileOptions" needs to be exported by the entry point index.d.mts
     base?: ProfileOptions;
+    codeStyle?: ProfileOptions<CodeStyleProfileOptions>;
     esm?: ProfileOptions<EsmProfileOptions>;
     filenames?: ProfileOptions<FilenamesProfileOptions>;
     imports?: ProfileOptions;
