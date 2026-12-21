@@ -47,7 +47,7 @@
     "@cptn-fizzbin/api-reports": "workspace:^",
     "@cptn-fizzbin/eslint-plugin": "workspace:^",
     "@microsoft/api-extractor": "^7.61.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "npm-run-all2": "^9.1.0",
     "rimraf": "^6.1.6",
     "tsdown": "^0.23.11",

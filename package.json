@@ -62,7 +62,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/ui": "^5.1.2",
     "commander": "^15.1.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "fallow": "^3.59.1",
     "jiti": "^2.7.0",
     "npm-run-all2": "^9.1.0",
