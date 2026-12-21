@@ -53,7 +53,7 @@
     "@cptn-fizzbin/eslint-plugin": "workspace:^",
     "@cptn-fizzbin/json": "workspace:^",
     "@rollup/plugin-swc": "^0.5.1",
-    "@swc/core": "^1.16.31",
+    "@swc/core": "^1.16.32",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
