@@ -45,7 +45,7 @@
     "changeset": "yarn root:changeset"
   },
   "dependencies": {
-    "cron-parser": "^5.10.7",
+    "cron-parser": "^5.11.0",
     "date-fns": "^4.4.0"
   },
   "devDependencies": {
@@ -57,7 +57,7 @@
     "eslint": "^9.39.5",
     "knex": "^3.3.0",
     "npm-run-all2": "^9.1.0",
-    "rimraf": "^6.1.5",
+    "rimraf": "^6.1.6",
     "tsdown": "^0.23.11",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-7": "npm:typescript@^7.1.2",
