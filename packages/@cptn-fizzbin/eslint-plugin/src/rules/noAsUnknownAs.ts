@@ -1,4 +1,3 @@
-import type { TSESTree } from "@typescript-eslint/utils"
 import type { Rule } from "eslint"
 
 /**
@@ -20,16 +19,11 @@ export const noAsUnknownAs: Rule.RuleModule = {
   },
   create(context) {
     return {
-      TSAsExpression(node: TSESTree.TSAsExpression) {
-        if (
-          node.expression.type === "TSAsExpression"
-          && node.expression.typeAnnotation.type === "TSUnknownKeyword"
-        ) {
-          context.report({
-            node,
-            messageId: "noAsUnknownAs",
-          })
-        }
+      "TSAsExpression[expression.type='TSAsExpression'][expression.typeAnnotation.type='TSUnknownKeyword']"(node: Rule.Node) {
+        context.report({
+          node,
+          messageId: "noAsUnknownAs",
+        })
       },
     }
   },
