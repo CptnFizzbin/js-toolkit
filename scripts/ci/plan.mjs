@@ -80,14 +80,9 @@ if (baseSha) {
   if (!everything) {
     affected = new Set(direct)
     // Add dependents until stable.
-    for (let grew = true; grew;) {
-      grew = false
-      for (const p of packages.values()) {
-        if (!affected.has(p.name) && [...p.deps].some((d) => affected.has(d))) {
-          affected.add(p.name)
-          grew = true
-        }
-      }
+    // A Set visits members added during iteration, so this reaches transitive dependents.
+    for (const name of affected) {
+      for (const p of [...packages.values()].filter((other) => other.deps.has(name))) affected.add(p.name)
     }
   }
   console.error(`changed files: ${files.length}; ${everything ? "global change" : "packages: " + ([...affected].join(", ") || "none")}`)

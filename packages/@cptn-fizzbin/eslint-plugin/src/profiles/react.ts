@@ -1,3 +1,4 @@
+import { fixupConfigRules } from "@eslint/compat"
 import { defineConfig } from "eslint/config"
 import pluginReact from "eslint-plugin-react"
 import reactHooks from "eslint-plugin-react-hooks"
@@ -27,14 +28,14 @@ export const react = createProfileFactory(() => {
   if (!detectReact()) return []
 
   return defineConfig(
-    pluginReact.configs.flat.recommended,
+    // eslint-plugin-react calls context methods that ESLint 10 removed, which crashes some of its rules.
+    fixupConfigRules(pluginReact.configs.flat.recommended),
     reactHooks.configs.flat.recommended,
     {
       name: "cptn-fizzbin/react",
       settings: {
         react: {
-          // "detect" uses context.getFilename() which was removed in ESLint 10.
-          // Pin explicitly until eslint-plugin-react adds ESLint 10 support.
+          // Pinned so the lint result doesn't depend on which React version is installed.
           version: "19.0",
         },
       },
