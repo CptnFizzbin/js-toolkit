@@ -14,7 +14,7 @@ describe("loadDocsConfig", () => {
   })
 
   it("resolves paths against the config file and normalizes the base", async () => {
-    dir = await mkdtemp(resolve(tmpdir(), "codeco-"))
+    dir = await mkdtemp(resolve(tmpdir(), "codex-"))
     await mkdir(resolve(dir, "pages"))
     await writeFile(resolve(dir, "docs.config.yaml"), "content: pages\nbase: project\n")
 
@@ -26,7 +26,7 @@ describe("loadDocsConfig", () => {
   })
 
   it("rejects unknown keys", async () => {
-    dir = await mkdtemp(resolve(tmpdir(), "codeco-"))
+    dir = await mkdtemp(resolve(tmpdir(), "codex-"))
     await writeFile(resolve(dir, "docs.config.yaml"), "titel: typo\n")
 
     await expect(loadDocsConfig({ configFile: resolve(dir, "docs.config.yaml") })).rejects.toThrow("titel")

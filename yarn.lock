@@ -497,9 +497,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cptn-fizzbin/codeco-docs@workspace:packages/@cptn-fizzbin/codeco-docs":
+"@cptn-fizzbin/codex-docs@workspace:^, @cptn-fizzbin/codex-docs@workspace:packages/@cptn-fizzbin/codex-docs":
   version: 0.0.0-use.local
-  resolution: "@cptn-fizzbin/codeco-docs@workspace:packages/@cptn-fizzbin/codeco-docs"
+  resolution: "@cptn-fizzbin/codex-docs@workspace:packages/@cptn-fizzbin/codex-docs"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/configly": "workspace:^"
@@ -535,7 +535,7 @@ __metadata:
     yaml: "npm:^2.9.1"
     zod: "npm:^4.6.7"
   bin:
-    codeco-docs: ./src/cli.ts
+    codex: ./bin/codex.mjs
   languageName: unknown
   linkType: soft
 
@@ -652,6 +652,7 @@ __metadata:
   dependencies:
     "@changesets/cli": "npm:^3.2.0"
     "@clack/prompts": "npm:^1.9.0"
+    "@cptn-fizzbin/codex-docs": "workspace:^"
     "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
     "@rollup/plugin-swc": "npm:^0.5.1"

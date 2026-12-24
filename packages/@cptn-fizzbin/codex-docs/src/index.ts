@@ -1,5 +1,5 @@
 /**
- * A small static documentation site generator for markdown and API Extractor
+ * Codex Docs, a small static documentation site generator for markdown and API Extractor
  * models.
  *
  * @packageDocumentation

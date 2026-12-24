@@ -1,6 +1,6 @@
-# @cptn-fizzbin/codeco-docs
+# Codex Docs
 
-A small static documentation site generator. It renders markdown with React and
+`@cptn-fizzbin/codex-docs` is a small static documentation site generator. It renders markdown with React and
 MUI in an art deco theme, and builds API reference pages from
 [API Extractor](https://api-extractor.com/) `api.json` models. This site is
 built with it.
@@ -8,14 +8,14 @@ built with it.
 ## Usage
 
 ```bash
-codeco-docs build            # uses ./docs.config.yaml
-codeco-docs dev              # serve on http://localhost:4321 and rebuild on change
-codeco-docs build docs       # no config file: navigation comes from the folders
-codeco-docs build -c site.yaml
+codex build            # uses ./docs.config.yaml
+codex serve            # serve on http://localhost:4321 and rebuild on change
+codex build docs       # no config file: navigation comes from the folders
+codex build -c site.yaml
 ```
 
 In this repository, `yarn docs:build` generates the API models and builds the
-site into `build/docs`; `yarn docs:dev` serves it.
+site into `build/docs`; `yarn docs:serve` serves it.
 
 ## Configuration
 

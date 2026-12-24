@@ -52,8 +52,8 @@ nav:
         label: Oxlint plugin
       - page: api-reports.md
         label: API reports
-      - page: codeco-docs.md
-        label: Codeco Docs
+      - page: codex-docs.md
+        label: Codex Docs
   - api: true
 
 api:

@@ -1,7 +1,7 @@
 {
-  "name": "@cptn-fizzbin/codeco-docs",
+  "name": "@cptn-fizzbin/codex-docs",
   "version": "0.0.0",
-  "description": "Static documentation site generator for markdown and API Extractor models, built with React and MUI",
+  "description": "Codex Docs: a static documentation site generator for markdown and API Extractor models, built with React and MUI",
   "keywords": [
     "documentation",
     "static-site",
@@ -12,7 +12,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/CptnFizzbin/js-toolkit",
-    "directory": "packages/@cptn-fizzbin/codeco-docs"
+    "directory": "packages/@cptn-fizzbin/codex-docs"
   },
   "license": "MPL-2.0",
   "type": "module",
@@ -24,8 +24,11 @@
     "./package.json": "./package.json"
   },
   "types": "./src/index.ts",
-  "bin": "./src/cli.ts",
+  "bin": {
+    "codex": "./bin/codex.mjs"
+  },
   "files": [
+    "bin",
     "dist",
     "CHANGELOG.md",
     "README.md"
@@ -95,7 +98,7 @@
   "publishConfig": {
     "access": "public",
     "bin": {
-      "codeco-docs": "./dist/cli.mjs"
+      "codex": "./bin/codex.mjs"
     },
     "main": "./dist/index.mjs",
     "module": "./dist/index.mjs",
