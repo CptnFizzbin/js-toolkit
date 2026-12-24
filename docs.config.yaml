@@ -24,7 +24,7 @@ hero:
       href: /api/
 
 nav:
-  - page: index.md
+  - page: index.tsx
     label: Home
   - label: Frameworks
     items:

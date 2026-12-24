@@ -78,6 +78,7 @@ title: Getting started    # heading and browser title
 navLabel: Start here      # sidebar label
 path: /start              # full route; replaces the name and folder
 order: 1                  # position within a directory
+sidebar: false            # hide the navigation sidebar on this page
 ---
 ```
 

@@ -1177,6 +1177,33 @@
             },
             {
               "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!PageConfig#sidebar:member",
+              "docComment": "/**\n * `false` hides the navigation sidebar.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "sidebar?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "sidebar",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
               "canonicalReference": "@cptn-fizzbin/codex-docs!PageConfig#title:member",
               "docComment": "",
               "excerptTokens": [

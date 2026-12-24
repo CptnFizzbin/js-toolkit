@@ -37,6 +37,7 @@ function Layout({ data, article, Page }: AppProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { site, nav, route } = data
   const toc = data.headings.filter((heading) => heading.level === 2 || heading.level === 3)
+  const showSidebar = data.sidebar !== false
   const sidebar = <Sidebar nav={nav} base={site.base} route={route} />
 
   return (
@@ -47,9 +48,11 @@ function Layout({ data, article, Page }: AppProps) {
         sx={{ bgcolor: "background.default", color: "text.primary", backgroundImage: "none", borderBottom: "5px double", borderColor: "primary.main" }}
       >
         <Toolbar sx={{ gap: 1 }}>
-          <IconButton color="primary" aria-label="Open navigation" onClick={() => setMenuOpen(true)} sx={{ display: { md: "none" } }}>
-            <MenuIcon />
-          </IconButton>
+          {showSidebar && (
+            <IconButton color="primary" aria-label="Open navigation" onClick={() => setMenuOpen(true)} sx={{ display: { md: "none" } }}>
+              <MenuIcon />
+            </IconButton>
+          )}
           <Link href={site.base} underline="none" noWrap sx={{ fontFamily: DISPLAY_FONT, fontSize: { xs: "1.1rem", sm: "1.5rem" }, mr: "auto" }}>
             {site.title}
           </Link>
@@ -66,9 +69,11 @@ function Layout({ data, article, Page }: AppProps) {
       </Drawer>
 
       <Box sx={{ display: "flex", flex: 1, width: "100%", maxWidth: 1500, mx: "auto" }}>
-        <Box sx={{ display: { xs: "none", md: "block" }, width: SIDEBAR_WIDTH, flexShrink: 0, borderRight: 1, borderColor: "divider" }}>
-          <Box sx={{ position: "sticky", top: 70, maxHeight: "calc(100vh - 70px)", overflowY: "auto" }}>{sidebar}</Box>
-        </Box>
+        {showSidebar && (
+          <Box sx={{ display: { xs: "none", md: "block" }, width: SIDEBAR_WIDTH, flexShrink: 0, borderRight: 1, borderColor: "divider" }}>
+            <Box sx={{ position: "sticky", top: 70, maxHeight: "calc(100vh - 70px)", overflowY: "auto" }}>{sidebar}</Box>
+          </Box>
+        )}
 
         <Box component="main" sx={{ flex: 1, minWidth: 0, px: { xs: 2, sm: 5 }, py: 4 }}>
           <Box sx={{ maxWidth: 860, mx: "auto" }}>

@@ -24,6 +24,8 @@ export interface PageLink {
 export interface PageData {
   site: Pick<DocsConfig, "title" | "base" | "header" | "footer" | "theme">
   nav: NavNode[]
+  /** `false` hides the navigation sidebar. */
+  sidebar?: boolean
   route: string
   title: string
   html: string

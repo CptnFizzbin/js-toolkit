@@ -122,6 +122,7 @@ export interface PageConfig {
     navLabel?: string;
     order?: number;
     path?: string;
+    sidebar?: boolean;
     // (undocumented)
     title?: string;
 }

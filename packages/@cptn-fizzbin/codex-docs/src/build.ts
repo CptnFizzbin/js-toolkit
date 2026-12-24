@@ -144,6 +144,7 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
       ...shared,
       route: page.route,
       title: page.title,
+      sidebar: page.frontmatter.sidebar,
       html: rendered.html,
       component: page.component ? page.file : undefined,
       headings: rendered.headings,

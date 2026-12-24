@@ -18,6 +18,8 @@ export interface PageConfig {
   path?: string
   /** Position within a directory. */
   order?: number
+  /** `false` hides the navigation sidebar. */
+  sidebar?: boolean
 }
 
 /**

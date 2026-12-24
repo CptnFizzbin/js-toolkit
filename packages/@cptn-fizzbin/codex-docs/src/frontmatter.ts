@@ -9,6 +9,8 @@ const frontmatterSchema = z.looseObject({
   /** The page's full route. Relative values are resolved against its section. */
   path: z.string().optional(),
   order: z.number().optional(),
+  /** `false` hides the navigation sidebar. */
+  sidebar: z.boolean().optional(),
 })
 
 export type Frontmatter = z.output<typeof frontmatterSchema>
