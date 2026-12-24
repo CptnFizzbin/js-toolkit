@@ -15,7 +15,7 @@ import { NoTrackError } from "./errors/noTrackError.ts"
  */
 export class Cassette {
   private readonly cassetteFile: string
-  private data: Record<string, JsonValue[]> = {}
+  private data = new Map<string, JsonValue[]>()
 
   private readonly readIndexes = new Map<string, number>()
 
@@ -55,7 +55,11 @@ export class Cassette {
    * @public
    */
   public async load(): Promise<void> {
-    this.data = JSON.parse(await fs.readFile(this.cassetteFile, "utf-8"))
+    const parsed = JSON.parse(await fs.readFile(this.cassetteFile, "utf-8")) as Record<
+      string,
+      JsonValue[]
+    >
+    this.data = new Map<string, JsonValue[]>(Object.entries(parsed))
   }
 
   /**
@@ -66,7 +70,10 @@ export class Cassette {
    */
   public async save(): Promise<void> {
     await fs.mkdir(path.dirname(this.cassetteFile), { recursive: true })
-    await fs.writeFile(this.cassetteFile, JSON.stringify(this.data, null, 2))
+    await fs.writeFile(
+      this.cassetteFile,
+      JSON.stringify(Object.fromEntries(this.data), null, 2),
+    )
   }
 
   /**
@@ -88,18 +95,19 @@ export class Cassette {
    */
   public getNext(key: string): unknown {
     const index = this.readIndexes.get(key) ?? 0
+    const track = this.data.get(key)
 
-    if (!this.data[key]) throw new NoTrackError(key)
+    if (!track) throw new NoTrackError(key)
     if (!this.hasNext(key)) throw new EndOfTapeError(key)
 
-    const value = this.data[key][index]
+    const value = track[index]
     this.readIndexes.set(key, index + 1)
     return value
   }
 
   /** @public */
   public hasKey(key: string): boolean {
-    return key in this.data
+    return this.data.has(key)
   }
 
   /**
@@ -110,7 +118,8 @@ export class Cassette {
    */
   public hasNext(key: string): boolean {
     const index = this.readIndexes.get(key) ?? 0
-    return !!this.data[key] && index < this.data[key].length
+    const track = this.data.get(key)
+    return !!track && index < track.length
   }
 
   /**
@@ -123,12 +132,14 @@ export class Cassette {
    */
   public setNext(key: string, value: unknown): void {
     const index = this.readIndexes.get(key) ?? 0
+    let track = this.data.get(key)
 
-    if (!this.data[key]) {
-      this.data[key] = []
+    if (!track) {
+      track = []
+      this.data.set(key, track)
     }
 
-    this.data[key][index] = value as JsonValue
+    track[index] = value as JsonValue
     this.readIndexes.set(key, index + 1)
   }
 }
