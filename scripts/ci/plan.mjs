@@ -22,7 +22,7 @@ import { join } from "node:path"
 
 // Last three LTS lines (Node 26 "Lithium", 24 "Krypton", 22 "Jod") plus the newest release.
 const NODE_VERSIONS = ["22", "24", "26", "latest"]
-const PRIMARY_NODE = "24"
+const PRIMARY_NODE = "26"
 const REACT_MAJORS = [19, 18, 17]
 
 // Changes outside packages/ that cannot affect any package.
