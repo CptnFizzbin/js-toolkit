@@ -1,7 +1,9 @@
 import Box from "@mui/material/Box"
+import Button from "@mui/material/Button"
 import Card from "@mui/material/Card"
-import CardActionArea from "@mui/material/CardActionArea"
+import CardActions from "@mui/material/CardActions"
 import CardContent from "@mui/material/CardContent"
+import Link from "@mui/material/Link"
 import Typography from "@mui/material/Typography"
 
 import { createPage, Divider, HEADING_FONT, Prose } from "@cptn-fizzbin/codex-docs/ui"
@@ -11,8 +13,10 @@ interface Group {
   title: string
   packages: {
     name: string
-    /** Its main documentation page, relative to the site's base. */
-    route: string
+    /** Its guide, relative to the site's base. */
+    guide?: string
+    /** Its API reference, relative to the site's base. */
+    api?: string
     summary: string
   }[]
 }
@@ -22,30 +26,30 @@ const GROUPS: Group[] = [
     id: "frameworks",
     title: "Application frameworks",
     packages: [
-      { name: "nexus-di", route: "frameworks/nexus-di/", summary: "Type-safe dependency injection for Node." },
-      { name: "nexus-di-express", route: "frameworks/nexus-di-express/", summary: "A Nexus DI context for every Express request." },
-      { name: "configly", route: "frameworks/configly/", summary: "YAML configuration, merged and validated." },
-      { name: "tasker", route: "frameworks/tasker/", summary: "Recurring background tasks that run on one instance at a time." },
+      { name: "nexus-di", guide: "frameworks/nexus-di/", api: "api/nexus-di/", summary: "Type-safe dependency injection for Node." },
+      { name: "nexus-di-express", guide: "frameworks/nexus-di-express/", api: "api/nexus-di-express/", summary: "A Nexus DI context for every Express request." },
+      { name: "configly", guide: "frameworks/configly/", api: "api/configly/", summary: "YAML configuration, merged and validated." },
+      { name: "tasker", guide: "frameworks/tasker/", api: "api/tasker/", summary: "Recurring background tasks that run on one instance at a time." },
     ],
   },
   {
     id: "utilities",
     title: "Utilities",
     packages: [
-      { name: "errors", route: "utilities/errors/", summary: "Safe handling of anything that gets thrown." },
-      { name: "json", route: "utilities/json/", summary: "JSON types, type guards and deep traversal." },
-      { name: "vcr", route: "utilities/vcr/", summary: "Record and replay calls so tests run offline." },
-      { name: "dialog-ctrl", route: "api/dialog-ctrl/", summary: "Promise-based dialog controllers for React." },
+      { name: "errors", guide: "utilities/errors/", api: "api/errors/", summary: "Safe handling of anything that gets thrown." },
+      { name: "json", guide: "utilities/json/", api: "api/json/", summary: "JSON types, type guards and deep traversal." },
+      { name: "vcr", guide: "utilities/vcr/", api: "api/vcr/", summary: "Record and replay calls so tests run offline." },
+      { name: "dialog-ctrl", api: "api/dialog-ctrl/", summary: "Promise-based dialog controllers for React." },
     ],
   },
   {
     id: "tooling",
     title: "Build and release tooling",
     packages: [
-      { name: "eslint-plugin", route: "tooling/eslint-plugin/", summary: "Shared ESLint presets and custom rules." },
-      { name: "oxlint-plugin", route: "tooling/oxlint-plugin/", summary: "The same presets and rules for Oxlint." },
-      { name: "api-reports", route: "tooling/api-reports/", summary: "API Extractor and TSDoc base configuration." },
-      { name: "codex-docs", route: "tooling/codex-docs/", summary: "The static site generator behind this site." },
+      { name: "eslint-plugin", guide: "tooling/eslint-plugin/", api: "api/eslint-plugin/", summary: "Shared ESLint presets and custom rules." },
+      { name: "oxlint-plugin", guide: "tooling/oxlint-plugin/", api: "api/oxlint-plugin/", summary: "The same presets and rules for Oxlint." },
+      { name: "api-reports", guide: "tooling/api-reports/", summary: "API Extractor and TSDoc base configuration." },
+      { name: "codex-docs", guide: "tooling/codex-docs/", api: "api/codex-docs/", summary: "The static site generator behind this site." },
     ],
   },
 ]
@@ -64,15 +68,20 @@ function Tiles({ group, base }: { group: Group; base: string }) {
         }}
       >
         {group.packages.map((entry) => (
-          <Card key={entry.name} variant="outlined" sx={{ borderTop: "5px double", borderColor: "primary.main" }}>
-            <CardActionArea href={`${base}${entry.route}`} sx={{ height: "100%", display: "flex", alignItems: "flex-start", flexDirection: "column", justifyContent: "flex-start" }}>
-              <CardContent sx={{ overflowWrap: "anywhere" }}>
-                <Typography component="div" color="primary" gutterBottom sx={{ fontFamily: HEADING_FONT, fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.25 }}>
+          <Card key={entry.name} variant="outlined" sx={{ "position": "relative", "display": "flex", "flexDirection": "column", "borderTop": "5px double", "borderColor": "primary.main", "&:hover": { bgcolor: "action.hover" } }}>
+            <CardContent sx={{ flex: 1, overflowWrap: "anywhere" }}>
+              <Typography component="div" gutterBottom sx={{ fontFamily: HEADING_FONT, fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.25 }}>
+                {/* Stretched over the tile, so that all of it opens the main page. */}
+                <Link href={`${base}${entry.guide ?? entry.api}`} underline="none" sx={{ "&::after": { content: "\"\"", position: "absolute", inset: 0 } }}>
                   {entry.name}
-                </Typography>
-                <Typography variant="body2" color="text.secondary">{entry.summary}</Typography>
-              </CardContent>
-            </CardActionArea>
+                </Link>
+              </Typography>
+              <Typography variant="body2" color="text.secondary">{entry.summary}</Typography>
+            </CardContent>
+            <CardActions sx={{ "flexWrap": "wrap", "gap": 1, "px": 2, "pb": 2, "& > a": { position: "relative", m: 0 } }}>
+              {entry.guide && <Button size="small" variant="contained" href={`${base}${entry.guide}`} aria-label={`Get started with ${entry.name}`}>Get started</Button>}
+              {entry.api && <Button size="small" variant="outlined" href={`${base}${entry.api}`} aria-label={`${entry.name} API reference`}>API reference</Button>}
+            </CardActions>
           </Card>
         ))}
       </Box>

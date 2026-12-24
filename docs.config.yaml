@@ -17,11 +17,6 @@ footer:
 hero:
   title: The Fizzbin Toolkit
   tagline: Shared TypeScript packages
-  actions:
-    - label: Get started
-      href: /frameworks/nexus-di/
-    - label: API reference
-      href: /api/
 
 nav:
   - page: index.tsx
