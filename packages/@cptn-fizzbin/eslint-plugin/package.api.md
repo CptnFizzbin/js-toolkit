@@ -36,6 +36,7 @@ export interface FizzbinEslintPlugin {
         esm: readonly ConfigObject[];
         filenames: readonly ConfigObject[];
         browser: readonly ConfigObject[];
+        format: readonly ConfigObject[];
         codeStyle: readonly ConfigObject[];
         imports: readonly ConfigObject[];
         node: readonly ConfigObject[];
@@ -66,6 +67,7 @@ export interface RecommendedConfigOptions {
     // Warning: (ae-forgotten-export) The symbol "FilenamesProfileOptions" needs to be exported by the entry point index.d.mts
     filenames?: ProfileOptions<FilenamesProfileOptions>;
     imports?: ProfileOptions;
+    oxlint?: boolean;
     pathAliases?: ProfileOptions;
     react?: ProfileOptions;
     typescript?: ProfileOptions;

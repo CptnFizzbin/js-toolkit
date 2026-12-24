@@ -27,6 +27,7 @@ All packages are published under the `@cptn-fizzbin` scope.
 | Package                                              | Purpose                                                  |
 |------------------------------------------------------|----------------------------------------------------------|
 | [`@cptn-fizzbin/eslint-plugin`](eslint-plugin.md) | Shared ESLint configurations and custom rules            |
+| [`@cptn-fizzbin/oxlint-plugin`](oxlint-plugin.md) | Oxlint port of the shared ESLint configurations and rules |
 | [`@cptn-fizzbin/api-reports`](api-reports.md)     | Shared API Extractor and TSDoc base configuration        |
 
 ## Agent skills

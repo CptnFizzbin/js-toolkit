@@ -32,6 +32,8 @@ export interface FizzbinEslintPlugin {
     filenames: readonly ConfigObject[]
     /** Browser globals and type-aware linting. */
     browser: readonly ConfigObject[]
+    /** Formatting only (`codeStyle` + import ordering), for projects that lint with Oxlint. What `recommended` becomes when `oxlint` is a dependency. */
+    format: readonly ConfigObject[]
     /** Opinionated formatting via `@stylistic/eslint-plugin` (skip when using Prettier). */
     codeStyle: readonly ConfigObject[]
     /** Import ordering, cycle detection and import hygiene. */
@@ -81,6 +83,10 @@ const fizzbin: FizzbinEslintPlugin = {
 
     get filenames() {
       return profiles.filenames.create()
+    },
+
+    get format() {
+      return profiles.format.create()
     },
 
     get imports() {

@@ -1,4 +1,5 @@
 import type { EsmProfileOptions, FilenamesProfileOptions } from "./profiles.ts"
+import { detectOxlint } from "./profiles.ts"
 import * as profiles from "./profiles.ts"
 import type { ProfileOptions } from "./utils/profileFactory.ts"
 import { createProfileFactory } from "./utils/profileFactory.ts"
@@ -31,11 +32,23 @@ export interface RecommendedConfigOptions {
   /** Include the `codeStyle` config. @defaultValue `true` unless Prettier is detected */
   codeStyle?: ProfileOptions
 
+  /**
+   * Switch to formatting-only mode, leaving all linting to Oxlint (see the `format` config).
+   * When enabled, the lint profile options above are ignored.
+   * @defaultValue `true` when `oxlint` is a dependency of the project or of a parent `package.json`
+   */
+  oxlint?: boolean
+
   /** Include the `pathAliases` config. @defaultValue `true` when `package.json` `imports` or `tsconfig.json` `paths` define aliases */
   pathAliases?: ProfileOptions
 }
 
 export const recommended = createProfileFactory<RecommendedConfigOptions>((opts = {}) => {
+  // Oxlint covers linting, so ESLint only formats
+  if (opts.oxlint ?? detectOxlint()) {
+    return profiles.format.create(opts.codeStyle)
+  }
+
   return [
     ...profiles.base.create(opts.base),
     ...profiles.esm.create(opts.esm),

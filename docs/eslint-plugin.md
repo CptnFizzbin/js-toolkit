@@ -78,6 +78,12 @@ only when `"type": "module"`; never `.cjs`/`.cts`.
 `x as unknown as T` double assertions. It is registered under the
 `@cptn-fizzbin` prefix and enabled as `error` by the `typescript` preset.
 
+**Oxlint hybrid.** When `oxlint` is a dependency of the nearest `package.json`
+or any `package.json` above it, `recommended` becomes the `format` preset:
+`@stylistic` formatting and import ordering only, with no lint rules, so
+ESLint formats and [Oxlint](oxlint-plugin.md) lints. Override with
+`customize({ oxlint: true | false })`.
+
 ## API overview
 
 | Export | Kind | Description |
@@ -103,6 +109,7 @@ only when `"type": "module"`; never `.cjs`/`.cts`.
 | `pathAliases` | `@dword-design/import-alias/prefer-alias` using aliases from `package.json` `imports` / `tsconfig` `paths`; only include when the project defines aliases |
 | `codeStyle` | `@stylistic`: 2 spaces, double quotes, no semicolons, 1tbs; skip when using Prettier |
 | `react` | react + react-hooks recommended, React 19 JSX transform |
+| `format` | Formatting only: `codeStyle` + import ordering/spacing, TypeScript parser without type info. Used by `recommended` when `oxlint` is detected |
 | `browser` | Browser globals + `projectService` |
 | `node` | Node.js globals |
 
