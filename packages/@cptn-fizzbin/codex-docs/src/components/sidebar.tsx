@@ -1,5 +1,3 @@
-import ExpandLess from "@mui/icons-material/ExpandLess"
-import ExpandMore from "@mui/icons-material/ExpandMore"
 import Box from "@mui/material/Box"
 import Collapse from "@mui/material/Collapse"
 import IconButton from "@mui/material/IconButton"
@@ -7,6 +5,7 @@ import Link from "@mui/material/Link"
 import List from "@mui/material/List"
 import ListItem from "@mui/material/ListItem"
 import type { SxProps, Theme } from "@mui/material/styles"
+import { RiArrowDownSLine, RiArrowUpSLine } from "@remixicon/react"
 import { useState } from "react"
 
 import type { NavNode } from "#/navigation.ts"
@@ -56,7 +55,7 @@ function Item({ node, depth, base, route }: { node: NavNode; depth: number; base
             aria-expanded={open}
             onClick={() => setOpen(!open)}
           >
-            {open ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+            {open ? <RiArrowUpSLine size={20} /> : <RiArrowDownSLine size={20} />}
           </IconButton>
         )}
       </ListItem>

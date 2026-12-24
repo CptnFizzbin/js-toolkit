@@ -1,4 +1,3 @@
-import MenuIcon from "@mui/icons-material/Menu"
 import AppBar from "@mui/material/AppBar"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
@@ -9,6 +8,7 @@ import Link from "@mui/material/Link"
 import Toolbar from "@mui/material/Toolbar"
 import Typography from "@mui/material/Typography"
 import { ThemeProvider } from "@mui/material/styles"
+import { RiGithubFill, RiMenuLine } from "@remixicon/react"
 import type { ComponentType } from "react"
 import { useMemo, useState } from "react"
 
@@ -50,14 +50,21 @@ function Layout({ data, article, Page }: AppProps) {
         <Toolbar sx={{ gap: 1 }}>
           {showSidebar && (
             <IconButton color="primary" aria-label="Open navigation" onClick={() => setMenuOpen(true)} sx={{ display: { md: "none" } }}>
-              <MenuIcon />
+              <RiMenuLine />
             </IconButton>
           )}
           <Link href={site.base} underline="none" noWrap sx={{ fontFamily: DISPLAY_FONT, fontSize: { xs: "1.1rem", sm: "1.5rem" }, mr: "auto" }}>
             {site.title}
           </Link>
           {site.header.links.map((link) => (
-            <Button key={link.href} href={link.href} sx={{ display: { xs: "none", sm: "inline-flex" } }}>{link.label}</Button>
+            <Button
+              key={link.href}
+              href={link.href}
+              startIcon={link.href.startsWith("https://github.com/") ? <RiGithubFill size={18} /> : undefined}
+              sx={{ display: { xs: "none", sm: "inline-flex" } }}
+            >
+              {link.label}
+            </Button>
           ))}
           <Search base={site.base} />
           <ModeToggle />

@@ -24,13 +24,15 @@ export function Hero({ title, tagline, actions = [], children }: HeroProps) {
       <Typography sx={{ fontSize: "1.2rem", letterSpacing: "0.2em", textTransform: "uppercase" }}>
         {tagline}
       </Typography>
-      <Box sx={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 2, mt: 3 }}>
-        {actions.map((action, index) => (
-          <Button key={action.href} href={action.href} size="large" variant={index === 0 ? "contained" : "outlined"}>
-            {action.label}
-          </Button>
-        ))}
-      </Box>
+      {actions.length > 0 && (
+        <Box sx={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 2, mt: 3 }}>
+          {actions.map((action, index) => (
+            <Button key={action.href} href={action.href} size="large" variant={index === 0 ? "contained" : "outlined"}>
+              {action.label}
+            </Button>
+          ))}
+        </Box>
+      )}
       {children}
       <Divider />
     </Box>

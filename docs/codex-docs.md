@@ -115,6 +115,13 @@ built from: `Hero`,
 `createDecoTheme` and the font stacks. Any MUI component works too, and picks up
 the site theme.
 
+The site's icons come from [Remix Icon](https://remixicon.com/). To use them in
+a component page, add `@remixicon/react` to your project:
+
+```tsx
+import { RiCodeSSlashLine } from "@remixicon/react"
+```
+
 ## Resolution order
 
 For routes, titles and labels, front matter wins over `docs.config.yaml`, which

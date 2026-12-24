@@ -39,14 +39,14 @@ nav:
         label: JSON
       - page: vcr.md
         label: VCR
+      - page: dialog-ctrl.md
+        label: Dialog Ctrl
   - label: Tooling
     items:
       - page: eslint-plugin.md
         label: ESLint plugin
       - page: oxlint-plugin.md
         label: Oxlint plugin
-      - page: api-reports.md
-        label: API reports
       - page: codex-docs.md
         label: Codex Docs
       - page: showcase.tsx

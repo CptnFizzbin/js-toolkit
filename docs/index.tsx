@@ -3,8 +3,11 @@ import Button from "@mui/material/Button"
 import Card from "@mui/material/Card"
 import CardActions from "@mui/material/CardActions"
 import CardContent from "@mui/material/CardContent"
+import IconButton from "@mui/material/IconButton"
 import Link from "@mui/material/Link"
+import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
+import { RiCodeSSlashLine } from "@remixicon/react"
 
 import { createPage, Divider, HEADING_FONT, Prose } from "@cptn-fizzbin/codex-docs/ui"
 
@@ -39,7 +42,7 @@ const GROUPS: Group[] = [
       { name: "errors", guide: "utilities/errors/", api: "api/errors/", summary: "Safe handling of anything that gets thrown." },
       { name: "json", guide: "utilities/json/", api: "api/json/", summary: "JSON types, type guards and deep traversal." },
       { name: "vcr", guide: "utilities/vcr/", api: "api/vcr/", summary: "Record and replay calls so tests run offline." },
-      { name: "dialog-ctrl", api: "api/dialog-ctrl/", summary: "Promise-based dialog controllers for React." },
+      { name: "dialog-ctrl", guide: "utilities/dialog-ctrl/", api: "api/dialog-ctrl/", summary: "Promise-based dialog controllers for React." },
     ],
   },
   {
@@ -48,7 +51,6 @@ const GROUPS: Group[] = [
     packages: [
       { name: "eslint-plugin", guide: "tooling/eslint-plugin/", api: "api/eslint-plugin/", summary: "Shared ESLint presets and custom rules." },
       { name: "oxlint-plugin", guide: "tooling/oxlint-plugin/", api: "api/oxlint-plugin/", summary: "The same presets and rules for Oxlint." },
-      { name: "api-reports", guide: "tooling/api-reports/", summary: "API Extractor and TSDoc base configuration." },
       { name: "codex-docs", guide: "tooling/codex-docs/", api: "api/codex-docs/", summary: "The static site generator behind this site." },
     ],
   },
@@ -78,9 +80,15 @@ function Tiles({ group, base }: { group: Group; base: string }) {
               </Typography>
               <Typography variant="body2" color="text.secondary">{entry.summary}</Typography>
             </CardContent>
-            <CardActions sx={{ "flexWrap": "wrap", "gap": 1, "px": 2, "pb": 2, "& > a": { position: "relative", m: 0 } }}>
-              {entry.guide && <Button size="small" variant="contained" href={`${base}${entry.guide}`} aria-label={`Get started with ${entry.name}`}>Get started</Button>}
-              {entry.api && <Button size="small" variant="outlined" href={`${base}${entry.api}`} aria-label={`${entry.name} API reference`}>API reference</Button>}
+            <CardActions disableSpacing sx={{ justifyContent: "space-between", px: 1, pb: 1 }}>
+              <Button href={`${base}${entry.guide ?? entry.api}`} aria-label={`Read more about ${entry.name}`} sx={{ position: "relative" }}>Read more</Button>
+              {entry.api && (
+                <Tooltip title="API reference">
+                  <IconButton color="primary" href={`${base}${entry.api}`} aria-label={`${entry.name} API reference`} sx={{ position: "relative" }}>
+                    <RiCodeSSlashLine size={20} />
+                  </IconButton>
+                </Tooltip>
+              )}
             </CardActions>
           </Card>
         ))}
@@ -108,7 +116,6 @@ export default createPage({
           Each runtime and ESLint package has a matching agent skill under
           {" "}<code>{".agents/skills/cptn-fizzbin/<package>/SKILL.md"}</code> (Nexus DI packages share
           the <code>nexus-di</code> skill) so coding agents can use these packages correctly.
-          {" "}<code>@cptn-fizzbin/api-reports</code> has no skill.
         </p>
       </Prose>
     </>

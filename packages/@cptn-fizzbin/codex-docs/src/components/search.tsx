@@ -1,4 +1,3 @@
-import SearchIcon from "@mui/icons-material/Search"
 import Box from "@mui/material/Box"
 import Dialog from "@mui/material/Dialog"
 import IconButton from "@mui/material/IconButton"
@@ -7,6 +6,7 @@ import ListItemButton from "@mui/material/ListItemButton"
 import ListItemText from "@mui/material/ListItemText"
 import TextField from "@mui/material/TextField"
 import Typography from "@mui/material/Typography"
+import { RiSearchLine } from "@remixicon/react"
 import { useEffect, useState } from "react"
 
 import type { SearchEntry } from "#/types.ts"
@@ -52,7 +52,7 @@ export function Search({ base }: { base: string }) {
   return (
     <>
       <IconButton color="primary" aria-label="Search" onClick={() => setOpen(true)}>
-        <SearchIcon />
+        <RiSearchLine />
       </IconButton>
       <Dialog open={open} onClose={() => setOpen(false)} fullWidth maxWidth="sm" aria-label="Search">
         <Box sx={{ p: 2, border: 3, borderStyle: "double", borderColor: "primary.main" }}>
