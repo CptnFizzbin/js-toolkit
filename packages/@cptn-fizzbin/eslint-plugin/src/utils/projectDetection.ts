@@ -51,6 +51,33 @@ export function readNearestPackageJson(cwd: string): { dir: string; pkg: Package
   }
 }
 
+/**
+ * Whether `name` is declared as a dependency in the nearest `package.json` or
+ * any `package.json` above it, so a dependency hoisted to a workspace root
+ * counts for every package below it.
+ */
+export function hasDependencyInAncestors(cwd: string, name: string): boolean {
+  let dir = cwd
+
+  for (;;) {
+    const found = findNearestFile(dir, ["package.json"])
+    if (!found) {
+      return false
+    }
+
+    const pkg = readNearestPackageJson(found.dir)?.pkg
+    if (pkg && hasDependency(pkg, name)) {
+      return true
+    }
+
+    const parent = dirname(found.dir)
+    if (parent === found.dir) {
+      return false
+    }
+    dir = parent
+  }
+}
+
 export function hasDependency(pkg: PackageJsonLike, name: string): boolean {
   return Boolean(
     pkg.dependencies?.[name]

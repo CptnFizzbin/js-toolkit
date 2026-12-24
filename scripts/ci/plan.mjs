@@ -3,6 +3,8 @@
 //   matrix   test matrix ({ include: [...] }) for the packages that need testing
 //   changed  names of packages to build, lint and pack
 //   build    names of packages to build (changed packages plus their workspace dependencies)
+//   lintMatrix  lint matrix ({ include: [...] }), one entry per changed package, each with the
+//            `yarn workspaces foreach` flags to build that package and its workspace dependencies
 //   hasChanged / hasTests   "true" when `changed` / `matrix` are non-empty
 //
 // With BASE_SHA set (pull requests), only packages touched by the diff against it are planned:
@@ -116,7 +118,24 @@ for (const name of [...affected].sort()) {
   }
 }
 
+// ---- Lint matrix -------------------------------------------------------------------------
+
+// A package is linted on its own job, so it only builds itself and its own dependencies
+// (lint steps such as api-report checks need dist output).
+function dependencyClosure(name) {
+  const closure = new Set([name])
+  for (const member of closure) for (const dep of packages.get(member).deps) closure.add(dep)
+  return [...closure].sort()
+}
+
+const lintInclude = [...affected].sort().map((name) => ({
+  package: name,
+  public: !packages.get(name).pkg.private,
+  buildFlags: dependencyClosure(name).map((member) => `--include ${member}`).join(" "),
+}))
+
 const outputs = {
+  lintMatrix: JSON.stringify({ include: lintInclude }),
   matrix: JSON.stringify({ include }),
   changed: JSON.stringify([...affected].sort()),
   build: JSON.stringify([...build].sort()),

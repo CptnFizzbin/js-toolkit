@@ -40,6 +40,7 @@ config array. Later entries win, so put project-specific overrides last.
 | `codeStyle`   | `@stylistic` formatting (2 spaces, double quotes, no semicolons, 1tbs). Skip when using Prettier |
 | `pathAliases` | Enforces path aliases from `package.json` `imports` / `tsconfig.json` `paths`. Only include when the project defines aliases |
 | `react`       | `eslint-plugin-react` and `react-hooks` recommended rules (React 19, JSX transform) |
+| `format`      | Formatting only (`codeStyle` + import ordering), no lint rules. What `recommended` becomes when `oxlint` is a dependency |
 | `browser`     | Browser globals and type-aware linting, for files that run in a browser             |
 | `node`        | Node.js globals, for config files, build scripts and server-side entry points       |
 
@@ -63,6 +64,35 @@ file must be covered by a `tsconfig.json`.
 
 Each config is also available as a named export
 (`import { recommended, codeStyle } from "@cptn-fizzbin/eslint-plugin"`).
+
+### Hybrid with Oxlint
+
+When `oxlint` is a dependency (dev or peer) of the nearest `package.json`, or of
+any `package.json` above it (so a workspace-root dependency counts),
+`recommended` switches into **formatting-only mode**: it becomes the `format`
+config (`@stylistic` code style, `package.json` style, and import ordering) and
+drops every lint rule, leaving linting to
+[`@cptn-fizzbin/oxlint-plugin`](../oxlint-plugin). Oxlint has no formatting
+rules, and ESLint keeps your exact style (e.g. operator line breaks) that
+`oxfmt` would change. The TypeScript parser is registered without type
+information, so formatting stays fast.
+
+```jsonc
+// package.json
+{
+  "scripts": {
+    "format": "eslint .",
+    "format:fix": "yarn format --fix",
+    "format:lint": "yarn format",
+    "code:fix": "oxlint --fix",
+    "code:lint": "oxlint"
+  }
+}
+```
+
+Force it either way with `fizzbin.customize({ oxlint: true | false })`. In
+formatting mode the other profile options are ignored; `codeStyle` still
+applies (and is skipped when Prettier is detected).
 
 ### Example: React project with path aliases
 
