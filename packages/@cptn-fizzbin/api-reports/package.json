@@ -46,9 +46,9 @@
     "tsc": "echo 'no types to check'",
     "tsc:fix": "yarn tsc",
     "tsc:lint": "yarn tsc",
-    "eslint": "eslint .",
-    "eslint:fix": "yarn eslint --fix",
-    "eslint:lint": "yarn eslint",
+    "oxlint": "oxlint",
+    "oxlint:fix": "yarn oxlint --fix",
+    "oxlint:lint": "yarn oxlint",
     "api-report": "echo 'no api reports to build'",
     "api-report:fix": "yarn build:api-report",
     "api-report:check": "echo 'no api reports to check'",
@@ -56,9 +56,9 @@
     "changeset": "yarn root:changeset"
   },
   "devDependencies": {
-    "@cptn-fizzbin/eslint-plugin": "workspace:^",
-    "@eslint/json": "^2.1.2",
-    "eslint": "^10.17.0",
-    "npm-run-all2": "^9.1.0"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^",
+    "npm-run-all2": "^9.1.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2008"
   }
 }

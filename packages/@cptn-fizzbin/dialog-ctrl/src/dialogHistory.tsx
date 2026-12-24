@@ -39,5 +39,6 @@ export const useDialogHistory = (): DialogHistory | undefined => {
   const configured = useManagerInstance().history
   if (configured) return configured
   if (typeof window === "undefined") return undefined
+  // eslint-disable-next-line react/globals -- module-level history is intentionally replaced here
   return (browserHistory ??= createBrowserHistory())
 }

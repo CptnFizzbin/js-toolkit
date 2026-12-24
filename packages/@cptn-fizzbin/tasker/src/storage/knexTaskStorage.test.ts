@@ -46,6 +46,7 @@ class FakeQueryBuilder {
     return Promise.resolve(this.returningValue)
   }
 
+  // eslint-disable-next-line unicorn/no-thenable -- knex query builders are thenables, so the fake is too
   then(onFulfilled: (value: undefined) => unknown, onRejected?: (reason: unknown) => unknown) {
     return Promise.resolve(undefined).then(onFulfilled, onRejected)
   }

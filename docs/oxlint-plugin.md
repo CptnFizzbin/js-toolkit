@@ -46,9 +46,9 @@ with profiles forced on/off or configured.
 | Preset | Summary |
 |--------|---------|
 | `recommended` | `base` + `esm` + `imports`, plus `typescript`, `filenames`, `react`, `pathAliases` when detected |
-| `base` | Ignores build output; `correctness` category; `eqeqeq`, `no-console`, `no-eval`, `no-shadow`, `max-depth` 4, `max-classes-per-file` 1, `default-case` |
+| `base` | Ignores build output; `correctness` category; the `@eslint/js` rules outside `correctness` (`no-empty`, `no-var`, `prefer-const`, ...), `eqeqeq`, `no-console`, `no-eval`, `no-shadow`, `max-depth` 4, `max-classes-per-file` 1, `default-case` |
 | `esm` | Bans `__dirname`/`__filename` in ESM files |
-| `typescript` | `typescript` plugin, type-aware (`switch-exhaustiveness-check`, `consistent-type-exports`), consistent type imports, `_`-prefixed unused vars allowed, `@cptn-fizzbin/no-as-unknown-as` |
+| `typescript` | `typescript` plugin, type-aware (`switch-exhaustiveness-check`, `consistent-type-exports`), consistent type imports, `no-explicit-any` and the other typescript-eslint recommended rules, `_`-prefixed unused vars allowed, type-checked-only `correctness` rules off, `@cptn-fizzbin/no-as-unknown-as` |
 | `filenames` | camelCase `.ts`/`.tsx` filenames via `unicorn/filename-case`, `**/routes/**` exempt |
 | `codeStyle` | Your `@stylistic` rules + import order via JS plugins (`@stylistic/eslint-plugin`, `perfectionist`); off when Prettier or `@cptn-fizzbin/eslint-plugin` is detected |
 | `imports` | `import` plugin: no cycles, no duplicates, extensions, first/newline-after-import |
@@ -60,7 +60,7 @@ with profiles forced on/off or configured.
 
 `codeStyle` runs the ESLint plugin's `@stylistic` rules and an equivalent
 import order (`perfectionist/sort-imports`) inside Oxlint, so no ESLint is
-needed. It reports nothing on the repo's existing ESLint-formatted sources.
+needed. It is how this repository is linted and formatted.
 
 ## Hybrid with ESLint
 

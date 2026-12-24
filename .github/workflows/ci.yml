@@ -34,7 +34,7 @@ jobs:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
         run: node scripts/ci/plan.mjs
 
-  # Repo-level checks: the root tsc/eslint and the workspace package conventions.
+  # Repo-level checks: the root tsc/oxlint and the workspace package conventions.
   lint-root:
     name: Lint · root
     runs-on: ubuntu-latest
@@ -61,7 +61,7 @@ jobs:
       # Build first: api-report checks and some lint rules need dist output.
       - name: Build ${{ matrix.package }} and its dependencies
         run: yarn workspaces foreach -Apt ${{ matrix.buildFlags }} run build
-      - name: Lint ${{ matrix.package }} (tsc, code, format, api-reports)
+      - name: Lint ${{ matrix.package }} (tsc, oxlint, api-reports)
         run: yarn workspace ${{ matrix.package }} run lint
       - name: Verify ${{ matrix.package }} can be packed
         if: matrix.public

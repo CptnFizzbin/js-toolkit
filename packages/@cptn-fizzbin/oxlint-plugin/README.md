@@ -82,8 +82,7 @@ uses `perfectionist/sort-imports`, configured to match `import-x/order`
 between groups, alphabetized). Run `oxlint --fix` twice for fixes that overlap.
 Pass `codeStyle: { sortImports: false }` to `customize` to skip the import order.
 
-On the repo's own sources (already formatted by the ESLint setup), `codeStyle`
-reports nothing. Not covered: `package.json` style (`eslint-plugin-package-json`).
+Not covered: `package.json` style (`eslint-plugin-package-json`).
 
 ## Hybrid with ESLint for formatting
 
@@ -125,7 +124,7 @@ script set instead of `eslint*` for packages that depend on `oxlint`.
 | `import-x/order` (alphabetized groups)  | `perfectionist/sort-imports` configured to match                       |
 | `eslint-plugin-package-json`            | Not ported (use the ESLint hybrid)                                     |
 | `check-file/filename-naming-convention` | `unicorn/filename-case`: only camel/pascal/snake/kebab; also enables unicorn's `correctness` rules |
-| `typescript-eslint` recommended         | Oxlint `typescript` plugin `correctness` rules                         |
+| `typescript-eslint` recommended         | Oxlint `typescript` `correctness` rules, minus the type-checked-only ones (e.g. `no-floating-promises`), plus `no-explicit-any`, `no-namespace` and others |
 | `eslint-plugin-react` + hooks           | Oxlint `react` plugin (hooks rules are built in)                       |
 | `eslint-plugin-n`                       | Oxlint `node` plugin                                                   |
 | `@typescript-eslint/no-unused-vars`     | Core `no-unused-vars` with the same `_` ignore patterns                |
