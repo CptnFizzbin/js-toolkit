@@ -5,6 +5,12 @@ MUI in an art deco theme, and builds API reference pages from
 [API Extractor](https://api-extractor.com/) `api.json` models. This site is
 built with it.
 
+## Installation
+
+```bash
+yarn add -D @cptn-fizzbin/codex-docs react react-dom @mui/material @emotion/react @emotion/styled
+```
+
 ## Usage
 
 ```bash
@@ -61,7 +67,7 @@ api:
 ```
 
 Without `nav`, the whole content directory is used. A plain string is shorthand
-for a `page` (ending in `.md`) or a `directory`.
+for a `page` (ending in `.md`, `.tsx` or `.jsx`) or a `directory`.
 
 ## Front matter
 
@@ -76,6 +82,37 @@ order: 1                  # position within a directory
 ```
 
 On a directory's `index.md`, `name` and `path` move the whole directory.
+
+## Component pages
+
+A `.tsx` or `.jsx` file in the content directory is a page too. It must default
+export a page made with `createPage`: `config` takes the same keys as markdown
+front matter, and `render` receives the page's `title`, `route` and `base`.
+
+```tsx
+import { createPage, Hero } from "@cptn-fizzbin/codex-docs/ui"
+
+export default createPage({
+  config: { title: "Playground", order: 2 },
+  render: ({ title }) => <Hero title={title} tagline="Try it out" />,
+})
+```
+
+- The component is rendered to HTML at build time and hydrated in the browser,
+  so event handlers work. Put hooks in a component
+  that `render` returns, which also keeps the rules-of-hooks lint happy. Do not touch `window` or `document` while
+  rendering; use `useEffect`.
+- Files and folders starting with `_` are helpers, not pages. Test and story
+  files are skipped.
+- Give headings an `id` to list them under "On this page".
+
+### UI components
+
+`@cptn-fizzbin/codex-docs/ui` exports `createPage` and the parts the site is
+built from: `Hero`,
+`Prose`, `Divider`, `Sunburst`, `Pager`, `Search`, `Sidebar`, `ModeToggle`,
+`createDecoTheme` and the font stacks. Any MUI component works too, and picks up
+the site theme.
 
 ## Resolution order
 

@@ -54,6 +54,7 @@ nav:
         label: API reports
       - page: codex-docs.md
         label: Codex Docs
+      - page: showcase.tsx
   - api: true
 
 api:

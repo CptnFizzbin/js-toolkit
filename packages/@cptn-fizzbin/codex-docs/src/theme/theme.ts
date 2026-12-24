@@ -34,6 +34,12 @@ export function createDecoTheme(options: DocsConfig["theme"]) {
     shape: { borderRadius: 0 },
     typography: {
       fontFamily: BODY_FONT,
+      h1: { fontFamily: HEADING_FONT },
+      h2: { fontFamily: HEADING_FONT },
+      h3: { fontFamily: HEADING_FONT },
+      h4: { fontFamily: HEADING_FONT },
+      h5: { fontFamily: HEADING_FONT },
+      h6: { fontFamily: HEADING_FONT },
       button: { letterSpacing: "0.18em", fontWeight: 600 },
     },
   })

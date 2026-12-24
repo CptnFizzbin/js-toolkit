@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box"
+import type { ReactNode } from "react"
 
 import { COLOR_ATTRIBUTE, HEADING_FONT } from "#/theme/theme.ts"
 
@@ -49,4 +50,11 @@ const styles = {
  */
 export function Article({ html = "" }: { html?: string }) {
   return <Box component="article" sx={styles} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />
+}
+
+/**
+ * The typography of markdown pages, for component pages that want it.
+ */
+export function Prose({ children }: { children?: ReactNode }) {
+  return <Box sx={styles}>{children}</Box>
 }

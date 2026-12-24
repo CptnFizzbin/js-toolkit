@@ -67,13 +67,18 @@ export async function serveDocs(options: LoadDocsConfigOptions, port: number): P
 
   let timer: NodeJS.Timeout | undefined
   let queue = Promise.resolve()
-  const rebuild = (): void => {
+  // Markdown edits reuse the browser bundle; anything else may change it.
+  let rebundle = false
+  const rebuild = (changed: string | null): void => {
+    rebundle ||= !changed?.endsWith(".md")
     clearTimeout(timer)
     timer = setTimeout(() => {
       queue = queue.then(async () => {
         try {
           config = await loadDocsConfig(options)
-          result = await buildDocs(config, { assets: result.assets, extraScript: RELOAD })
+          const assets = rebundle ? undefined : result.assets
+          rebundle = false
+          result = await buildDocs(config, { assets, extraScript: RELOAD })
           result.warnings.forEach((warning) => warn(`warning: ${warning}`))
           clients.forEach((client) => client.write("data: reload\n\n"))
           log("Rebuilt")
@@ -84,10 +89,10 @@ export async function serveDocs(options: LoadDocsConfigOptions, port: number): P
     }, 200)
   }
 
-  watch(config.content, { recursive: true }, rebuild)
+  watch(config.content, { recursive: true }, (_, name) => rebuild(name))
   const configName = options.configFile ?? "docs.config.yaml"
   watch(config.root, (_, name) => {
-    if (name && configName.endsWith(name)) rebuild()
+    if (name && configName.endsWith(name)) rebuild(name)
   })
 
   server.listen(port, () => log(`Serving on http://localhost:${port}${config.base}`))

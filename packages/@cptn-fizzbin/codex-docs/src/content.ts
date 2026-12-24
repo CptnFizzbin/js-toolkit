@@ -1,15 +1,24 @@
 import { glob, readFile } from "node:fs/promises"
 import { matchesGlob, resolve, sep } from "node:path"
 
+import type { ComponentType } from "react"
+
 import type { Frontmatter } from "./frontmatter.ts"
 import { parseFrontmatter } from "./frontmatter.ts"
+import type { PageProps } from "./types.ts"
 
-/** A markdown page before its route is known. */
+/** Extensions of the files that can be pages. */
+export const PAGE_EXTENSION = /\.(?:md|tsx|jsx)$/i
+
+/** A markdown or component page before its route is known. */
 export interface SourcePage {
   /** Path relative to the content directory, with `/` separators. */
   file: string
   frontmatter: Frontmatter
+  /** Markdown source. Empty for component pages. */
   body: string
+  /** Set for pages written as React components. */
+  component?: ComponentType<PageProps>
 }
 
 export function createSourcePage(file: string, source: string): SourcePage {
@@ -17,17 +26,32 @@ export function createSourcePage(file: string, source: string): SourcePage {
   return { file, frontmatter: data, body }
 }
 
-export async function readContent(contentDir: string, exclude: string[]): Promise<Map<string, SourcePage>> {
+async function findFiles(contentDir: string, pattern: string, exclude: string[]): Promise<string[]> {
   const files: string[] = []
-  for await (const entry of glob("**/*.md", { cwd: contentDir })) {
+  for await (const entry of glob(pattern, { cwd: contentDir })) {
     const file = entry.split(sep).join("/")
     if (file.split("/").includes("node_modules")) continue
-    if (exclude.some((pattern) => matchesGlob(file, pattern))) continue
+    if (exclude.some((excluded) => matchesGlob(file, excluded))) continue
     files.push(file)
   }
 
+  return files.sort()
+}
+
+/**
+ * Component files that are pages. Files and folders starting with `_` are
+ * helpers, and tests and stories are skipped.
+ */
+export async function findComponentFiles(contentDir: string, exclude: string[]): Promise<string[]> {
+  const files = await findFiles(contentDir, "**/*.{tsx,jsx}", exclude)
+
+  return files.filter((file) =>
+    !file.split("/").some((segment) => segment.startsWith("_")) && !/\.(?:test|spec|stories)\.[jt]sx$/.test(file))
+}
+
+export async function readContent(contentDir: string, exclude: string[]): Promise<Map<string, SourcePage>> {
   const pages = new Map<string, SourcePage>()
-  for (const file of files.sort()) {
+  for (const file of await findFiles(contentDir, "**/*.md", exclude)) {
     pages.set(file, createSourcePage(file, await readFile(resolve(contentDir, file), "utf8")))
   }
 

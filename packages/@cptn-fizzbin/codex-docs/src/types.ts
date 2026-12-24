@@ -2,6 +2,19 @@ import type { DocsConfig } from "./config.ts"
 import type { Heading } from "./markdown.ts"
 import type { NavNode } from "./navigation.ts"
 
+/**
+ * The props given to a page written as a React component.
+ *
+ * @public
+ */
+export interface PageProps {
+  title: string
+  /** Route of this page, such as `/guides/demo`. */
+  route: string
+  /** Path the site is hosted under, with leading and trailing slashes. */
+  base: string
+}
+
 export interface PageLink {
   label: string
   url: string
@@ -14,6 +27,8 @@ export interface PageData {
   route: string
   title: string
   html: string
+  /** Content file of the component to render in place of `html`. */
+  component?: string
   headings: Heading[]
   hero?: DocsConfig["hero"]
   previous?: PageLink

@@ -13,14 +13,18 @@ const frontmatterSchema = z.looseObject({
 
 export type Frontmatter = z.output<typeof frontmatterSchema>
 
-export function parseFrontmatter(source: string, file: string): { data: Frontmatter; body: string } {
-  const match = /^---\r?\n([\s\S]*?)\r?\n?---[ \t]*(?:\r?\n|$)/.exec(source)
-  if (!match) return { data: {}, body: source }
-
-  const result = frontmatterSchema.safeParse(parse(match[1] ?? "") ?? {})
+export function validateFrontmatter(value: unknown, file: string): Frontmatter {
+  const result = frontmatterSchema.safeParse(value ?? {})
   if (!result.success) {
     throw new Error(`Invalid front matter in ${file}:\n${z.prettifyError(result.error)}`)
   }
 
-  return { data: result.data, body: source.slice(match[0].length) }
+  return result.data
+}
+
+export function parseFrontmatter(source: string, file: string): { data: Frontmatter; body: string } {
+  const match = /^---\r?\n([\s\S]*?)\r?\n?---[ \t]*(?:\r?\n|$)/.exec(source)
+  if (!match) return { data: {}, body: source }
+
+  return { data: validateFrontmatter(parse(match[1] ?? ""), file), body: source.slice(match[0].length) }
 }

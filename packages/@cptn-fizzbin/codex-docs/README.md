@@ -4,7 +4,7 @@
 built with React and MUI in an art deco theme.
 
 ```bash
-yarn add -D @cptn-fizzbin/codex-docs
+yarn add -D @cptn-fizzbin/codex-docs react react-dom @mui/material @emotion/react @emotion/styled
 yarn codex build docs
 yarn codex serve docs
 ```

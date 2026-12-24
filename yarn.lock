@@ -534,6 +534,12 @@ __metadata:
     vitest: "npm:^5.1.2"
     yaml: "npm:^2.9.1"
     zod: "npm:^4.6.7"
+  peerDependencies:
+    "@emotion/react": ^11.14.0
+    "@emotion/styled": ^11.14.1
+    "@mui/material": ^9.6.0
+    react: ^19.0.0
+    react-dom: ^19.0.0
   bin:
     codex: ./bin/codex.mjs
   languageName: unknown
@@ -655,6 +661,9 @@ __metadata:
     "@cptn-fizzbin/codex-docs": "workspace:^"
     "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
+    "@emotion/react": "npm:^11.14.0"
+    "@emotion/styled": "npm:^11.14.1"
+    "@mui/material": "npm:^9.6.0"
     "@rollup/plugin-swc": "npm:^0.5.1"
     "@swc/core": "npm:^1.16.32"
     "@testing-library/dom": "npm:^10.4.2"

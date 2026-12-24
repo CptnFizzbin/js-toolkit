@@ -1,11 +1,12 @@
 import createCache from "@emotion/cache"
 import { CacheProvider } from "@emotion/react"
 import InitColorSchemeScript from "@mui/material/InitColorSchemeScript"
+import type { ComponentType } from "react"
 import { renderToStaticMarkup, renderToString } from "react-dom/server"
 
 import { App } from "./components/app.tsx"
 import { COLOR_ATTRIBUTE } from "./theme/theme.ts"
-import type { PageData } from "./types.ts"
+import type { PageData, PageProps } from "./types.ts"
 
 export interface Assets {
   script: string
@@ -15,7 +16,12 @@ export interface Assets {
 export const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
 
-export function renderPage(page: PageData, assets: Assets, extraScript = ""): string {
+export function renderPage(
+  page: PageData,
+  assets: Assets,
+  extraScript = "",
+  Page?: ComponentType<PageProps>,
+): string {
   const { html: article, ...data } = page
   const cache = createCache({ key: "deco" })
   // Collect styles here instead of emitting <style> tags between elements.
@@ -23,7 +29,7 @@ export function renderPage(page: PageData, assets: Assets, extraScript = ""): st
 
   const body = renderToString(
     <CacheProvider value={cache}>
-      <App data={data} article={article} />
+      <App data={data} article={article} Page={Page} />
     </CacheProvider>,
   )
 

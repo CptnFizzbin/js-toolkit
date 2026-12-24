@@ -1,5 +1,3 @@
-import DarkMode from "@mui/icons-material/DarkMode"
-import LightMode from "@mui/icons-material/LightMode"
 import MenuIcon from "@mui/icons-material/Menu"
 import AppBar from "@mui/material/AppBar"
 import Box from "@mui/material/Box"
@@ -10,14 +8,18 @@ import IconButton from "@mui/material/IconButton"
 import Link from "@mui/material/Link"
 import Toolbar from "@mui/material/Toolbar"
 import Typography from "@mui/material/Typography"
-import { ThemeProvider, useColorScheme } from "@mui/material/styles"
+import { ThemeProvider } from "@mui/material/styles"
+import type { ComponentType } from "react"
 import { useMemo, useState } from "react"
 
-import { Divider, Sunburst } from "#/theme/ornaments.tsx"
+import { Divider } from "#/theme/ornaments.tsx"
 import { createDecoTheme, DISPLAY_FONT, HEADING_FONT } from "#/theme/theme.ts"
-import type { ClientData, PageData, PageLink } from "#/types.ts"
+import type { ClientData, PageProps } from "#/types.ts"
 
 import { Article } from "./article.tsx"
+import { Hero } from "./hero.tsx"
+import { ModeToggle } from "./modeToggle.tsx"
+import { Pager } from "./pager.tsx"
 import { Search } from "./search.tsx"
 import { Sidebar } from "./sidebar.tsx"
 
@@ -27,57 +29,11 @@ interface AppProps {
   data: ClientData
   /** The article's HTML. Only the server passes it. */
   article?: string
+  /** The component of a component page. */
+  Page?: ComponentType<PageProps>
 }
 
-/** The mode is unknown while server rendering, so both icons are emitted and CSS picks one. */
-function ModeToggle() {
-  const { mode, systemMode, setMode } = useColorScheme()
-  const current = mode === "system" ? systemMode : mode
-
-  return (
-    <IconButton color="primary" aria-label="Toggle dark mode" onClick={() => setMode(current === "dark" ? "light" : "dark")}>
-      <Box component="span" sx={(theme) => ({ display: "flex", ...theme.applyStyles("dark", { display: "none" }) })}>
-        <DarkMode />
-      </Box>
-      <Box component="span" sx={(theme) => ({ display: "none", ...theme.applyStyles("dark", { display: "flex" }) })}>
-        <LightMode />
-      </Box>
-    </IconButton>
-  )
-}
-
-function Hero({ hero, title }: { hero: NonNullable<PageData["hero"]>; title: string }) {
-  return (
-    <Box component="header" sx={{ textAlign: "center", mb: 4 }}>
-      <Sunburst />
-      <Typography component="p" sx={{ fontFamily: DISPLAY_FONT, fontSize: { xs: "2.2rem", md: "3.6rem" }, color: "primary.main", mt: 2 }}>
-        {hero.title ?? title}
-      </Typography>
-      <Typography sx={{ fontSize: "1.2rem", letterSpacing: "0.2em", textTransform: "uppercase" }}>
-        {hero.tagline}
-      </Typography>
-      <Box sx={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 2, mt: 3 }}>
-        {hero.actions.map((action, index) => (
-          <Button key={action.href} href={action.href} size="large" variant={index === 0 ? "contained" : "outlined"}>
-            {action.label}
-          </Button>
-        ))}
-      </Box>
-      <Divider />
-    </Box>
-  )
-}
-
-function Pager({ previous, next }: { previous?: PageLink; next?: PageLink }) {
-  return (
-    <Box component="nav" aria-label="Pages" sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
-      {previous ? <Button href={previous.url} variant="outlined">← {previous.label}</Button> : <span />}
-      {next ? <Button href={next.url} variant="outlined">{next.label} →</Button> : <span />}
-    </Box>
-  )
-}
-
-function Layout({ data, article }: AppProps) {
+function Layout({ data, article, Page }: AppProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { site, nav, route } = data
   const toc = data.headings.filter((heading) => heading.level === 2 || heading.level === 3)
@@ -116,8 +72,10 @@ function Layout({ data, article }: AppProps) {
 
         <Box component="main" sx={{ flex: 1, minWidth: 0, px: { xs: 2, sm: 5 }, py: 4 }}>
           <Box sx={{ maxWidth: 860, mx: "auto" }}>
-            {data.hero && <Hero hero={data.hero} title={site.title} />}
-            <Article html={article} />
+            {data.hero && <Hero {...data.hero} title={data.hero.title ?? site.title} />}
+            {Page
+              ? <Box component="article"><Page title={data.title} route={route} base={site.base} /></Box>
+              : <Article html={article} />}
             <Divider />
             <Pager previous={data.previous} next={data.next} />
           </Box>
@@ -153,13 +111,13 @@ function Layout({ data, article }: AppProps) {
   )
 }
 
-export function App({ data, article }: AppProps) {
+export function App({ data, article, Page }: AppProps) {
   const theme = useMemo(() => createDecoTheme(data.site.theme), [data.site.theme])
 
   return (
     <ThemeProvider theme={theme} defaultMode={data.site.theme.defaultMode}>
       <CssBaseline enableColorScheme />
-      <Layout data={data} article={article} />
+      <Layout data={data} article={article} Page={Page} />
     </ThemeProvider>
   )
 }

@@ -4,6 +4,8 @@
 
 ```ts
 
+import { ReactNode } from 'react';
+
 // @public
 export function buildDocs(config: DocsConfig, options?: BuildOptions): Promise<BuildResult>;
 
@@ -24,6 +26,9 @@ export interface BuildResult {
     pages: number;
     warnings: string[];
 }
+
+// @public
+export function createPage(page: PageDefinition): PageDefinition;
 
 // @public
 export interface DocsConfig {
@@ -110,6 +115,31 @@ export type NavItemConfig = string | {
     path?: string;
     items: NavItemConfig[];
 };
+
+// @public
+export interface PageConfig {
+    name?: string;
+    navLabel?: string;
+    order?: number;
+    path?: string;
+    // (undocumented)
+    title?: string;
+}
+
+// @public
+export interface PageDefinition {
+    // (undocumented)
+    config?: PageConfig;
+    render: (props: PageProps) => ReactNode;
+}
+
+// @public
+export interface PageProps {
+    base: string;
+    route: string;
+    // (undocumented)
+    title: string;
+}
 
 // Warnings were encountered during analysis:
 //

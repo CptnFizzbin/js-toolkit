@@ -2,7 +2,7 @@ import { posix } from "node:path"
 
 import type { NavItemConfig } from "./config.ts"
 import type { SourcePage } from "./content.ts"
-import { firstHeading } from "./content.ts"
+import { firstHeading, PAGE_EXTENSION } from "./content.ts"
 
 /** A node of the rendered navigation tree. */
 export interface NavNode {
@@ -54,9 +54,9 @@ export function joinRoute(base: string, path: string): string {
 /** Folder of the generated API pages. A `.` directory does not include it. */
 export const API_DIR = "__api__"
 
-const isIndex = (file: string): boolean => /(?:^|\/)(?:index|readme)\.md$/i.test(file)
+const isIndex = (file: string): boolean => /(?:^|\/)(?:index|readme)\.(?:md|tsx|jsx)$/i.test(file)
 
-const stem = (file: string): string => posix.basename(file, ".md")
+const stem = (file: string): string => posix.basename(file).replace(PAGE_EXTENSION, "")
 
 const isUnder = (route: string, section: string): boolean =>
   section === "/" || route === section || route.startsWith(`${section}/`)
@@ -76,7 +76,7 @@ export function buildSite(sources: Map<string, SourcePage>, items: NavItemConfig
   const routed = new Map<string, RoutedPage>()
   const claimed = new Set<string>()
 
-  const isDirectory = (entry: string): boolean => !entry.endsWith(".md")
+  const isDirectory = (entry: string): boolean => !PAGE_EXTENSION.test(entry)
 
   const normalizeItem = (item: NavItemConfig): Exclude<NavItemConfig, string> => {
     if (typeof item !== "string") return item

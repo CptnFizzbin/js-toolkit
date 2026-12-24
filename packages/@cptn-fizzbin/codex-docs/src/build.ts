@@ -3,10 +3,12 @@ import { dirname, posix, relative, resolve } from "node:path"
 
 import { readApiPages } from "./api.ts"
 import { bundleClient } from "./bundle.ts"
+import { loadComponentPages } from "./components.ts"
 import type { DocsConfig, NavItemConfig } from "./config.ts"
-import { readContent } from "./content.ts"
+import { findComponentFiles, readContent } from "./content.ts"
 import { createMarkdownRenderer } from "./markdown.ts"
 import { API_DIR, buildSite, joinRoute } from "./navigation.ts"
+import { inspectComponent } from "./renderComponent.tsx"
 import type { Assets } from "./renderPage.tsx"
 import { escapeHtml, renderPage } from "./renderPage.tsx"
 import type { PageData, SearchEntry } from "./types.ts"
@@ -68,6 +70,8 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
 
   const warnings: string[] = []
   const sources = await readContent(content, config.exclude)
+  const componentFiles = await findComponentFiles(content, config.exclude)
+  for (const page of await loadComponentPages(config, componentFiles)) sources.set(page.file, page)
 
   let items: NavItemConfig[] = config.nav ?? ["."]
   if (config.api) {
@@ -88,7 +92,8 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
     assets = options.assets
   } else {
     await rm(outDir, { recursive: true, force: true })
-    assets = await bundleClient(outDir, base)
+    const components = new Map(componentFiles.map((file) => [file, resolve(content, file)]))
+    assets = await bundleClient(outDir, base, components)
   }
 
   const render = await createMarkdownRenderer()
@@ -129,19 +134,25 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
       return url
     }
 
-    const rendered = await render(page.body, page.title, { resolveUrl })
+    const rendered = page.component
+      ? {
+          html: "",
+          ...inspectComponent(page.component, { title: page.title, route: page.route, base }, config.theme),
+        }
+      : await render(page.body, page.title, { resolveUrl })
     const data: PageData = {
       ...shared,
       route: page.route,
       title: page.title,
       html: rendered.html,
+      component: page.component ? page.file : undefined,
       headings: rendered.headings,
       hero: page.route === "/" ? config.hero : undefined,
       previous: link(index - 1),
       next: link(index + 1),
     }
 
-    await write(resolve(outDir, `.${joinRoute("/", page.route)}`, "index.html"), renderPage(data, assets, options.extraScript))
+    await write(resolve(outDir, `.${joinRoute("/", page.route)}`, "index.html"), renderPage(data, assets, options.extraScript, page.component))
     search.push({
       title: page.title.replace(/`/g, ""),
       url: routeUrl(base, page.route),

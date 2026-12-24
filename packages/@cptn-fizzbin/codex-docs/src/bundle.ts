@@ -4,10 +4,16 @@ import { resolve } from "node:path"
 
 import { build } from "vite"
 
+import { SHARED_PACKAGES } from "./components.ts"
 import type { Assets } from "./renderPage.tsx"
 
-/** Bundles the browser entry, with fonts, into `<outDir>/assets`. */
-export async function bundleClient(outDir: string, base: string): Promise<Assets> {
+const VIRTUAL_PAGES = "virtual:codex-pages"
+
+/**
+ * Bundles the browser entry, with fonts and component pages, into
+ * `<outDir>/assets`. `components` maps each content file to its absolute path.
+ */
+export async function bundleClient(outDir: string, base: string, components: Map<string, string>): Promise<Assets> {
   const source = resolve(import.meta.dirname, "client.tsx")
   const entry = existsSync(source) ? source : resolve(import.meta.dirname, "client.mjs")
   const assetsDir = resolve(outDir, "assets")
@@ -19,6 +25,17 @@ export async function bundleClient(outDir: string, base: string): Promise<Assets
     logLevel: "warn",
     publicDir: false,
     oxc: { jsx: { runtime: "automatic" } },
+    resolve: { dedupe: SHARED_PACKAGES },
+    plugins: [{
+      name: "codex-pages",
+      resolveId: (id) => id === VIRTUAL_PAGES ? `\0${VIRTUAL_PAGES}` : undefined,
+      load: (id) => {
+        if (id !== `\0${VIRTUAL_PAGES}`) return undefined
+        const loaders = [...components].map(([file, path]) =>
+          `[${JSON.stringify(file)}]: () => import(${JSON.stringify(path)})`)
+        return `export default {${loaders.join(",")}}`
+      },
+    }],
     define: { "process.env.NODE_ENV": JSON.stringify("production") },
     build: {
       outDir: assetsDir,
@@ -43,6 +60,8 @@ export async function bundleClient(outDir: string, base: string): Promise<Assets
 
   return {
     script: `${base}assets/${chunk.file}`,
-    styles: (chunk.css ?? []).map((file) => `${base}assets/${file}`),
+    // Every chunk's CSS, so component pages are styled before their script runs.
+    styles: [...new Set(Object.values(manifest).flatMap((item) => item.css ?? []))]
+      .map((file) => `${base}assets/${file}`),
   }
 }
