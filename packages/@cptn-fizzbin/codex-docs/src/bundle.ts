@@ -9,6 +9,10 @@ import type { Assets } from "./renderPage.tsx"
 
 const VIRTUAL_PAGES = "virtual:codex-pages"
 
+/** A string literal for generated code. `JSON.stringify` leaves some of these raw. */
+const stringLiteral = (value: string): string =>
+  JSON.stringify(value).replace(/[<>\u2028\u2029]/g, (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, "0")}`)
+
 /**
  * Bundles the browser entry, with fonts and component pages, into
  * `<outDir>/assets`. `components` maps each content file to its absolute path.
@@ -32,7 +36,7 @@ export async function bundleClient(outDir: string, base: string, components: Map
       load: (id) => {
         if (id !== `\0${VIRTUAL_PAGES}`) return undefined
         const loaders = [...components].map(([file, path]) =>
-          `[${JSON.stringify(file)}]: () => import(${JSON.stringify(path)})`)
+          `[${stringLiteral(file)}]: () => import(${stringLiteral(path)})`)
         return `export default {${loaders.join(",")}}`
       },
     }],
