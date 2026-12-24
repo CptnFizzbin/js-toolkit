@@ -88,8 +88,9 @@ Not covered: `package.json` style (`eslint-plugin-package-json`).
 
 Oxlint only lints JavaScript and TypeScript, so `package.json` is linted by
 ESLint with [`eslint-plugin-package-json`](https://github.com/michaelfaith/eslint-plugin-package-json)'s
-`stylistic` rules (property order, script name casing, `bin` name casing,
-`exports` subpath style). Install `eslint` alongside this package, then:
+`recommended` rules (required and valid fields, sorted collections, no
+redundant entries) and `stylistic` rules (property order, script name casing,
+`bin` name casing, `exports` subpath style). Install `eslint` alongside this package, then:
 
 ```ts
 // eslint.config.ts

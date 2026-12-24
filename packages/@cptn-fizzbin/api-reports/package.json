@@ -8,42 +8,43 @@
     "directory": "packages/@cptn-fizzbin/api-reports"
   },
   "license": "MIT",
+  "author": "CptnFizzbin",
+  "sideEffects": false,
   "type": "module",
   "exports": {
+    "./CHANGELOG.md": "./CHANGELOG.md",
     "./api-extractor-base.json": "./src/api-extractor-base.json",
-    "./tsdoc-base.json": "./src/tsdoc-base.json",
     "./package.json": "./package.json",
-    "./CHANGELOG.md": "./CHANGELOG.md"
+    "./tsdoc-base.json": "./src/tsdoc-base.json"
   },
   "files": [
     "api-extractor-base.json",
     "tsdoc-base.json",
-    "CHANGELOG.md",
-    "README.md"
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "prepack": "yarn build",
-    "fix": "npm-run-all -lsn '*:fix'",
-    "lint": "npm-run-all -lsn '*:lint'",
+    "api-report": "echo 'no api reports to build'",
+    "api-report:check": "echo 'no api reports to check'",
+    "api-report:fix": "yarn build:api-report",
     "build": "echo 'no build step'",
     "build:api-report": "yarn api-report",
-    "test": "echo 'no types to run'",
-    "test:watch": "yarn test --watch",
-    "test:ui": "yarn test --ui",
-    "tsc": "echo 'no types to check'",
-    "tsc:fix": "yarn tsc",
-    "tsc:lint": "yarn tsc",
+    "changeset": "yarn root:changeset",
+    "clean": "rimraf dist",
+    "fix": "npm-run-all -lsn '*:fix'",
+    "lint": "npm-run-all -lsn '*:lint'",
     "oxlint": "oxlint",
     "oxlint:fix": "yarn oxlint --fix",
     "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
     "package-json": "eslint package.json",
     "package-json:fix": "yarn package-json --fix",
     "package-json:lint": "yarn package-json",
-    "api-report": "echo 'no api reports to build'",
-    "api-report:fix": "yarn build:api-report",
-    "api-report:check": "echo 'no api reports to check'",
-    "clean": "rimraf dist",
-    "changeset": "yarn root:changeset"
+    "test": "echo 'no types to run'",
+    "test:ui": "yarn test --ui",
+    "test:watch": "yarn test --watch",
+    "tsc": "echo 'no types to check'",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
   },
   "devDependencies": {
     "@cptn-fizzbin/oxlint-plugin": "workspace:^",

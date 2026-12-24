@@ -2,13 +2,14 @@
   "name": "@cptn-fizzbin/tasker",
   "version": "0.1.1",
   "description": "Task scheduler and runner for Node applications",
-  "keywords": [],
   "repository": {
     "type": "git",
     "url": "https://github.com/CptnFizzbin/js-toolkit",
     "directory": "packages/@cptn-fizzbin/tasker"
   },
   "license": "MPL-2.0",
+  "author": "CptnFizzbin",
+  "sideEffects": false,
   "type": "module",
   "imports": {
     "#/*": "./src/*"
@@ -20,32 +21,31 @@
   "types": "./src/index.ts",
   "files": [
     "dist",
-    "CHANGELOG.md",
-    "README.md"
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "prepack": "yarn build",
+    "api-report": "yarn build && api-extractor run",
+    "api-report:check": "api-extractor run",
+    "api-report:fix": "yarn build:api-report",
     "build": "yarn clean && tsdown",
     "build:api-report": "yarn api-report --local",
+    "changeset": "yarn root:changeset",
+    "clean": "rimraf dist types node_modules/.tmp",
     "fix": "npm-run-all -lsn '*:fix'",
     "lint": "npm-run-all -lsn '*:lint'",
-    "tsc": "tsc --noEmit",
-    "tsc:fix": "yarn tsc",
-    "tsc:lint": "yarn tsc",
     "oxlint": "oxlint",
     "oxlint:fix": "yarn oxlint --fix",
     "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
     "package-json": "eslint package.json",
     "package-json:fix": "yarn package-json --fix",
     "package-json:lint": "yarn package-json",
     "test": "vitest",
-    "test:watch": "yarn test --watch",
     "test:ui": "yarn test --ui",
-    "api-report": "yarn build && api-extractor run",
-    "api-report:check": "api-extractor run",
-    "api-report:fix": "yarn build:api-report",
-    "clean": "rimraf dist types node_modules/.tmp",
-    "changeset": "yarn root:changeset"
+    "test:watch": "yarn test --watch",
+    "tsc": "tsc --noEmit",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
   },
   "dependencies": {
     "cron-parser": "^5.11.0",

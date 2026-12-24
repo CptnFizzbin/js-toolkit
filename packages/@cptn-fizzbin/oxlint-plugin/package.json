@@ -13,45 +13,46 @@
     "directory": "packages/@cptn-fizzbin/oxlint-plugin"
   },
   "license": "MIT",
+  "author": "CptnFizzbin",
+  "sideEffects": false,
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./plugin": "./src/plugin.ts",
-    "./path-aliases-plugin": "./src/pathAliasesPlugin.ts",
+    "./package-json": "./src/packageJsonConfig.ts",
     "./package.json": "./package.json",
-    "./stylistic-plugin": "./src/stylisticPlugin.ts",
+    "./path-aliases-plugin": "./src/pathAliasesPlugin.ts",
     "./perfectionist-plugin": "./src/perfectionistPlugin.ts",
-    "./package-json": "./src/packageJsonConfig.ts"
+    "./plugin": "./src/plugin.ts",
+    "./stylistic-plugin": "./src/stylisticPlugin.ts"
   },
   "types": "./src/index.ts",
   "files": [
     "dist",
-    "CHANGELOG.md",
-    "README.md"
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "prepack": "yarn build",
+    "api-report": "yarn build && api-extractor run",
+    "api-report:check": "api-extractor run",
+    "api-report:fix": "yarn build:api-report",
     "build": "yarn clean && tsdown",
     "build:api-report": "yarn api-report --local",
+    "changeset": "yarn root:changeset",
+    "clean": "rimraf dist types node_modules/.tmp",
     "fix": "npm-run-all -lsn '*:fix'",
     "lint": "npm-run-all -lsn '*:lint'",
-    "tsc": "tsc -b",
-    "tsc:fix": "yarn tsc",
-    "tsc:lint": "yarn tsc",
     "oxlint": "oxlint",
     "oxlint:fix": "yarn oxlint --fix",
     "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
     "package-json": "eslint package.json",
     "package-json:fix": "yarn package-json --fix",
     "package-json:lint": "yarn package-json",
     "test": "vitest",
-    "test:watch": "yarn test --watch",
     "test:ui": "yarn test --ui",
-    "api-report": "yarn build && api-extractor run",
-    "api-report:check": "api-extractor run",
-    "api-report:fix": "yarn build:api-report",
-    "clean": "rimraf dist types node_modules/.tmp",
-    "changeset": "yarn root:changeset"
+    "test:watch": "yarn test --watch",
+    "tsc": "tsc -b",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
   },
   "dependencies": {
     "@dword-design/eslint-plugin-import-alias": "^8.1.8",

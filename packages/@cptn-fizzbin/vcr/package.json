@@ -8,6 +8,8 @@
     "directory": "packages/@cptn-fizzbin/vcr"
   },
   "license": "MPL-2.0",
+  "author": "CptnFizzbin",
+  "sideEffects": false,
   "type": "module",
   "imports": {
     "#/*": "./src/*"
@@ -20,32 +22,31 @@
   "files": [
     "dist",
     "types",
-    "CHANGELOG.md",
-    "README.md"
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "prepack": "yarn build",
-    "build:api-report": "yarn api-report --local",
-    "build": "yarn clean && tsdown",
-    "fix": "npm-run-all -lsn '*:fix'",
-    "lint": "npm-run-all -lsn '*:lint'",
-    "test": "vitest",
-    "test:watch": "yarn test --watch",
-    "test:ui": "yarn test --ui",
-    "tsc": "tsc -b",
-    "tsc:fix": "yarn tsc",
-    "tsc:lint": "yarn tsc",
-    "oxlint": "oxlint",
-    "oxlint:fix": "yarn oxlint --fix",
-    "oxlint:lint": "yarn oxlint",
-    "package-json": "eslint package.json",
-    "package-json:fix": "yarn package-json --fix",
-    "package-json:lint": "yarn package-json",
     "api-report": "yarn build && api-extractor run",
     "api-report:check": "api-extractor run",
     "api-report:fix": "yarn build:api-report",
+    "build": "yarn clean && tsdown",
+    "build:api-report": "yarn api-report --local",
+    "changeset": "yarn root:changeset",
     "clean": "rimraf dist types node_modules/.tmp",
-    "changeset": "yarn root:changeset"
+    "fix": "npm-run-all -lsn '*:fix'",
+    "lint": "npm-run-all -lsn '*:lint'",
+    "oxlint": "oxlint",
+    "oxlint:fix": "yarn oxlint --fix",
+    "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
+    "package-json": "eslint package.json",
+    "package-json:fix": "yarn package-json --fix",
+    "package-json:lint": "yarn package-json",
+    "test": "vitest",
+    "test:ui": "yarn test --ui",
+    "test:watch": "yarn test --watch",
+    "tsc": "tsc -b",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
   },
   "dependencies": {
     "@cptn-fizzbin/json": "workspace:^"
