@@ -46,8 +46,9 @@
   },
   "dependencies": {
     "@dword-design/eslint-plugin-import-alias": "^8.1.8",
+    "@eslint/compat": "^2.1.1",
     "@eslint/core": "^1.2.1",
-    "@eslint/js": "^9.39.5",
+    "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^6.1.0",
     "@typescript-eslint/utils": "^8.76.0",
     "eslint-import-resolver-typescript": "^4.4.6",
@@ -65,7 +66,7 @@
   "devDependencies": {
     "@cptn-fizzbin/api-reports": "workspace:^",
     "@microsoft/api-extractor": "^7.61.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "npm-run-all2": "^9.1.0",
     "rimraf": "^6.1.6",
     "tsdown": "^0.23.11",
@@ -75,7 +76,7 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
-    "eslint": "^9.0.0"
+    "eslint": "^10.0.0"
   },
   "engines": {
     "node": "^24.22.1 || >=26.12.1"
