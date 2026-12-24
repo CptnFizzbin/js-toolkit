@@ -26,7 +26,7 @@ const TYPES: Record<string, string> = {
 const RELOAD = "<script>new EventSource('/__reload').onmessage=()=>location.reload()</script>\n"
 
 /** Builds the site, serves it, and rebuilds when the config or content changes. */
-export async function serveDocs(options: LoadDocsConfigOptions, port: number): Promise<void> {
+export async function serveDocs(options: LoadDocsConfigOptions, portOverride?: number): Promise<void> {
   let config = await loadDocsConfig(options)
   let result = await buildDocs(config, { extraScript: RELOAD })
   result.warnings.forEach((warning) => warn(`warning: ${warning}`))
@@ -113,5 +113,7 @@ export async function serveDocs(options: LoadDocsConfigOptions, port: number): P
     if (name && configName.endsWith(name)) rebuild(name)
   })
 
-  server.listen(port, () => log(`Serving on http://localhost:${port}${config.base}`))
+  const { host } = config.server
+  const port = portOverride ?? config.server.port
+  server.listen(port, host, () => log(`Serving on http://${host.includes(":") ? `[${host}]` : host}:${port}${config.base}`))
 }

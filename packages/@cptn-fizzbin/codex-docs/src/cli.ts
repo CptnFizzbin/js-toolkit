@@ -9,13 +9,13 @@ import { serveDocs } from "./serve.ts"
 const USAGE = `Usage: codex <build|serve> [content-directory] [options]
 
   -c, --config <file>  Config file (default: docs.config.yaml)
-  -p, --port <number>  Port for "serve" (default: 4321)`
+  -p, --port <number>  Port for "serve" (default: server.port, or 4321)`
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     config: { type: "string", short: "c" },
-    port: { type: "string", short: "p", default: "4321" },
+    port: { type: "string", short: "p" },
     help: { type: "boolean", short: "h" },
   },
 })
@@ -27,7 +27,7 @@ if (values.help || (command !== "build" && command !== "serve")) {
   log(USAGE)
   process.exitCode = values.help ? 0 : 1
 } else if (command === "serve") {
-  await serveDocs(options, Number(values.port))
+  await serveDocs(options, values.port === undefined ? undefined : Number(values.port))
 } else {
   const config = await loadDocsConfig(options)
   const result = await buildDocs(config)

@@ -16,6 +16,7 @@ yarn add -D @cptn-fizzbin/codex-docs react react-dom @mui/material @emotion/reac
 ```bash
 codex build            # uses ./docs.config.yaml
 codex serve            # serve on http://localhost:4321 and rebuild on change
+codex serve -p 8080    # overrides server.port
 codex build docs       # no config file: navigation comes from the folders
 codex build -c site.yaml
 ```
@@ -31,15 +32,21 @@ resolved against its directory.
 ```yaml
 title: My Project
 base: /my-project/        # path the site is hosted under
-content: docs             # markdown directory
+paths:                    # path prefixes and the directories they stand for
+  "/": ./docs/            # the markdown directory (default: docs)
+  "~package/": ./packages/
 outDir: build/docs        # emptied on every build
 exclude: ["drafts/**"]
+server:                   # used by "codex serve"
+  port: 4321
+  host: localhost         # 0.0.0.0 to accept connections from other machines
 
 header:
   links:
     - { label: GitHub, href: "https://github.com/me/my-project" }
-footer:
-  text: My Project
+footer:                   # shown as "MIT · My Name"
+  license: MIT
+  copyright: My Name
 hero:                     # banner on the home page
   tagline: Do one thing well
   actions:
@@ -63,21 +70,29 @@ api:
   label: API Reference
   path: /api
   models:
-    - "packages/*/package.api.json"
+    - "~package/*/package.api.json"
 ```
 
 Without `nav`, the whole content directory is used. A plain string is shorthand
 for a `page` (ending in `.md`, `.tsx` or `.jsx`) or a `directory`.
 
+## Path prefixes
+
+Each key of `paths` is a prefix, ending in `/`, for a directory. `nav` entries
+and `api.models` patterns that start with one are read from that directory; the
+longest matching prefix wins. `/` is the content directory, which is also where
+`nav` entries without a prefix are looked up. Prefixes do not apply to links
+inside markdown.
+
 ## Markdown outside the content directory
 
 A `page` or `directory` in `nav` may point outside the content directory, so a
-file such as a package's README can be published where it is. Paths are still
-relative to the content directory:
+file such as a package's README can be published where it is. Use a prefix from
+`paths`, or a path relative to the content directory:
 
 ```yaml
 nav:
-  - page: ../packages/json/README.md      # published at /json
+  - page: ~package/json/README.md         # published at /json
     label: JSON
 ```
 

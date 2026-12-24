@@ -496,7 +496,7 @@
         {
           "kind": "Interface",
           "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig:interface",
-          "docComment": "/**\n * The validated site configuration. `root`, `content` and `outDir` are absolute.\n *\n * @public\n */\n",
+          "docComment": "/**\n * The validated site configuration. `root`, `content`, `outDir` and the targets\n * of `paths` are absolute. Prefixes in `nav` and `api.models` are already expanded.\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",
@@ -565,7 +565,7 @@
             {
               "kind": "PropertySignature",
               "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#content:member",
-              "docComment": "",
+              "docComment": "/**\n * The markdown directory, which is `paths[\"/\"]`.\n */\n",
               "excerptTokens": [
                 {
                   "kind": "Content",
@@ -654,7 +654,7 @@
                 },
                 {
                   "kind": "Content",
-                  "text": "{\n    text: string;\n  }"
+                  "text": "{\n    license?: string;\n    copyright?: string;\n  }"
                 },
                 {
                   "kind": "Content",
@@ -803,6 +803,38 @@
             },
             {
               "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#paths:member",
+              "docComment": "/**\n * Path prefixes and the directories they stand for.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "paths: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Record",
+                  "canonicalReference": "!Record:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, string>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "paths",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
               "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#root:member",
               "docComment": "",
               "excerptTokens": [
@@ -823,6 +855,33 @@
               "isOptional": false,
               "releaseTag": "Public",
               "name": "root",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#server:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "server: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "{\n    port: number;\n    host: string;\n  }"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "server",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
                 "endIndex": 2
@@ -990,7 +1049,7 @@
             {
               "kind": "PropertySignature",
               "canonicalReference": "@cptn-fizzbin/codex-docs!LoadDocsConfigOptions#content:member",
-              "docComment": "/**\n * Overrides the content directory.\n */\n",
+              "docComment": "/**\n * Overrides the content directory, `paths[\"/\"]`.\n */\n",
               "excerptTokens": [
                 {
                   "kind": "Content",
@@ -1020,7 +1079,7 @@
         {
           "kind": "TypeAlias",
           "canonicalReference": "@cptn-fizzbin/codex-docs!NavItemConfig:type",
-          "docComment": "/**\n * One entry of the `nav` list in `docs.config.yaml`. A plain string is a\n * page (`.md`, `.tsx` or `.jsx`) or a directory, relative to the content directory.\n * Markdown may be outside it, such as `../packages/json/README.md`.\n *\n * @public\n */\n",
+          "docComment": "/**\n * One entry of the `nav` list in `docs.config.yaml`. A plain string is a\n * page (`.md`, `.tsx` or `.jsx`) or a directory, relative to the content directory\n * or starting with a prefix from `paths`. Markdown may be outside the content\n * directory, such as `~package/json/README.md`.\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",

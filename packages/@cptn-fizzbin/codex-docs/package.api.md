@@ -39,7 +39,6 @@ export interface DocsConfig {
         models: string[];
     };
     base: string;
-    // (undocumented)
     content: string;
     // (undocumented)
     description: string;
@@ -47,7 +46,8 @@ export interface DocsConfig {
     exclude: string[];
     // (undocumented)
     footer?: {
-        text: string;
+        license?: string;
+        copyright?: string;
     };
     // (undocumented)
     header: {
@@ -63,8 +63,14 @@ export interface DocsConfig {
     nav?: NavItemConfig[];
     // (undocumented)
     outDir: string;
+    paths: Record<string, string>;
     // (undocumented)
     root: string;
+    // (undocumented)
+    server: {
+        port: number;
+        host: string;
+    };
     // (undocumented)
     theme: {
         defaultMode: "light" | "dark" | "system";
@@ -144,6 +150,6 @@ export interface PageProps {
 
 // Warnings were encountered during analysis:
 //
-// dist/config.d.mts:55:5 - (ae-forgotten-export) The symbol "DocsLink" needs to be exported by the entry point index.d.mts
+// dist/config.d.mts:60:5 - (ae-forgotten-export) The symbol "DocsLink" needs to be exported by the entry point index.d.mts
 
 ```

@@ -116,7 +116,7 @@ function Layout({ data, article, Page }: AppProps) {
 
       {site.footer && (
         <Box component="footer" sx={{ borderTop: "5px double", borderColor: "primary.main", p: 3, textAlign: "center" }}>
-          <Typography variant="body2" sx={{ letterSpacing: "0.14em" }}>{site.footer.text}</Typography>
+          <Typography variant="body2" sx={{ letterSpacing: "0.14em" }}>{[site.footer.license, site.footer.copyright].filter(Boolean).join(" · ")}</Typography>
         </Box>
       )}
     </Box>
