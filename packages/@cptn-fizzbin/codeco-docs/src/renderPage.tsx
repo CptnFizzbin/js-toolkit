@@ -15,14 +15,15 @@ export interface Assets {
 export const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
 
-export function renderPage(data: PageData, assets: Assets, extraScript = ""): string {
+export function renderPage(page: PageData, assets: Assets, extraScript = ""): string {
+  const { html: article, ...data } = page
   const cache = createCache({ key: "deco" })
   // Collect styles here instead of emitting <style> tags between elements.
   cache.compat = true
 
   const body = renderToString(
     <CacheProvider value={cache}>
-      <App data={data} />
+      <App data={data} article={article} />
     </CacheProvider>,
   )
 
@@ -31,7 +32,7 @@ export function renderPage(data: PageData, assets: Assets, extraScript = ""): st
   const colorScript = renderToStaticMarkup(
     <InitColorSchemeScript attribute={COLOR_ATTRIBUTE} defaultMode={data.site.theme.defaultMode} />,
   )
-  const json = JSON.stringify({ ...data, html: undefined }).replace(/</g, "\\u003c")
+  const json = JSON.stringify(data).replace(/</g, "\\u003c")
   const title = data.route === "/" ? data.site.title : `${data.title.replace(/`/g, "")} · ${data.site.title}`
 
   return `<!doctype html>

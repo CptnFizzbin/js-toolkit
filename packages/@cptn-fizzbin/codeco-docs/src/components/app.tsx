@@ -23,6 +23,12 @@ import { Sidebar } from "./sidebar.tsx"
 
 const SIDEBAR_WIDTH = 290
 
+interface AppProps {
+  data: ClientData
+  /** The article's HTML. Only the server passes it. */
+  article?: string
+}
+
 /** The mode is unknown while server rendering, so both icons are emitted and CSS picks one. */
 function ModeToggle() {
   const { mode, systemMode, setMode } = useColorScheme()
@@ -71,7 +77,7 @@ function Pager({ previous, next }: { previous?: PageLink; next?: PageLink }) {
   )
 }
 
-function Layout({ data }: { data: ClientData }) {
+function Layout({ data, article }: AppProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { site, nav, route } = data
   const toc = data.headings.filter((heading) => heading.level === 2 || heading.level === 3)
@@ -111,7 +117,7 @@ function Layout({ data }: { data: ClientData }) {
         <Box component="main" sx={{ flex: 1, minWidth: 0, px: { xs: 2, sm: 5 }, py: 4 }}>
           <Box sx={{ maxWidth: 860, mx: "auto" }}>
             {data.hero && <Hero hero={data.hero} title={site.title} />}
-            <Article html={data.html} />
+            <Article html={article} />
             <Divider />
             <Pager previous={data.previous} next={data.next} />
           </Box>
@@ -147,13 +153,13 @@ function Layout({ data }: { data: ClientData }) {
   )
 }
 
-export function App({ data }: { data: ClientData }) {
+export function App({ data, article }: AppProps) {
   const theme = useMemo(() => createDecoTheme(data.site.theme), [data.site.theme])
 
   return (
     <ThemeProvider theme={theme} defaultMode={data.site.theme.defaultMode}>
       <CssBaseline enableColorScheme />
-      <Layout data={data} />
+      <Layout data={data} article={article} />
     </ThemeProvider>
   )
 }

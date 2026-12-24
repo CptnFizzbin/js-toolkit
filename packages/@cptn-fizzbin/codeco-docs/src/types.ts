@@ -24,7 +24,7 @@ export interface PageData {
  * What the browser needs to hydrate a page. The article's HTML is left out: it is
  * already in the document and is never written again.
  */
-export type ClientData = Omit<PageData, "html"> & { html?: string }
+export type ClientData = Omit<PageData, "html">
 
 /** One page of the search index. */
 export interface SearchEntry {
