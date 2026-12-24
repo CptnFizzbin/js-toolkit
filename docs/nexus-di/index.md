@@ -15,7 +15,7 @@ integration see [`@cptn-fizzbin/nexus-di-express`](../nexus-di-express.md).
 yarn add @cptn-fizzbin/nexus-di
 ```
 
-Requires Node `^24.22.1 || >=26.12.1`.
+Requires Node `^22.24.0 || ^24.22.1 || >=26.12.1`.
 
 ## Getting started
 

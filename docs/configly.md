@@ -18,7 +18,7 @@ yarn add @cptn-fizzbin/configly
 - **Peer dependencies:** none.
 - **Runtime dependencies:** `@cptn-fizzbin/json`, `@standard-schema/spec`, `ts-deepmerge`, `yaml`.
 - **Optional:** a Standard Schema library for validation, e.g. `yarn add zod`.
-- **Node:** `^24.22.1 || >=26.12.1`.
+- **Node:** `^22.24.0 || ^24.22.1 || >=26.12.1`.
 
 ## Getting started
 

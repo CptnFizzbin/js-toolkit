@@ -16,7 +16,7 @@ yarn add -D @cptn-fizzbin/vcr
 | Requirement | Value |
 |---|---|
 | Module format | ESM only |
-| Node.js | `^24.22.1 \|\| >=26.12.1` |
+| Node.js | `^22.24.0 \|\| ^24.22.1 \|\| >=26.12.1` |
 | Dependencies | `@cptn-fizzbin/json` (installed automatically) |
 | Peer dependencies | none |
 

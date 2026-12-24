@@ -19,7 +19,7 @@ new VCR({ cassettesDir, mode }) → vcr.use("name.json") → vcr.wrap*(key, fn) 
 yarn add -D @cptn-fizzbin/vcr
 ```
 
-ESM only, Node `^24.22.1 || >=26.12.1`. Values are typed as `JsonValue`
+ESM only, Node `^22.24.0 || ^24.22.1 || >=26.12.1`. Values are typed as `JsonValue`
 (from `@cptn-fizzbin/json`) by default.
 
 ## Quick start

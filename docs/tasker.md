@@ -14,7 +14,7 @@ yarn add @cptn-fizzbin/tasker
 ```
 
 `KnexTaskStorage` needs `knex` (an optional peer dependency) plus a driver, e.g. `yarn add knex pg`.
-Requires Node `^24.22.1 || >=26.12.1`.
+Requires Node `^22.24.0 || ^24.22.1 || >=26.12.1`.
 
 ## Getting started
 
