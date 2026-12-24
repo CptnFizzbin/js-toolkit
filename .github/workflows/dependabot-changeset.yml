@@ -1,0 +1,54 @@
+name: Dependabot changeset
+
+# pull_request_target so the token can push to the PR branch. The PR's code is never installed
+# or run: only the script from the base branch, which reads package.json files.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  changeset:
+    name: Add changeset
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout base (trusted scripts)
+        uses: actions/checkout@v7
+        with:
+          path: base
+          persist-credentials: false
+      - name: Checkout PR branch
+        uses: actions/checkout@v7
+        with:
+          path: pr
+          ref: ${{ github.event.pull_request.head.ref }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          fetch-depth: 0
+          # A token that can re-trigger CI. Pushes made with GITHUB_TOKEN don't start workflows,
+          # so the required "Changeset" check would never run on the new commit.
+          token: ${{ secrets.CHANGESET_PUSH_TOKEN || github.token }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Write changeset
+        id: write
+        working-directory: pr
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: node ../base/scripts/ci/dependabot-changeset.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit changeset
+        working-directory: pr
+        run: |
+          git add .changeset
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: add changeset"
+          git push
