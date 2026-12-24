@@ -22,29 +22,6 @@ export function detectTypescript(): boolean {
   return existsSync(join(dir, "tsconfig.json"))
 }
 
-/**
- * Type-aware rules in Oxlint's `correctness` category that typescript-eslint's
- * `recommended` (what the ESLint plugin enables) leaves off. Turned off so both
- * plugins report the same things.
- */
-const typeCheckedOnlyRules = [
-  "await-thenable",
-  "no-array-delete",
-  "no-base-to-string",
-  "no-duplicate-type-constituents",
-  "no-floating-promises",
-  "no-for-in-array",
-  "no-implied-eval",
-  "no-meaningless-void-operator",
-  "no-misused-spread",
-  "no-redundant-type-constituents",
-  "no-unsafe-unary-minus",
-  "no-useless-default-assignment",
-  "require-array-sort-compare",
-  "restrict-template-expressions",
-  "unbound-method",
-]
-
 const tsFileGlobs = [
   "**/*.ts",
   "**/*.tsx",
@@ -79,8 +56,6 @@ export const typescript = createProfileFactory<TypescriptProfileOptions>((opts =
       { name: "@cptn-fizzbin", specifier: "@cptn-fizzbin/oxlint-plugin/plugin" },
     ],
     ...(typeAware && { options: { typeAware: true } }),
-    // Top level rather than in the override, so they're also off for JS files
-    rules: Object.fromEntries(typeCheckedOnlyRules.map((rule) => [`typescript/${rule}`, "off"])),
     overrides: [
       {
         files: tsFileGlobs,

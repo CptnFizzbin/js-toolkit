@@ -20,7 +20,8 @@
     "./path-aliases-plugin": "./src/pathAliasesPlugin.ts",
     "./package.json": "./package.json",
     "./stylistic-plugin": "./src/stylisticPlugin.ts",
-    "./perfectionist-plugin": "./src/perfectionistPlugin.ts"
+    "./perfectionist-plugin": "./src/perfectionistPlugin.ts",
+    "./package-json": "./src/packageJsonConfig.ts"
   },
   "types": "./src/index.ts",
   "files": [
@@ -40,6 +41,9 @@
     "oxlint": "oxlint",
     "oxlint:fix": "yarn oxlint --fix",
     "oxlint:lint": "yarn oxlint",
+    "package-json": "eslint package.json",
+    "package-json:fix": "yarn package-json --fix",
+    "package-json:lint": "yarn package-json",
     "test": "vitest",
     "test:watch": "yarn test --watch",
     "test:ui": "yarn test --ui",
@@ -51,7 +55,9 @@
   },
   "dependencies": {
     "@dword-design/eslint-plugin-import-alias": "^8.1.8",
+    "@eslint/json": "^2.1.2",
     "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint-plugin-package-json": "^1.15.1",
     "eslint-plugin-perfectionist": "^5.14.0",
     "json5": "^2.2.3"
   },
@@ -70,10 +76,14 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
+    "eslint": "^10.0.0",
     "oxlint": ">=1.98.0",
     "oxlint-tsgolint": ">=7.0.2008"
   },
   "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
     "oxlint-tsgolint": {
       "optional": true
     }
@@ -138,7 +148,17 @@
           "default": "./dist/perfectionistPlugin.cjs"
         }
       },
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
+      "./package-json": {
+        "import": {
+          "types": "./dist/packageJsonConfig.d.mts",
+          "default": "./dist/packageJsonConfig.mjs"
+        },
+        "require": {
+          "types": "./dist/packageJsonConfig.d.cts",
+          "default": "./dist/packageJsonConfig.cjs"
+        }
+      }
     }
   }
 }

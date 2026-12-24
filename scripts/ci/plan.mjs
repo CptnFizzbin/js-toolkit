@@ -97,7 +97,7 @@ for (const name of build) for (const dep of packages.get(name).deps) build.add(d
 // ---- Test matrix -------------------------------------------------------------------------
 
 const include = []
-for (const name of [...affected].sort()) {
+for (const name of [...affected].sort((a, b) => a.localeCompare(b))) {
   const { pkg } = packages.get(name)
   if (pkg.private || !pkg.scripts?.test || pkg.scripts.test.startsWith("echo")) continue
 
@@ -125,10 +125,10 @@ for (const name of [...affected].sort()) {
 function dependencyClosure(name) {
   const closure = new Set([name])
   for (const member of closure) for (const dep of packages.get(member).deps) closure.add(dep)
-  return [...closure].sort()
+  return [...closure].sort((a, b) => a.localeCompare(b))
 }
 
-const lintInclude = [...affected].sort().map((name) => ({
+const lintInclude = [...affected].sort((a, b) => a.localeCompare(b)).map((name) => ({
   package: name,
   public: !packages.get(name).pkg.private,
   buildFlags: dependencyClosure(name).map((member) => `--include ${member}`).join(" "),
@@ -137,8 +137,8 @@ const lintInclude = [...affected].sort().map((name) => ({
 const outputs = {
   lintMatrix: JSON.stringify({ include: lintInclude }),
   matrix: JSON.stringify({ include }),
-  changed: JSON.stringify([...affected].sort()),
-  build: JSON.stringify([...build].sort()),
+  changed: JSON.stringify([...affected].sort((a, b) => a.localeCompare(b))),
+  build: JSON.stringify([...build].sort((a, b) => a.localeCompare(b))),
   hasChanged: String(affected.size > 0),
   hasTests: String(include.length > 0),
 }

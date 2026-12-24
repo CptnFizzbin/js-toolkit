@@ -113,7 +113,7 @@ export const parseData = async <TOutput = JsonObject>(
     const result = await options.schema["~standard"].validate(parsed)
 
     if (result.issues) {
-      const prettyIssues = result.issues.map((i) => `- ${i.path?.join(".") || "$root"}: ${i.message}`).join("\n")
+      const prettyIssues = result.issues.map((i) => `- ${i.path?.map((segment) => String(typeof segment === "object" ? segment.key : segment)).join(".") || "$root"}: ${i.message}`).join("\n")
       const error = new Error(`Config validation failed:\n${prettyIssues}`)
       logger.error(error)
       throw error

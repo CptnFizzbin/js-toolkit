@@ -1,5 +1,5 @@
 ---
-"@cptn-fizzbin/oxlint-plugin": patch
+"@cptn-fizzbin/oxlint-plugin": minor
 ---
 
-Match the ESLint plugin more closely: enable the `@eslint/js` and `typescript-eslint` recommended rules that Oxlint keeps outside its `correctness` category (`no-explicit-any`, `no-empty`, `prefer-const`, ...), and turn off the type-checked-only rules the ESLint plugin never enabled (`no-floating-promises`, `unbound-method`, ...).
+Add `./package-json`, an ESLint config for `package.json` style (`eslint-plugin-package-json`), since Oxlint cannot lint JSON. Also enable the `@eslint/js` and `typescript-eslint` recommended rules that Oxlint keeps outside its `correctness` category (`no-explicit-any`, `no-empty`, `prefer-const`, ...).

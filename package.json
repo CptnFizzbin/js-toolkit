@@ -42,6 +42,9 @@
     "root:oxlint": "oxlint --disable-nested-config",
     "root:oxlint:lint": "yarn root:oxlint",
     "root:oxlint:fix": "yarn root:oxlint --fix",
+    "root:package-json": "eslint package.json",
+    "root:package-json:lint": "yarn root:package-json",
+    "root:package-json:fix": "yarn root:package-json --fix",
     "root:changeset": "changeset"
   },
   "dependencies": {
@@ -62,6 +65,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/ui": "^5.1.2",
     "commander": "^15.1.0",
+    "eslint": "^10.17.0",
     "fallow": "^3.59.1",
     "jiti": "^2.7.0",
     "npm-run-all2": "^9.1.0",

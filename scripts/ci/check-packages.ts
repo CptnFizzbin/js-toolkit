@@ -37,6 +37,9 @@ const REQUIRED_SCRIPTS: Record<string, string> = {
   "oxlint": "oxlint",
   "oxlint:fix": "yarn oxlint --fix",
   "oxlint:lint": "yarn oxlint",
+  "package-json": "eslint package.json",
+  "package-json:fix": "yarn package-json --fix",
+  "package-json:lint": "yarn package-json",
 }
 
 const DEPENDENCY_FIELDS = ["dependencies", "devDependencies", "peerDependencies"] as const

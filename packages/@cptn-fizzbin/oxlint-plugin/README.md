@@ -84,10 +84,34 @@ Pass `codeStyle: { sortImports: false }` to `customize` to skip the import order
 
 Not covered: `package.json` style (`eslint-plugin-package-json`).
 
+## `package.json` style
+
+Oxlint only lints JavaScript and TypeScript, so `package.json` is linted by
+ESLint with [`eslint-plugin-package-json`](https://github.com/michaelfaith/eslint-plugin-package-json)'s
+`stylistic` rules (property order, script name casing, `bin` name casing,
+`exports` subpath style). Install `eslint` alongside this package, then:
+
+```ts
+// eslint.config.ts
+export { default } from "@cptn-fizzbin/oxlint-plugin/package-json"
+```
+
+```jsonc
+// package.json
+{
+  "scripts": {
+    "package-json": "eslint package.json",
+    "package-json:fix": "yarn package-json --fix",
+    "package-json:lint": "yarn package-json"
+  }
+}
+```
+
+In a monorepo, one `eslint.config.ts` at the root covers every workspace.
+
 ## Hybrid with ESLint for formatting
 
-If you would rather keep ESLint as the formatter (e.g. for `package.json`
-style rules), `codeStyle` is skipped automatically once
+If you would rather keep ESLint as the formatter, `codeStyle` is skipped automatically once
 `@cptn-fizzbin/eslint-plugin` is a dependency. Pair it with
 `@cptn-fizzbin/eslint-plugin`, which switches itself to a formatting-only
 mode whenever `oxlint` is a dependency, so each tool does one job:
@@ -122,9 +146,9 @@ script set instead of `eslint*` for packages that depend on `oxlint`.
 |-----------------------------------------|------------------------------------------------------------------------|
 | `codeStyle` (`@stylistic`)              | `codeStyle`: the same rules via JS plugin                              |
 | `import-x/order` (alphabetized groups)  | `perfectionist/sort-imports` configured to match                       |
-| `eslint-plugin-package-json`            | Not ported (use the ESLint hybrid)                                     |
+| `eslint-plugin-package-json`            | `./package-json`, run by ESLint (Oxlint cannot lint JSON)              |
 | `check-file/filename-naming-convention` | `unicorn/filename-case`: only camel/pascal/snake/kebab; also enables unicorn's `correctness` rules |
-| `typescript-eslint` recommended         | Oxlint `typescript` `correctness` rules, minus the type-checked-only ones (e.g. `no-floating-promises`), plus `no-explicit-any`, `no-namespace` and others |
+| `typescript-eslint` recommended         | Oxlint `typescript` `correctness` rules (stricter: includes type-checked ones), plus `no-explicit-any`, `no-namespace` and others |
 | `eslint-plugin-react` + hooks           | Oxlint `react` plugin (hooks rules are built in)                       |
 | `eslint-plugin-n`                       | Oxlint `node` plugin                                                   |
 | `@typescript-eslint/no-unused-vars`     | Core `no-unused-vars` with the same `_` ignore patterns                |
@@ -156,6 +180,7 @@ Oxlint from the package directory.
 ## Peer Dependencies
 
 - `oxlint` >=1.98.0
+- `eslint` ^10 (optional, only for `./package-json`)
 - `oxlint-tsgolint` (optional, for type-aware rules)
 
 ## License

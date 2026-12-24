@@ -16,7 +16,7 @@ describe("DialogCtrlProvider", () => {
 
     // Act
     act(() => {
-      result.current.ctrl.open()
+      void result.current.ctrl.open()
     })
 
     // Assert
@@ -45,7 +45,7 @@ describe("DialogCtrlProvider", () => {
 
     // Act
     act(() => {
-      result.current.open()
+      void result.current.open()
       result.current.close()
     })
 
@@ -71,8 +71,8 @@ describe("DialogCtrlProvider", () => {
       },
     )
     act(() => {
-      result.current.first.open()
-      result.current.second.open()
+      void result.current.first.open()
+      void result.current.second.open()
     })
 
     // Act
@@ -92,7 +92,7 @@ describe("DialogCtrlProvider", () => {
       wrapper: ({ children }) => <DialogCtrlProvider onAllDialogsClosed={onAllDialogsClosed}>{children}</DialogCtrlProvider>,
     })
     act(() => {
-      result.current.open()
+      void result.current.open()
     })
 
     // Act
@@ -113,7 +113,7 @@ describe("DialogCtrlProvider", () => {
 
     // Act
     act(() => {
-      first.result.current.ctrl.open()
+      void first.result.current.ctrl.open()
     })
 
     // Assert
@@ -132,7 +132,7 @@ describe("useDialogManager", () => {
 
     // Act
     act(() => {
-      result.current.ctrl.open()
+      void result.current.ctrl.open()
     })
     rerender()
     act(() => {
@@ -161,8 +161,8 @@ describe("useDialogManager", () => {
     const rendersBefore = rootRenders
 
     // Act
-    await act(() => screen.getByRole("button", { name: "open" }).click())
-    await act(() => screen.getByRole("button", { name: "read" }).click())
+    await act(async () => screen.getByRole("button", { name: "open" }).click())
+    await act(async () => screen.getByRole("button", { name: "read" }).click())
 
     // Assert
     expect(rootRenders).toBe(rendersBefore)
@@ -176,7 +176,7 @@ describe("useDialogManager", () => {
     // Act
     const before = [result.current.root.getOpenCount(), result.current.root.isAnyDialogOpen()]
     act(() => {
-      result.current.ctrl.open()
+      void result.current.ctrl.open()
     })
     const whileOpen = [result.current.root.getOpenCount(), result.current.root.isAnyDialogOpen()]
 
@@ -196,7 +196,7 @@ describe("useDialogManager", () => {
 
     // Act
     act(() => {
-      result.current.ctrl.open()
+      void result.current.ctrl.open()
       result.current.ctrl.close()
     })
     unsubscribe()
@@ -232,7 +232,7 @@ describe("useDialog outlet", () => {
   it("stops counting an open dialog when the component that rendered the outlet unmounts", async () => {
     // Arrange
     const { rerender } = render(renderApp(true))
-    await act(() => {
+    await act(async () => {
       screen.getByRole("button", { name: "open" }).click()
     })
     expect(screen.getByRole("status").textContent).toBe("1")

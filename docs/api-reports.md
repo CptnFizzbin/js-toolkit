@@ -107,5 +107,5 @@ as a supported block tag (alongside the standard `@defaultValue`).
 ## Testing
 
 There is nothing to test in this package itself (`build`, `tsc`, and `test`
-scripts are no-ops). Oxlint does not lint JSON, so its JSON files are not
-linted. Consumers validate their reports with `yarn api-report:check`.
+scripts are no-ops). Only its `package.json` is linted (`yarn package-json`);
+Oxlint does not lint the other JSON files. Consumers validate their reports with `yarn api-report:check`.

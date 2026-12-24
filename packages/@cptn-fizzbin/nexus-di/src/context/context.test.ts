@@ -455,7 +455,9 @@ describe("Context", () => {
       const dbRef = createServiceRef<Service>({
         id: "ctx.cleanup.using",
         factory: () => ({ name: "db" }),
-        cleanup: async () => void count++,
+        cleanup: async () => {
+          count++
+        },
       })
 
       // Act
@@ -475,7 +477,9 @@ describe("Context", () => {
       const dbRef = createServiceRef<Service>({
         id: "ctx.cleanup.once",
         factory: () => ({ name: "db" }),
-        cleanup: async () => void count++,
+        cleanup: async () => {
+          count++
+        },
       })
       const ctx = new ContextBuilder().add(dbRef).build()
 

@@ -27,7 +27,7 @@ export interface ResolutionOptions {
    *
    * If set to `__working_dir__` it will resolve relative to the process's working directory,
    */
-  relativeTo?: ResolvePathOption | string
+  relativeTo?: ResolvePathOption | (string & {})
 
   /**
    * if true, the value must be an absolute path, if false (default) it will be
@@ -149,7 +149,7 @@ export const resolveFilepath = ({
   autoResolveKey = ["$file"],
   autoResolvePrefix = ["file:", "@file:"],
 }: ResolveFilepathOptions = {}): ResolveFilePathPlugin => {
-  const getBasePath = (resolveFrom: ResolvePathOption | string, filePath: string): string => {
+  const getBasePath = (resolveFrom: ResolvePathOption | (string & {}), filePath: string): string => {
     switch (resolveFrom) {
       case RESOLVE_CONFIG_FILE:
         return path.resolve(path.dirname(filePath))

@@ -1,11 +1,15 @@
 import { faker } from "@faker-js/faker"
+import type { Mock } from "vitest"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import type { TaskConfig } from "./lib/taskConfig.ts"
 import { MemoryTaskStorage } from "./storage/memoryTaskStorage.ts"
 import { TaskService } from "./taskService.ts"
 
-function createTask(overrides: Partial<TaskConfig> = {}): TaskConfig {
+// `run` as a mock property rather than a method, so assertions can reference it on its own
+type MockTask = Omit<TaskConfig, "run"> & { run: Mock<TaskConfig["run"]> }
+
+function createTask(overrides: Partial<Omit<TaskConfig, "run">> & Partial<Pick<MockTask, "run">> = {}): MockTask {
   return {
     taskId: "task-1",
     frequency: { minutes: 1 },

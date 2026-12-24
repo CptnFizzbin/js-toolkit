@@ -45,7 +45,7 @@ function Harness({ onMount, onResult, onError }: {
 }
 
 describe("useDialog opened twice", () => {
-  const click = (name: string) => act(() => screen.getByRole("button", { name }).click())
+  const click = (name: string) => act(async () => screen.getByRole("button", { name }).click())
 
   it("mounts a second instance beside the open one instead of throwing", async () => {
     // Arrange

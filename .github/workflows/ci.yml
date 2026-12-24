@@ -61,7 +61,7 @@ jobs:
       # Build first: api-report checks and some lint rules need dist output.
       - name: Build ${{ matrix.package }} and its dependencies
         run: yarn workspaces foreach -Apt ${{ matrix.buildFlags }} run build
-      - name: Lint ${{ matrix.package }} (tsc, oxlint, api-reports)
+      - name: Lint ${{ matrix.package }} (tsc, oxlint, package.json, api-reports)
         run: yarn workspace ${{ matrix.package }} run lint
       - name: Verify ${{ matrix.package }} can be packed
         if: matrix.public

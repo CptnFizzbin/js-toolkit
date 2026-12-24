@@ -45,7 +45,7 @@ describe("useCloseOnBrowserBack", () => {
     renderWithHistory(history, <TestDialog />)
 
     // Act
-    await act(() => {
+    await act(async () => {
       fireEvent.click(screen.getByRole("button", { name: "close" }))
     })
     await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
@@ -61,7 +61,7 @@ describe("useCloseOnBrowserBack", () => {
     renderWithHistory(history, <TestDialog />)
 
     // Act
-    await act(() => pressBrowserBack())
+    await act(async () => pressBrowserBack())
     await act(() => new Promise((resolve) => setTimeout(resolve, 0)))
 
     // Assert

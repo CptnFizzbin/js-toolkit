@@ -48,7 +48,7 @@ with profiles forced on/off or configured.
 | `recommended` | `base` + `esm` + `imports`, plus `typescript`, `filenames`, `react`, `pathAliases` when detected |
 | `base` | Ignores build output; `correctness` category; the `@eslint/js` rules outside `correctness` (`no-empty`, `no-var`, `prefer-const`, ...), `eqeqeq`, `no-console`, `no-eval`, `no-shadow`, `max-depth` 4, `max-classes-per-file` 1, `default-case` |
 | `esm` | Bans `__dirname`/`__filename` in ESM files |
-| `typescript` | `typescript` plugin, type-aware (`switch-exhaustiveness-check`, `consistent-type-exports`), consistent type imports, `no-explicit-any` and the other typescript-eslint recommended rules, `_`-prefixed unused vars allowed, type-checked-only `correctness` rules off, `@cptn-fizzbin/no-as-unknown-as` |
+| `typescript` | `typescript` plugin, type-aware (`switch-exhaustiveness-check`, `consistent-type-exports`), consistent type imports, `no-explicit-any` and the other typescript-eslint recommended rules, `_`-prefixed unused vars allowed, all `correctness` rules on (including `no-floating-promises` and other type-checked ones), `@cptn-fizzbin/no-as-unknown-as` |
 | `filenames` | camelCase `.ts`/`.tsx` filenames via `unicorn/filename-case`, `**/routes/**` exempt |
 | `codeStyle` | Your `@stylistic` rules + import order via JS plugins (`@stylistic/eslint-plugin`, `perfectionist`); off when Prettier or `@cptn-fizzbin/eslint-plugin` is detected |
 | `imports` | `import` plugin: no cycles, no duplicates, extensions, first/newline-after-import |
@@ -62,10 +62,16 @@ with profiles forced on/off or configured.
 import order (`perfectionist/sort-imports`) inside Oxlint, so no ESLint is
 needed. It is how this repository is linted and formatted.
 
+## `package.json` style
+
+Oxlint cannot lint JSON. `@cptn-fizzbin/oxlint-plugin/package-json` is an ESLint
+flat config with `eslint-plugin-package-json`'s `stylistic` rules; this repo
+re-exports it from the root `eslint.config.ts` and each workspace runs
+`eslint package.json`.
+
 ## Hybrid with ESLint
 
-`eslint-plugin-package-json` has no Oxlint equivalent, and some teams prefer
-ESLint as the formatter. `codeStyle` turns itself off when
+Some teams prefer ESLint as the formatter. `codeStyle` turns itself off when
 `@cptn-fizzbin/eslint-plugin` is a dependency, and instead
 [`@cptn-fizzbin/eslint-plugin`](eslint-plugin.md)'s `recommended` switches to a
 formatting-only mode. Use these scripts (the root `lint`/`fix` pick them up

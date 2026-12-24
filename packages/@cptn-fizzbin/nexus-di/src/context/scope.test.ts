@@ -123,7 +123,7 @@ describe("scopes", () => {
 
     it("checks the scope at runtime before looking up the service", () => {
       const ctx = new ContextBuilder().build()
-      const resolveUntyped = ctx.resolve as (ref: object) => unknown
+      const resolveUntyped = ctx.resolve.bind(ctx) as (ref: object) => unknown
 
       expect(() => resolveUntyped(requestRef)).toThrow(
         expect.objectContaining({
