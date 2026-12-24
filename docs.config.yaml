@@ -1,0 +1,61 @@
+title: Cptn Fizzbin Toolkit
+description: Shared TypeScript packages
+content: docs
+outDir: build/docs
+base: /
+exclude:
+  - "workspace/**"
+
+header:
+  links:
+    - label: GitHub
+      href: https://github.com/CptnFizzbin/js-toolkit
+
+footer:
+  text: MPL-2.0 · Cptn Fizzbin
+
+hero:
+  title: The Fizzbin Toolkit
+  tagline: Shared TypeScript packages
+  actions:
+    - label: Get started
+      href: /frameworks/nexus-di/
+    - label: API reference
+      href: /api/
+
+nav:
+  - page: index.md
+    label: Home
+  - label: Frameworks
+    items:
+      - directory: nexus-di
+        label: Nexus DI
+      - page: nexus-di-express.md
+        label: Nexus DI Express
+      - page: configly.md
+        label: Configly
+      - page: tasker.md
+        label: Tasker
+  - label: Utilities
+    items:
+      - page: errors.md
+        label: Errors
+      - page: json.md
+        label: JSON
+      - page: vcr.md
+        label: VCR
+  - label: Tooling
+    items:
+      - page: eslint-plugin.md
+        label: ESLint plugin
+      - page: oxlint-plugin.md
+        label: Oxlint plugin
+      - page: api-reports.md
+        label: API reports
+      - page: codeco-docs.md
+        label: Codeco Docs
+  - api: true
+
+api:
+  models:
+    - "packages/@cptn-fizzbin/*/node_modules/.tmp/api-extractor/*.api.json"
