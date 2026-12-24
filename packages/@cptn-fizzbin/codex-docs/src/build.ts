@@ -1,11 +1,11 @@
 import { copyFile, mkdir, rm, writeFile } from "node:fs/promises"
-import { dirname, posix, relative, resolve } from "node:path"
+import { dirname, posix, relative, resolve, sep } from "node:path"
 
 import { readApiPages } from "./api.ts"
 import { bundleClient } from "./bundle.ts"
 import { loadComponentPages } from "./components.ts"
 import type { DocsConfig, NavItemConfig } from "./config.ts"
-import { findComponentFiles, readContent } from "./content.ts"
+import { findComponentFiles, readContent, readExternalContent, isExternal } from "./content.ts"
 import { createMarkdownRenderer } from "./markdown.ts"
 import { API_DIR, buildSite, joinRoute } from "./navigation.ts"
 import { inspectComponent } from "./renderComponent.tsx"
@@ -81,6 +81,8 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
     if (!state.used) items = [...items, { directory: API_DIR, label: config.api.label, path: config.api.path }]
   }
 
+  for (const [file, page] of await readExternalContent(content, items, config.exclude)) sources.set(file, page)
+
   const site = buildSite(sources, items)
   const routes = new Map(site.pages.map((page) => [page.file, page.route]))
   for (const file of sources.keys()) {
@@ -125,9 +127,12 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
       if (route !== undefined) return `${routeUrl(base, route)}${suffix}`
 
       const asset = resolve(content, target)
-      if (kind === "image" && contains(content, asset)) {
-        files.set(asset, target)
-        return `${base}_files/${encodeURI(target)}`
+      // A page from outside the content directory may bring its images with it.
+      const inContent = contains(content, asset)
+      if (kind === "image" && (inContent || (isExternal(page.file) && contains(config.root, asset)))) {
+        const name = inContent ? target : posix.join("_external", relative(config.root, asset).split(sep).join("/"))
+        files.set(asset, name)
+        return `${base}_files/${encodeURI(name)}`
       }
 
       warnings.push(`${page.file}: broken or unpublished link "${url}"`)

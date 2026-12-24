@@ -69,6 +69,23 @@ api:
 Without `nav`, the whole content directory is used. A plain string is shorthand
 for a `page` (ending in `.md`, `.tsx` or `.jsx`) or a `directory`.
 
+## Markdown outside the content directory
+
+A `page` or `directory` in `nav` may point outside the content directory, so a
+file such as a package's README can be published where it is. Paths are still
+relative to the content directory:
+
+```yaml
+nav:
+  - page: ../packages/json/README.md      # published at /json
+    label: JSON
+```
+
+A `README.md` or `index.md` listed this way takes its folder's name as its URL.
+Only markdown can come from outside: component pages must be in the content
+directory. Images such a page refers to are copied, if they are inside the
+project.
+
 ## Front matter
 
 ```yaml

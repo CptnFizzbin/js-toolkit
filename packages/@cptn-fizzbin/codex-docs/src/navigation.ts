@@ -2,7 +2,7 @@ import { posix } from "node:path"
 
 import type { NavItemConfig } from "./config.ts"
 import type { SourcePage } from "./content.ts"
-import { firstHeading, PAGE_EXTENSION } from "./content.ts"
+import { firstHeading, isExternal, PAGE_EXTENSION } from "./content.ts"
 
 /** A node of the rendered navigation tree. */
 export interface NavNode {
@@ -146,7 +146,11 @@ export function buildSite(sources: Map<string, SourcePage>, items: NavItemConfig
 
     const base = parent.path ?? "/"
     const name = source.frontmatter.name ?? item.name
-    const fromFolder = isIndex(file) ? (name ?? ".") : (name ?? stem(file))
+    // An index or README outside the content directory is named after its folder,
+    // as it is no section's own page.
+    const fromFolder = isExternal(file)
+      ? (name ?? (isIndex(file) ? posix.basename(posix.dirname(file)) : stem(file)))
+      : isIndex(file) ? (name ?? ".") : (name ?? stem(file))
     addPage(source, joinRoute(base, source.frontmatter.path ?? item.path ?? fromFolder), parent, item)
   }
 
@@ -154,7 +158,8 @@ export function buildSite(sources: Map<string, SourcePage>, items: NavItemConfig
     const dir = cleanDir(item.directory)
     const prefix = dir ? `${dir}/` : ""
     const files = [...sources.values()].filter((page) => page.file.startsWith(prefix) && !claimed.has(page.file)
-      && (dir === API_DIR || !page.file.startsWith(`${API_DIR}/`)))
+      && (dir === API_DIR || !page.file.startsWith(`${API_DIR}/`))
+      && (isExternal(dir) || !isExternal(page.file)))
     if (files.length === 0) {
       if ([...claimed].some((file) => file.startsWith(prefix))) return
       throw new Error(`Navigation refers to a directory with no pages: ${item.directory}`)

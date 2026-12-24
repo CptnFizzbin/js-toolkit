@@ -144,6 +144,6 @@ export interface PageProps {
 
 // Warnings were encountered during analysis:
 //
-// dist/config.d.mts:54:5 - (ae-forgotten-export) The symbol "DocsLink" needs to be exported by the entry point index.d.mts
+// dist/config.d.mts:55:5 - (ae-forgotten-export) The symbol "DocsLink" needs to be exported by the entry point index.d.mts
 
 ```

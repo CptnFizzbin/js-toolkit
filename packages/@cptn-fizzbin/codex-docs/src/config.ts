@@ -6,6 +6,7 @@ import { z } from "zod"
 /**
  * One entry of the `nav` list in `docs.config.yaml`. A plain string is a
  * page (`.md`, `.tsx` or `.jsx`) or a directory, relative to the content directory.
+ * Markdown may be outside it, such as `../packages/json/README.md`.
  *
  * @public
  */

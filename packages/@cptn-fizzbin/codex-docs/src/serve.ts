@@ -1,12 +1,14 @@
-import { watch } from "node:fs"
+import type { FSWatcher } from "node:fs"
+import { existsSync, watch } from "node:fs"
 import { readFile, stat } from "node:fs/promises"
 import type { ServerResponse } from "node:http"
 import { createServer } from "node:http"
-import { extname, resolve, sep } from "node:path"
+import { dirname, extname, resolve, sep } from "node:path"
 
 import { buildDocs } from "./build.ts"
 import type { LoadDocsConfigOptions } from "./config.ts"
 import { loadDocsConfig } from "./config.ts"
+import { findExternalEntries } from "./content.ts"
 import { log, warn } from "./log.ts"
 
 const TYPES: Record<string, string> = {
@@ -80,6 +82,7 @@ export async function serveDocs(options: LoadDocsConfigOptions, port: number): P
           rebundle = false
           result = await buildDocs(config, { assets, extraScript: RELOAD })
           result.warnings.forEach((warning) => warn(`warning: ${warning}`))
+          watchExternal()
           clients.forEach((client) => client.write("data: reload\n\n"))
           log("Rebuilt")
         } catch (error) {
@@ -89,6 +92,21 @@ export async function serveDocs(options: LoadDocsConfigOptions, port: number): P
     }, 200)
   }
 
+  // Pages outside the content directory, which `nav` can change between builds.
+  let external: FSWatcher[] = []
+  const watchExternal = (): void => {
+    external.forEach((watcher) => watcher.close())
+    const { pages, directories } = findExternalEntries(config.nav ?? [])
+    const watched = new Map(pages.map((page) => [resolve(config.content, dirname(page)), false]))
+    for (const directory of directories) watched.set(resolve(config.content, directory), true)
+    external = [...watched]
+      .filter(([folder]) => existsSync(folder))
+      .map(([folder, recursive]) => watch(folder, { recursive }, (_, name) => {
+        if (name && /\.(?:md|png|jpe?g|gif|svg|webp)$/i.test(name)) rebuild(name)
+      }))
+  }
+
+  watchExternal()
   watch(config.content, { recursive: true }, (_, name) => rebuild(name))
   const configName = options.configFile ?? "docs.config.yaml"
   watch(config.root, (_, name) => {

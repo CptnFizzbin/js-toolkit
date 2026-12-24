@@ -1,8 +1,9 @@
 import { glob, readFile } from "node:fs/promises"
-import { matchesGlob, resolve, sep } from "node:path"
+import { matchesGlob, posix, resolve, sep } from "node:path"
 
 import type { ComponentType } from "react"
 
+import type { NavItemConfig } from "./config.ts"
 import type { Frontmatter } from "./frontmatter.ts"
 import { parseFrontmatter } from "./frontmatter.ts"
 import type { PageProps } from "./types.ts"
@@ -56,6 +57,58 @@ export async function readContent(contentDir: string, exclude: string[]): Promis
   }
 
   return pages
+}
+
+/** Whether a path relative to the content directory leaves it. */
+export const isExternal = (file: string): boolean => file === ".." || file.startsWith("../")
+
+/** The markdown pages and directories outside the content directory that `nav` names. */
+export function findExternalEntries(items: NavItemConfig[]): { pages: string[]; directories: string[] } {
+  const pages: string[] = []
+  const directories: string[] = []
+  const walk = (list: NavItemConfig[]): void => {
+    for (const item of list) {
+      if (typeof item === "string") {
+        const path = posix.normalize(item)
+        if (isExternal(path)) (PAGE_EXTENSION.test(path) ? pages : directories).push(path)
+      } else if ("page" in item) {
+        walk([item.page])
+      } else if ("directory" in item) {
+        walk([item.directory])
+      } else if ("items" in item) {
+        walk(item.items)
+      }
+    }
+  }
+  walk(items)
+
+  return { pages, directories: directories.map((directory) => directory.replace(/\/$/, "")) }
+}
+
+/**
+ * Reads the markdown that `nav` names outside the content directory. Component
+ * pages are only taken from inside it.
+ */
+export async function readExternalContent(
+  contentDir: string,
+  items: NavItemConfig[],
+  exclude: string[],
+): Promise<Map<string, SourcePage>> {
+  const { pages, directories } = findExternalEntries(items)
+  const files = pages.filter((file) => file.toLowerCase().endsWith(".md"))
+  for (const directory of directories) {
+    const found = await findFiles(resolve(contentDir, directory), "**/*.md", exclude)
+    files.push(...found.map((file) => posix.join(directory, file)))
+  }
+
+  const sources = new Map<string, SourcePage>()
+  for (const file of files) {
+    // A file that is not there is reported by the navigation.
+    const source = await readFile(resolve(contentDir, file), "utf8").catch(() => undefined)
+    if (source !== undefined) sources.set(file, createSourcePage(file, source))
+  }
+
+  return sources
 }
 
 /** The text of the first level-one heading outside code fences. */

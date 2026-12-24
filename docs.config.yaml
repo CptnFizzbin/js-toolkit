@@ -39,7 +39,7 @@ nav:
         label: JSON
       - page: vcr.md
         label: VCR
-      - page: dialog-ctrl.md
+      - page: ../packages/@cptn-fizzbin/dialog-ctrl/README.md
         label: Dialog Ctrl
   - label: Tooling
     items:
