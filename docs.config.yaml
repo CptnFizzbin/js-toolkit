@@ -59,4 +59,4 @@ nav:
 
 api:
   models:
-    - "packages/@cptn-fizzbin/*/node_modules/.tmp/api-extractor/*.api.json"
+    - "packages/@cptn-fizzbin/*/package.api.json"

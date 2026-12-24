@@ -1,0 +1,744 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.1",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@default",
+          "syntaxKind": "block"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true,
+        "@default": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@cptn-fizzbin/eslint-plugin!",
+  "docComment": "",
+  "name": "@cptn-fizzbin/eslint-plugin",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@cptn-fizzbin/eslint-plugin!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/eslint-plugin!fizzbin:var",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "fizzbin: "
+            },
+            {
+              "kind": "Reference",
+              "text": "FizzbinEslintPlugin",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!FizzbinEslintPlugin:interface"
+            }
+          ],
+          "fileUrlPath": "dist/index.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "fizzbin",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/eslint-plugin!FizzbinEslintPlugin:interface",
+          "docComment": "/**\n * The default export: the plugin's flat configs, each of which can be spread\n * into an `eslint.config.ts`, plus the `plugin` itself.\n *\n * Explicitly typed so the declaration emitter doesn't need to infer (and inline)\n * the `plugin` shape, which transitively references `@eslint/core`'s `Plugin` type.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface FizzbinEslintPlugin "
+            }
+          ],
+          "fileUrlPath": "dist/index.d.mts",
+          "releaseTag": "Public",
+          "name": "FizzbinEslintPlugin",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!FizzbinEslintPlugin#configs:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "configs: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "{\n    recommended: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    base: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    esm: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    filenames: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    browser: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    format: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    codeStyle: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    imports: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    node: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    pathAliases: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    react: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n    typescript: readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[];\n  }"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "configs",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 26
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!FizzbinEslintPlugin#customize:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "customize: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(opts: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "RecommendedConfigOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => readonly "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigObject",
+                  "canonicalReference": "@eslint/core!ConfigObject:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "customize",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 6
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!FizzbinEslintPlugin#plugin:member",
+              "docComment": "/**\n * The plugin, exposing the custom rules.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "plugin: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ESLint.Plugin",
+                  "canonicalReference": "eslint!ESLint.Plugin:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "plugin",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions:interface",
+          "docComment": "/**\n * Options for creating a customized setup. Each profile defaults to being\n * auto-detected from the nearest `package.json`; pass a boolean to force it on or off,\n * or an object to configure it.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface RecommendedConfigOptions "
+            }
+          ],
+          "fileUrlPath": "dist/recommended.d.mts",
+          "releaseTag": "Public",
+          "name": "RecommendedConfigOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#base:member",
+              "docComment": "/**\n * Include the `base` config.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "base?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "base",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#codeStyle:member",
+              "docComment": "/**\n * Include the `codeStyle` config.\n *\n * @defaultValue `true` unless Prettier is detected\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "codeStyle?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "codeStyle",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#esm:member",
+              "docComment": "/**\n * Include the `esm` config.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "esm?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "EsmProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~EsmProfileOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "esm",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#filenames:member",
+              "docComment": "/**\n * Include the `filenames` config.\n *\n * @defaultValue same as `typescript`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "filenames?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "FilenamesProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~FilenamesProfileOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "filenames",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#imports:member",
+              "docComment": "/**\n * Include the `imports` config.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "imports?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "imports",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#oxlint:member",
+              "docComment": "/**\n * Switch to formatting-only mode, leaving all linting to Oxlint (see the `format` config).\n * When enabled, the lint profile options above are ignored.\n *\n * @defaultValue `true` when `oxlint` is a dependency of the project or of a parent `package.json`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "oxlint?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "oxlint",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#pathAliases:member",
+              "docComment": "/**\n * Include the `pathAliases` config.\n *\n * @defaultValue `true` when `package.json` `imports` or `tsconfig.json` `paths` define aliases\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "pathAliases?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "pathAliases",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#react:member",
+              "docComment": "/**\n * Include the `react` config.\n *\n * @defaultValue `true` when `react` is a dependency\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "react?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "react",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/eslint-plugin!RecommendedConfigOptions#typescript:member",
+              "docComment": "/**\n * Include the `typescript` config.\n *\n * @defaultValue `true` when `typescript` is a dependency or a `tsconfig.json` exists\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "typescript?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/eslint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "typescript",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        }
+      ]
+    }
+  ]
+}

@@ -63,7 +63,7 @@ api:
   label: API Reference
   path: /api
   models:
-    - "packages/*/node_modules/.tmp/api-extractor/*.api.json"
+    - "packages/*/package.api.json"
 ```
 
 Without `nav`, the whole content directory is used. A plain string is shorthand
