@@ -1,10 +1,20 @@
 title: Cptn Fizzbin Toolkit
 description: Shared TypeScript packages
-content: docs
+
+paths:
+  "/": "./docs/"
+  "~package/": "./packages/@cptn-fizzbin/"
+
 outDir: build/docs
+
 base: /
+
 exclude:
   - "workspace/**"
+
+server:
+  port: 3010
+  host: localhost
 
 header:
   links:
@@ -12,7 +22,8 @@ header:
       href: https://github.com/CptnFizzbin/js-toolkit
 
 footer:
-  text: MPL-2.0 · Cptn Fizzbin
+  license: MPL-2.0
+  copyright: Cptn Fizzbin
 
 hero:
   title: The Fizzbin Toolkit
@@ -39,7 +50,7 @@ nav:
         label: JSON
       - page: vcr.md
         label: VCR
-      - page: ../packages/@cptn-fizzbin/dialog-ctrl/README.md
+      - page: ~package/dialog-ctrl/README.md
         label: Dialog Ctrl
   - label: Tooling
     items:
@@ -54,4 +65,4 @@ nav:
 
 api:
   models:
-    - "packages/@cptn-fizzbin/*/package.api.json"
+    - "~package/*/package.api.json"
