@@ -133,7 +133,6 @@ jobs:
           - { name: "Tests - Node latest", suffix: " · node latest" }
           - { name: "Tests - Node 26", suffix: " · node 26" }
           - { name: "Tests - Node 24", suffix: " · node 24" }
-          - { name: "Tests - Node 22", suffix: " · node 22" }
           - { name: "Tests - React 19", suffix: " · react 19" }
           - { name: "Tests - React 18", suffix: " · react 18" }
     steps:

@@ -20,8 +20,8 @@ import { execFileSync } from "node:child_process"
 import { appendFileSync, readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
-// Last three LTS lines (Node 26 "Lithium", 24 "Krypton", 22 "Jod") plus the newest release.
-const NODE_VERSIONS = ["22", "24", "26", "latest"]
+// Maintained LTS lines from Node 24 (26 and 24 "Krypton") plus the newest release.
+const NODE_VERSIONS = ["24", "26", "latest"]
 const PRIMARY_NODE = "26"
 const REACT_MAJORS = [19, 18, 17]
 
