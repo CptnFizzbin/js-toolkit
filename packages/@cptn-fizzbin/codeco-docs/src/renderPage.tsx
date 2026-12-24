@@ -12,7 +12,7 @@ export interface Assets {
   styles: string[]
 }
 
-const escapeHtml = (text: string): string =>
+export const escapeHtml = (text: string): string =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
 
 export function renderPage(data: PageData, assets: Assets, extraScript = ""): string {
@@ -31,7 +31,7 @@ export function renderPage(data: PageData, assets: Assets, extraScript = ""): st
   const colorScript = renderToStaticMarkup(
     <InitColorSchemeScript attribute={COLOR_ATTRIBUTE} defaultMode={data.site.theme.defaultMode} />,
   )
-  const json = JSON.stringify(data).replace(/</g, "\\u003c")
+  const json = JSON.stringify({ ...data, html: undefined }).replace(/</g, "\\u003c")
   const title = data.route === "/" ? data.site.title : `${data.title.replace(/`/g, "")} · ${data.site.title}`
 
   return `<!doctype html>

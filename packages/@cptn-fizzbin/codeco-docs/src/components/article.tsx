@@ -43,6 +43,10 @@ const styles = {
   "& hr": { border: 0, borderTop: "3px double", borderColor: "primary.main" },
 } as const
 
-export function Article({ html }: { html: string }) {
-  return <Box component="article" sx={styles} dangerouslySetInnerHTML={{ __html: html }} />
+/**
+ * `html` is only given on the server. In the browser React keeps the rendered
+ * markup while hydrating and, as the empty value never changes, leaves it alone.
+ */
+export function Article({ html = "" }: { html?: string }) {
+  return <Box component="article" sx={styles} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />
 }

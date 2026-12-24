@@ -9,9 +9,9 @@ import { CacheProvider } from "@emotion/react"
 import { hydrateRoot } from "react-dom/client"
 
 import { App } from "./components/app.tsx"
-import type { PageData } from "./types.ts"
+import type { ClientData } from "./types.ts"
 
-const data = JSON.parse(document.getElementById("page-data")!.textContent) as PageData
+const data = JSON.parse(document.getElementById("page-data")!.textContent) as ClientData
 
 hydrateRoot(
   document.getElementById("root")!,

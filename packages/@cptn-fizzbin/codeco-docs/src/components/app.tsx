@@ -15,7 +15,7 @@ import { useMemo, useState } from "react"
 
 import { Divider, Sunburst } from "#/theme/ornaments.tsx"
 import { createDecoTheme, DISPLAY_FONT, HEADING_FONT } from "#/theme/theme.ts"
-import type { PageData, PageLink } from "#/types.ts"
+import type { ClientData, PageData, PageLink } from "#/types.ts"
 
 import { Article } from "./article.tsx"
 import { Search } from "./search.tsx"
@@ -71,7 +71,7 @@ function Pager({ previous, next }: { previous?: PageLink; next?: PageLink }) {
   )
 }
 
-function Layout({ data }: { data: PageData }) {
+function Layout({ data }: { data: ClientData }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const { site, nav, route } = data
   const toc = data.headings.filter((heading) => heading.level === 2 || heading.level === 3)
@@ -147,7 +147,7 @@ function Layout({ data }: { data: PageData }) {
   )
 }
 
-export function App({ data }: { data: PageData }) {
+export function App({ data }: { data: ClientData }) {
   const theme = useMemo(() => createDecoTheme(data.site.theme), [data.site.theme])
 
   return (

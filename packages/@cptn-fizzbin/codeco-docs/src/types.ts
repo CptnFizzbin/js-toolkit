@@ -7,7 +7,7 @@ export interface PageLink {
   url: string
 }
 
-/** Everything a page needs to render, on the server and again in the browser. */
+/** Everything a page needs to render. */
 export interface PageData {
   site: Pick<DocsConfig, "title" | "base" | "header" | "footer" | "theme">
   nav: NavNode[]
@@ -19,6 +19,12 @@ export interface PageData {
   previous?: PageLink
   next?: PageLink
 }
+
+/**
+ * What the browser needs to hydrate a page. The article's HTML is left out: it is
+ * already in the document and is never written again.
+ */
+export type ClientData = Omit<PageData, "html"> & { html?: string }
 
 /** One page of the search index. */
 export interface SearchEntry {

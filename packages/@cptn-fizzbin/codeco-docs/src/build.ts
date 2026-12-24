@@ -8,7 +8,7 @@ import { readContent } from "./content.ts"
 import { createMarkdownRenderer } from "./markdown.ts"
 import { API_DIR, buildSite, joinRoute } from "./navigation.ts"
 import type { Assets } from "./renderPage.tsx"
-import { renderPage } from "./renderPage.tsx"
+import { escapeHtml, renderPage } from "./renderPage.tsx"
 import type { PageData, SearchEntry } from "./types.ts"
 import { routeUrl } from "./types.ts"
 
@@ -154,12 +154,12 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
     ({ ...shared, route, title, html, headings: [] })
 
   if (!site.pages.some((page) => page.route === "/")) {
-    const list = site.pages.map((page) => `<li><a href="${routeUrl(base, page.route)}">${page.navLabel}</a></li>`)
-    const data = fallback("/", config.title, `<h1>${config.title}</h1><ul>${list.join("")}</ul>`)
+    const list = site.pages.map((page) => `<li><a href="${escapeHtml(routeUrl(base, page.route))}">${escapeHtml(page.navLabel)}</a></li>`)
+    const data = fallback("/", config.title, `<h1>${escapeHtml(config.title)}</h1><ul>${list.join("")}</ul>`)
     await write(resolve(outDir, "index.html"), renderPage(data, assets, options.extraScript))
   }
 
-  const missing = fallback("/404", "Page not found", `<h1>Page not found</h1><p><a href="${base}">Return home</a></p>`)
+  const missing = fallback("/404", "Page not found", `<h1>Page not found</h1><p><a href="${escapeHtml(base)}">Return home</a></p>`)
   await write(resolve(outDir, "404.html"), renderPage(missing, assets, options.extraScript))
   await write(resolve(outDir, "search.json"), JSON.stringify(search))
 
