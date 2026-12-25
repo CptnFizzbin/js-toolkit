@@ -21,7 +21,8 @@ const styles = {
   "& h2::before": { content: "\"◆\"", fontSize: "0.55em", verticalAlign: "middle", mr: 1.5 },
   "& h3": { fontSize: "1.4rem", mt: 4 },
   "& h4": { fontSize: "1.15rem", color: "secondary.main", mt: 3 },
-  "& a": { color: "primary.main", textUnderlineOffset: "3px" },
+  // Buttons that are links keep their own colours.
+  "& a:not(.MuiButtonBase-root)": { color: "primary.main", textUnderlineOffset: "3px" },
   "& code": { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", fontSize: "0.86em" },
   "& h1 code, & h2 code, & h3 code, & h4 code": { font: "inherit", border: 0, bgcolor: "transparent", p: 0 },
   "& :not(pre, h1, h2, h3, h4) > code": { border: 1, borderColor: "divider", bgcolor: "background.paper", px: 0.5 },

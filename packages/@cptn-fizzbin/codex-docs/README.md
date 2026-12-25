@@ -9,5 +9,5 @@ yarn codex build docs
 yarn codex serve docs
 ```
 
-See [the guide](../../../docs/codex-docs.md) for the config file, front matter
-and path resolution.
+See [the documentation](../../../docs/codex-docs/index.md) to get started, and
+for writing pages, navigation and every setting.

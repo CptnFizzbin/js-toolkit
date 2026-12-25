@@ -1,0 +1,99 @@
+---
+title: UI components
+order: 5
+---
+
+import { Divider, Hero, Prose, Sunburst } from "@cptn-fizzbin/codex-docs/ui"
+import { Bell } from "./_parts/examples.tsx"
+
+# UI components
+
+`@cptn-fizzbin/codex-docs/ui` exports the parts the site is built from, for use
+in [MDX](mdx.mdx) and [React](react-pages.md) pages. Any MUI component works
+too, and picks up the site theme.
+
+```tsx
+import { createPage, Divider, Hero, Prose, Sunburst } from "@cptn-fizzbin/codex-docs/ui"
+```
+
+## Hero
+
+A banner with a title, a tagline and optional buttons. The first button is
+filled and the rest are outlined.
+
+```tsx
+<Hero title="Playground" tagline="Try it out" actions={[{ label: "Start", href: "#hero" }]} />
+```
+
+<Hero title="Playground" tagline="Try it out" actions={[{ label: "Start", href: "#hero" }]} />
+
+It also takes `children`, shown under the buttons.
+
+## Divider
+
+A rule broken by three diamonds.
+
+```tsx
+<Divider />
+```
+
+<Divider />
+
+## Sunburst
+
+The fan of rays at the top of a `Hero`. It is decoration only.
+
+```tsx
+<Sunburst />
+```
+
+<Sunburst />
+
+## Prose
+
+Gives its children the typography of a markdown page. MDX pages already have it,
+so use it in React pages.
+
+```tsx
+<Prose>
+  <h2 id="usage">Usage</h2>
+  <p>Styled like markdown, with <code>inline code</code>.</p>
+</Prose>
+```
+
+## Site controls
+
+These are the controls in the site's header and layout. The site already renders
+them, so you only need them to build your own arrangement.
+
+| Component    | Props                         | What it does                             |
+|--------------|-------------------------------|------------------------------------------|
+| `Search`     | `base`                        | A button that opens the search dialog    |
+| `ModeToggle` | none                          | Switches between light and dark          |
+| `Pager`      | `previous`, `next`            | Links to other pages, as `label` and `url` |
+| `Sidebar`    | `nav`, `base`, `route`        | The navigation tree                      |
+
+## Theme and fonts
+
+`createDecoTheme` makes the site's MUI theme from the
+[`theme`](configuration.md#theme) settings. `DISPLAY_FONT`, `HEADING_FONT` and
+`BODY_FONT` are the font stacks:
+
+```tsx
+<Typography sx={{ fontFamily: HEADING_FONT }}>A heading</Typography>
+```
+
+## Icons
+
+The site uses [Remix Icon](https://remixicon.com/). To use the icons in your own
+pages, add `@remixicon/react` to your project.
+
+```tsx
+import { RiNotification3Line } from "@remixicon/react"
+```
+
+## A live component
+
+Components you write are hydrated too:
+
+<Bell />

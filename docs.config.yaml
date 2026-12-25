@@ -58,9 +58,8 @@ nav:
         label: ESLint plugin
       - page: oxlint-plugin.md
         label: Oxlint plugin
-      - page: codex-docs.md
+      - directory: codex-docs
         label: Codex Docs
-      - page: showcase.tsx
   - api: true
 
 api:
