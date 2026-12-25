@@ -1,9 +1,11 @@
 name: Dependabot changeset
 
-# pull_request_target so the token can push to the PR branch. The PR's code is never installed
-# or run: only the script from the base branch, which reads package.json files.
+# Uses pull_request because GitHub blocks pull_request_target on public repositories by default.
+# Dependabot runs get a read-only token and no Actions secrets, so this asks for contents: write,
+# and CHANGESET_PUSH_TOKEN has to be saved as a Dependabot secret. The PR's code is never
+# installed or run: only the script from the base branch, which reads package.json files.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -18,6 +20,7 @@ jobs:
       - name: Checkout base (trusted scripts)
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.base.sha }}
           path: base
           persist-credentials: false
       - name: Checkout PR branch
@@ -50,5 +53,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: add changeset"
+          # [dependabot skip] lets Dependabot keep rebasing the PR over this commit.
+          git commit -m "chore: add changeset [dependabot skip]"
           git push
