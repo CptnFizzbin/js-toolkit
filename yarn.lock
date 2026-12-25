@@ -442,7 +442,7 @@ __metadata:
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
   languageName: unknown
   linkType: soft
@@ -453,17 +453,17 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -475,19 +475,19 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@standard-schema/spec": "npm:^1.1.0"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     ts-deepmerge: "npm:^8.0.0"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
     yaml: "npm:^2.9.1"
     zod: "npm:^4.6.7"
@@ -500,17 +500,17 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@types/react": "npm:^19.3.4"
     "@types/react-dom": "npm:^19.3.0"
-    "@vitejs/plugin-react": "npm:^6.3.1"
+    "@vitejs/plugin-react": "npm:^6.4.0"
     "@vitest/coverage-v8": "npm:^5.1.2"
     eslint: "npm:^10.17.0"
     happy-dom: "npm:^21.0.4"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
@@ -518,7 +518,7 @@ __metadata:
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
@@ -531,16 +531,16 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -555,7 +555,7 @@ __metadata:
     "@eslint/compat": "npm:^2.1.1"
     "@eslint/core": "npm:^1.2.1"
     "@eslint/js": "npm:^10.0.1"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@stylistic/eslint-plugin": "npm:^6.1.0"
     "@typescript-eslint/utils": "npm:^8.76.0"
     eslint: "npm:^10.17.0"
@@ -570,14 +570,14 @@ __metadata:
     globals: "npm:^17.15.0"
     json5: "npm:^2.2.3"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
     typescript-eslint: "npm:^8.76.0"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   peerDependencies:
     eslint: ^10.0.0
@@ -607,14 +607,14 @@ __metadata:
     happy-dom: "npm:^21.0.4"
     jiti: "npm:^2.7.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     tsx: "npm:^4.23.16"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vite-node: "npm:^6.0.0"
     vitest: "npm:^5.1.2"
   dependenciesMeta:
@@ -631,16 +631,16 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -652,19 +652,19 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/nexus-di": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@types/express": "npm:^5.0.6"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     express: "npm:^5.3.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   peerDependencies:
     "@cptn-fizzbin/nexus-di": "workspace:^"
@@ -678,16 +678,16 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -699,20 +699,20 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@dword-design/eslint-plugin-import-alias": "npm:^8.1.8"
     "@eslint/json": "npm:^2.1.2"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@stylistic/eslint-plugin": "npm:^6.1.0"
     eslint: "npm:^10.17.0"
     eslint-plugin-package-json: "npm:^1.15.1"
     eslint-plugin-perfectionist: "npm:^5.14.0"
     json5: "npm:^2.2.3"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   peerDependencies:
     eslint: ^10.0.0
@@ -733,20 +733,20 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@faker-js/faker": "npm:^10.6.0"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@types/node": "npm:^26.6.12"
     cron-parser: "npm:^5.11.0"
     date-fns: "npm:^4.4.0"
     eslint: "npm:^10.17.0"
     knex: "npm:^3.3.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   peerDependencies:
     knex: ^3.3.0
@@ -763,17 +763,17 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1311,28 +1311,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@microsoft/api-extractor-model@npm:7.33.19":
-  version: 7.33.19
-  resolution: "@microsoft/api-extractor-model@npm:7.33.19"
+"@microsoft/api-extractor-model@npm:7.33.20":
+  version: 7.33.20
+  resolution: "@microsoft/api-extractor-model@npm:7.33.20"
   dependencies:
     "@microsoft/tsdoc": "npm:~0.17.0"
     "@microsoft/tsdoc-config": "npm:~0.18.2"
-    "@rushstack/node-core-library": "npm:5.25.5"
-  checksum: 10c0/5285763afc7788c3fe8b478e838489c73713800641f0129bd71ec6aa07a8a360f3bde0a128db1dafb4954cda15a494497115a785c8e587728d98ee2676171bd9
+    "@rushstack/node-core-library": "npm:5.26.0"
+  checksum: 10c0/77f029a18bce58d8dc506480b5d91bd54572ecb9838dea8d5ed6253d2bf7c491ad67234a7cfdc7bfa1a54d4d04b99bdc8c6b6165d1e0b332f442d54f212789e9
   languageName: node
   linkType: hard
 
-"@microsoft/api-extractor@npm:^7.61.1":
-  version: 7.61.1
-  resolution: "@microsoft/api-extractor@npm:7.61.1"
+"@microsoft/api-extractor@npm:^7.61.2":
+  version: 7.61.2
+  resolution: "@microsoft/api-extractor@npm:7.61.2"
   dependencies:
-    "@microsoft/api-extractor-model": "npm:7.33.19"
+    "@microsoft/api-extractor-model": "npm:7.33.20"
     "@microsoft/tsdoc": "npm:~0.17.0"
     "@microsoft/tsdoc-config": "npm:~0.18.2"
-    "@rushstack/node-core-library": "npm:5.25.5"
+    "@rushstack/node-core-library": "npm:5.26.0"
     "@rushstack/rig-package": "npm:0.7.4"
-    "@rushstack/terminal": "npm:0.24.11"
-    "@rushstack/ts-command-line": "npm:5.3.21"
+    "@rushstack/terminal": "npm:0.24.12"
+    "@rushstack/ts-command-line": "npm:5.3.22"
     diff: "npm:~8.0.2"
     minimatch: "npm:~11.0.9"
     resolve: "npm:~1.22.1"
@@ -1341,7 +1341,7 @@ __metadata:
     typescript: "npm:6.0.3"
   bin:
     api-extractor: bin/api-extractor
-  checksum: 10c0/174d42fdfac4a1ea4e3201a8a6b84fde3470b0fb8c6bfbdf07f91544638b97beb33805288f41d30068b3c46b1a5361237038d2794715cd64798fae1d4aac6c29
+  checksum: 10c0/54b88870dedcf20148ac01029806d6e20d57f6d5814281d190a42a21aeb7218dc69b3fb3051e9d7c52b295c40fa7afc2b3767a3900109726230fb30b32d81eae
   languageName: node
   linkType: hard
 
@@ -1413,135 +1413,135 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@oxlint/binding-android-arm-eabi@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-android-arm-eabi@npm:1.98.0"
+"@oxlint/binding-android-arm-eabi@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-android-arm-eabi@npm:1.99.0"
   conditions: os=android & cpu=arm
   languageName: node
   linkType: hard
 
-"@oxlint/binding-android-arm64@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-android-arm64@npm:1.98.0"
+"@oxlint/binding-android-arm64@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-android-arm64@npm:1.99.0"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-darwin-arm64@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-darwin-arm64@npm:1.98.0"
+"@oxlint/binding-darwin-arm64@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-darwin-arm64@npm:1.99.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-darwin-x64@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-darwin-x64@npm:1.98.0"
+"@oxlint/binding-darwin-x64@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-darwin-x64@npm:1.99.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-freebsd-x64@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-freebsd-x64@npm:1.98.0"
+"@oxlint/binding-freebsd-x64@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-freebsd-x64@npm:1.99.0"
   conditions: os=freebsd & cpu=x64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm-gnueabihf@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-arm-gnueabihf@npm:1.98.0"
+"@oxlint/binding-linux-arm-gnueabihf@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-arm-gnueabihf@npm:1.99.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm-musleabihf@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-arm-musleabihf@npm:1.98.0"
+"@oxlint/binding-linux-arm-musleabihf@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-arm-musleabihf@npm:1.99.0"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm64-gnu@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-arm64-gnu@npm:1.98.0"
+"@oxlint/binding-linux-arm64-gnu@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-arm64-gnu@npm:1.99.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-arm64-musl@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-arm64-musl@npm:1.98.0"
+"@oxlint/binding-linux-arm64-musl@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-arm64-musl@npm:1.99.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-ppc64-gnu@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-ppc64-gnu@npm:1.98.0"
+"@oxlint/binding-linux-ppc64-gnu@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-ppc64-gnu@npm:1.99.0"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-riscv64-gnu@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-riscv64-gnu@npm:1.98.0"
+"@oxlint/binding-linux-riscv64-gnu@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-riscv64-gnu@npm:1.99.0"
   conditions: os=linux & cpu=riscv64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-riscv64-musl@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-riscv64-musl@npm:1.98.0"
+"@oxlint/binding-linux-riscv64-musl@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-riscv64-musl@npm:1.99.0"
   conditions: os=linux & cpu=riscv64 & libc=musl
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-s390x-gnu@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-s390x-gnu@npm:1.98.0"
+"@oxlint/binding-linux-s390x-gnu@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-s390x-gnu@npm:1.99.0"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-x64-gnu@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-x64-gnu@npm:1.98.0"
+"@oxlint/binding-linux-x64-gnu@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-x64-gnu@npm:1.99.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@oxlint/binding-linux-x64-musl@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-linux-x64-musl@npm:1.98.0"
+"@oxlint/binding-linux-x64-musl@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-linux-x64-musl@npm:1.99.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@oxlint/binding-openharmony-arm64@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-openharmony-arm64@npm:1.98.0"
+"@oxlint/binding-openharmony-arm64@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-openharmony-arm64@npm:1.99.0"
   conditions: os=openharmony & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-win32-arm64-msvc@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-win32-arm64-msvc@npm:1.98.0"
+"@oxlint/binding-win32-arm64-msvc@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-win32-arm64-msvc@npm:1.99.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@oxlint/binding-win32-ia32-msvc@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-win32-ia32-msvc@npm:1.98.0"
+"@oxlint/binding-win32-ia32-msvc@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-win32-ia32-msvc@npm:1.99.0"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
 
-"@oxlint/binding-win32-x64-msvc@npm:1.98.0":
-  version: 1.98.0
-  resolution: "@oxlint/binding-win32-x64-msvc@npm:1.98.0"
+"@oxlint/binding-win32-x64-msvc@npm:1.99.0":
+  version: 1.99.0
+  resolution: "@oxlint/binding-win32-x64-msvc@npm:1.99.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -1683,7 +1683,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/pluginutils@npm:^1.0.0, @rolldown/pluginutils@npm:^1.1.1":
+"@rolldown/pluginutils@npm:^1.0.0, @rolldown/pluginutils@npm:^1.1.2":
   version: 1.1.2
   resolution: "@rolldown/pluginutils@npm:1.1.2"
   checksum: 10c0/e8efec560238e1e2aa6ac784a81dd6c2c1aae195c9eac1f8f4c1df43a6426d10c4c8c537fed9c5d0a1867b57c3258b7e0bdaff3a426f7d9dc995310b6f22fffe
@@ -1722,14 +1722,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rushstack/node-core-library@npm:5.25.5":
-  version: 5.25.5
-  resolution: "@rushstack/node-core-library@npm:5.25.5"
+"@rushstack/node-core-library@npm:5.26.0":
+  version: 5.26.0
+  resolution: "@rushstack/node-core-library@npm:5.26.0"
   dependencies:
     ajv: "npm:~8.20.0"
     ajv-draft-04: "npm:~1.0.0"
     ajv-formats: "npm:~3.0.1"
-    fs-extra: "npm:~11.3.0"
     import-lazy: "npm:~4.0.0"
     jju: "npm:~1.4.0"
     resolve: "npm:~1.22.1"
@@ -1739,7 +1738,7 @@ __metadata:
   peerDependenciesMeta:
     "@types/node":
       optional: true
-  checksum: 10c0/a447e44785c7466ab7d8255f169c7263228d70766cb91db9ab8f2d1a83f2a029b6534441f008f9496e8ed714db7a16d70c5534e84533af62560498a00bb0a898
+  checksum: 10c0/4306f331b30a1a666da2733969c48e0fff19e2302e03d2d98c344963297447cbed55af17d9f4223994d0cf7e77053ffa1bd00eba20eff7285c7070dfccc6b01c
   languageName: node
   linkType: hard
 
@@ -1765,11 +1764,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rushstack/terminal@npm:0.24.11":
-  version: 0.24.11
-  resolution: "@rushstack/terminal@npm:0.24.11"
+"@rushstack/terminal@npm:0.24.12":
+  version: 0.24.12
+  resolution: "@rushstack/terminal@npm:0.24.12"
   dependencies:
-    "@rushstack/node-core-library": "npm:5.25.5"
+    "@rushstack/node-core-library": "npm:5.26.0"
     "@rushstack/problem-matcher": "npm:0.2.1"
     supports-color: "npm:~8.1.1"
   peerDependencies:
@@ -1777,19 +1776,19 @@ __metadata:
   peerDependenciesMeta:
     "@types/node":
       optional: true
-  checksum: 10c0/b06bf1b77f7f61e74162494e62f0877ccaf568b68a8fe1f36454a43b6a87bbc94cfcb3413c4a20d915e20a002402d281e0863e16e066b1f16938851e75897706
+  checksum: 10c0/fd59df1c762355476abb2b057dca8a2d63896347d70a11411c2b291461199f22cf0e7fdbb4f151cb2f7d04459c6f3ca9edae9a101ceb73883e12348c42adc7f7
   languageName: node
   linkType: hard
 
-"@rushstack/ts-command-line@npm:5.3.21":
-  version: 5.3.21
-  resolution: "@rushstack/ts-command-line@npm:5.3.21"
+"@rushstack/ts-command-line@npm:5.3.22":
+  version: 5.3.22
+  resolution: "@rushstack/ts-command-line@npm:5.3.22"
   dependencies:
-    "@rushstack/terminal": "npm:0.24.11"
+    "@rushstack/terminal": "npm:0.24.12"
     "@types/argparse": "npm:1.0.38"
     argparse: "npm:~1.0.9"
     string-argv: "npm:~0.3.1"
-  checksum: 10c0/2560aeb7b0e7490bdb8803328576ecc4bbea0d9a9015e5fc7007b32c1f8079cb3466094a583f1eb0b5706c9cc89afd9ff20172dc422b193e25fac787d01bc370
+  checksum: 10c0/e8a2433859872296d66b4806774d8eb6c84e394fe4e6a8f867dab6cf8feba31d7cbb030acc486f828bb811f928ab5eabcbdccbe2f0a238f7d0d795132ef90992
   languageName: node
   linkType: hard
 
@@ -1979,16 +1978,16 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -1999,16 +1998,16 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2019,17 +2018,17 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
@@ -2040,18 +2039,18 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.1"
-    "@vitejs/plugin-react": "npm:^6.3.1"
+    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@vitejs/plugin-react": "npm:^6.4.0"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
-    oxlint: "npm:^1.98.0"
+    oxlint: "npm:^1.99.0"
     oxlint-tsgolint: "npm:^7.0.2008"
     react: "npm:^19.3.1"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
     typescript-7: "npm:typescript@^7.0.2"
-    vite: "npm:^8.4.4"
+    vite: "npm:^8.4.5"
     vitest: "npm:^5.1.2"
   peerDependencies:
     react: ">=18"
@@ -2787,15 +2786,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitejs/plugin-react@npm:^6.3.1":
-  version: 6.3.1
-  resolution: "@vitejs/plugin-react@npm:6.3.1"
+"@vitejs/plugin-react@npm:^6.4.0":
+  version: 6.4.0
+  resolution: "@vitejs/plugin-react@npm:6.4.0"
   dependencies:
-    "@rolldown/pluginutils": "npm:^1.1.1"
+    "@rolldown/pluginutils": "npm:^1.1.2"
   peerDependencies:
     "@rolldown/plugin-babel": ^0.1.7 || ^0.2.0 || ^0.3.0
     babel-plugin-react-compiler: ^1.0.0
-    oxc-transform-react: ">=0.152.0 <0.157.0"
+    oxc-transform-react: ">=0.152.0 <0.165.0"
     vite: ^8.0.0
   peerDependenciesMeta:
     "@rolldown/plugin-babel":
@@ -2804,7 +2803,7 @@ __metadata:
       optional: true
     oxc-transform-react:
       optional: true
-  checksum: 10c0/1a73b6621e2d118bf374f1d55b29202dcaeadafb713646d67abf744d579cb47120f38a3134ddcc28be728be6be9edff0eee3f223d4bbe73bd24153c377cf6a66
+  checksum: 10c0/e43b8ca614f5819ba0c2835cf56264aea8944cead3e0c2bc4fbfca579d107751d0bea0afe02f8a6aea3a77cf154e43d2c1d24ab6178d1372828e910c8202e1ff
   languageName: node
   linkType: hard
 
@@ -4686,17 +4685,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fs-extra@npm:~11.3.0":
-  version: 11.3.6
-  resolution: "fs-extra@npm:11.3.6"
-  dependencies:
-    graceful-fs: "npm:^4.2.0"
-    jsonfile: "npm:^6.0.1"
-    universalify: "npm:^2.0.0"
-  checksum: 10c0/191c96bf71519fe08595f7920b6e568f6e44b48ed968624f35cb3bb7f4f9b05718b99cd6bf81938c0f7b1daa6d151383c33e0cbfdfe4d95419d7ea121de8e91a
-  languageName: node
-  linkType: hard
-
 "fs.realpath@npm:^1.0.0":
   version: 1.0.0
   resolution: "fs.realpath@npm:1.0.0"
@@ -4918,7 +4906,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graceful-fs@npm:^4.1.6, graceful-fs@npm:^4.2.0, graceful-fs@npm:^4.2.4, graceful-fs@npm:^4.2.6":
+"graceful-fs@npm:^4.2.4, graceful-fs@npm:^4.2.6":
   version: 4.2.12
   resolution: "graceful-fs@npm:4.2.12"
   checksum: 10c0/a4e2ccd9fe7ed384ed0d466363028978c1b1537f0719db826dfa6a850abd8fc418596f14d9a9609f830ba8137df3da1acc1132a6afd635d8633fbe53530c3e6d
@@ -5566,19 +5554,6 @@ __metadata:
   version: 3.3.1
   resolution: "jsonc-parser@npm:3.3.1"
   checksum: 10c0/269c3ae0a0e4f907a914bf334306c384aabb9929bd8c99f909275ebd5c2d3bc70b9bcd119ad794f339dec9f24b6a4ee9cd5a8ab2e6435e730ad4075388fc2ab6
-  languageName: node
-  linkType: hard
-
-"jsonfile@npm:^6.0.1":
-  version: 6.2.1
-  resolution: "jsonfile@npm:6.2.1"
-  dependencies:
-    graceful-fs: "npm:^4.1.6"
-    universalify: "npm:^2.0.0"
-  dependenciesMeta:
-    graceful-fs:
-      optional: true
-  checksum: 10c0/e1abf000ecee9942d4d028a8e02dc752617face227d72afd1cfb2187e2433079e625bf82b807a313689db71b6472c6b2b389a2340d2798737b1199a39631c28a
   languageName: node
   linkType: hard
 
@@ -6314,29 +6289,29 @@ __metadata:
   languageName: node
   linkType: hard
 
-"oxlint@npm:^1.98.0":
-  version: 1.98.0
-  resolution: "oxlint@npm:1.98.0"
+"oxlint@npm:^1.99.0":
+  version: 1.99.0
+  resolution: "oxlint@npm:1.99.0"
   dependencies:
-    "@oxlint/binding-android-arm-eabi": "npm:1.98.0"
-    "@oxlint/binding-android-arm64": "npm:1.98.0"
-    "@oxlint/binding-darwin-arm64": "npm:1.98.0"
-    "@oxlint/binding-darwin-x64": "npm:1.98.0"
-    "@oxlint/binding-freebsd-x64": "npm:1.98.0"
-    "@oxlint/binding-linux-arm-gnueabihf": "npm:1.98.0"
-    "@oxlint/binding-linux-arm-musleabihf": "npm:1.98.0"
-    "@oxlint/binding-linux-arm64-gnu": "npm:1.98.0"
-    "@oxlint/binding-linux-arm64-musl": "npm:1.98.0"
-    "@oxlint/binding-linux-ppc64-gnu": "npm:1.98.0"
-    "@oxlint/binding-linux-riscv64-gnu": "npm:1.98.0"
-    "@oxlint/binding-linux-riscv64-musl": "npm:1.98.0"
-    "@oxlint/binding-linux-s390x-gnu": "npm:1.98.0"
-    "@oxlint/binding-linux-x64-gnu": "npm:1.98.0"
-    "@oxlint/binding-linux-x64-musl": "npm:1.98.0"
-    "@oxlint/binding-openharmony-arm64": "npm:1.98.0"
-    "@oxlint/binding-win32-arm64-msvc": "npm:1.98.0"
-    "@oxlint/binding-win32-ia32-msvc": "npm:1.98.0"
-    "@oxlint/binding-win32-x64-msvc": "npm:1.98.0"
+    "@oxlint/binding-android-arm-eabi": "npm:1.99.0"
+    "@oxlint/binding-android-arm64": "npm:1.99.0"
+    "@oxlint/binding-darwin-arm64": "npm:1.99.0"
+    "@oxlint/binding-darwin-x64": "npm:1.99.0"
+    "@oxlint/binding-freebsd-x64": "npm:1.99.0"
+    "@oxlint/binding-linux-arm-gnueabihf": "npm:1.99.0"
+    "@oxlint/binding-linux-arm-musleabihf": "npm:1.99.0"
+    "@oxlint/binding-linux-arm64-gnu": "npm:1.99.0"
+    "@oxlint/binding-linux-arm64-musl": "npm:1.99.0"
+    "@oxlint/binding-linux-ppc64-gnu": "npm:1.99.0"
+    "@oxlint/binding-linux-riscv64-gnu": "npm:1.99.0"
+    "@oxlint/binding-linux-riscv64-musl": "npm:1.99.0"
+    "@oxlint/binding-linux-s390x-gnu": "npm:1.99.0"
+    "@oxlint/binding-linux-x64-gnu": "npm:1.99.0"
+    "@oxlint/binding-linux-x64-musl": "npm:1.99.0"
+    "@oxlint/binding-openharmony-arm64": "npm:1.99.0"
+    "@oxlint/binding-win32-arm64-msvc": "npm:1.99.0"
+    "@oxlint/binding-win32-ia32-msvc": "npm:1.99.0"
+    "@oxlint/binding-win32-x64-msvc": "npm:1.99.0"
   peerDependencies:
     oxlint-tsgolint: ">=7.0.2008"
     vite-plus: "*"
@@ -6386,7 +6361,7 @@ __metadata:
       optional: true
   bin:
     oxlint: bin/oxlint
-  checksum: 10c0/b2a40cdc4d97eb842f048f801b0f7468991e7442fc94a58d5a97ab5cfe106f1c8e6ce67d2deffcd25e994b090c12da61b6c9a36e61b34b32e7b7d4a51389be9d
+  checksum: 10c0/26eccda70b7659781515a95f9ffac64dd6e713389d13f3f3355fb677492fea683b39ece3f37d917d82f262287a7ee9cbd520918123dad85fc9a3312ffbfb10c2
   languageName: node
   linkType: hard
 
@@ -7880,13 +7855,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"universalify@npm:^2.0.0":
-  version: 2.0.1
-  resolution: "universalify@npm:2.0.1"
-  checksum: 10c0/73e8ee3809041ca8b818efb141801a1004e3fc0002727f1531f4de613ea281b494a40909596dae4a042a4fb6cd385af5d4db2e137b1362e0e91384b828effd3a
-  languageName: node
-  linkType: hard
-
 "unpipe@npm:~1.0.0":
   version: 1.0.0
   resolution: "unpipe@npm:1.0.0"
@@ -8036,7 +8004,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^8.0.0, vite@npm:^8.4.4":
+"vite@npm:^8.0.0":
   version: 8.4.4
   resolution: "vite@npm:8.4.4"
   dependencies:
@@ -8093,6 +8061,66 @@ __metadata:
   bin:
     vite: bin/vite.js
   checksum: 10c0/530e87079b868977a06654ce9905797fff8860e0e76dc5344ae4ad8388eb3d77683df3e704d03b5861d9a3bac76220f77ddd7ceea633b6544c1036e51708d80c
+  languageName: node
+  linkType: hard
+
+"vite@npm:^8.4.5":
+  version: 8.4.5
+  resolution: "vite@npm:8.4.5"
+  dependencies:
+    fsevents: "npm:~2.3.3"
+    lightningcss: "npm:^1.33.0"
+    napi-windows-process-start-time: "npm:^0.1.0"
+    picomatch: "npm:^4.0.7"
+    postcss: "npm:^8.5.35"
+    rolldown: "npm:~1.5.1"
+    tinyglobby: "npm:^0.2.17"
+  peerDependencies:
+    "@types/node": ^20.19.0 || >=22.12.0
+    "@vitejs/devtools": ^0.7.1 || ^0.8.0 || ^0.9.0
+    esbuild: ^0.27.0 || ^0.28.0
+    jiti: ">=1.21.0"
+    less: ^4.0.0
+    sass: ^1.70.0
+    sass-embedded: ^1.70.0
+    stylus: ">=0.54.8"
+    sugarss: ^5.0.0
+    terser: ^5.16.0
+    tsx: ^4.8.1
+    yaml: ^2.4.2
+  dependenciesMeta:
+    fsevents:
+      optional: true
+    napi-windows-process-start-time:
+      optional: true
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+    "@vitejs/devtools":
+      optional: true
+    esbuild:
+      optional: true
+    jiti:
+      optional: true
+    less:
+      optional: true
+    sass:
+      optional: true
+    sass-embedded:
+      optional: true
+    stylus:
+      optional: true
+    sugarss:
+      optional: true
+    terser:
+      optional: true
+    tsx:
+      optional: true
+    yaml:
+      optional: true
+  bin:
+    vite: bin/vite.js
+  checksum: 10c0/b6fb5992dc32e1f11d71be35e02094b2bdf539633b5d93a744714b16af6792e2e4eca4fa854ae98962d59a508d5f05d402351f35e7e1b884c50970e17e00ad1a
   languageName: node
   linkType: hard
 
