@@ -1,11 +1,10 @@
 name: Dependabot changeset
 
-# Uses pull_request because GitHub blocks pull_request_target on public repositories by default.
-# Dependabot runs get a read-only token and no Actions secrets, so this asks for contents: write,
-# and CHANGESET_PUSH_TOKEN has to be saved as a Dependabot secret. The PR's code is never
-# installed or run: only the script from the base branch, which reads package.json files.
+# pull_request_target so the token can push to the PR branch. The repository's Actions policy has
+# to allow this event for this file. The PR's code is never installed or run: only the script from
+# the base branch, which reads package.json files.
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -14,13 +13,14 @@ permissions:
 jobs:
   changeset:
     name: Add changeset
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout base (trusted scripts)
+      - name: Checkout base (trusted script)
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
           path: base
           persist-credentials: false
       - name: Checkout PR branch
@@ -28,22 +28,14 @@ jobs:
         with:
           path: pr
           ref: ${{ github.event.pull_request.head.ref }}
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
           fetch-depth: 0
-          # A token that can re-trigger CI. Pushes made with GITHUB_TOKEN don't start workflows,
-          # so the required "Changeset" check would never run on the new commit.
-          token: ${{ secrets.CHANGESET_PUSH_TOKEN || github.token }}
-      - uses: actions/setup-node@v7
-        with:
-          node-version: "26"
       - name: Write changeset
-        id: write
         working-directory: pr
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: node ../base/scripts/ci/dependabot-changeset.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+        run: node ../base/scripts/ci/dependabot-changeset.mjs
       - name: Commit changeset
         working-directory: pr
         run: |
