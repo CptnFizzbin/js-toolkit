@@ -7,7 +7,7 @@ paths:
 
 outDir: build/docs
 
-base: /
+base: ${DOCS_BASE:-/} # set by the Pages workflow
 
 exclude:
   - "workspace/**"
