@@ -32,7 +32,6 @@ const files: Record<string, string> = {
     `import { defineConfig } from "oxlint"`,
     `import fizzbin from "@cptn-fizzbin/oxlint-plugin"`,
     ``,
-    `// The fixture sits inside a package that depends on the ESLint formatter, which turns codeStyle off by default`,
     `export default defineConfig({ extends: [fizzbin.customize({ codeStyle: true })] })`,
   ].join("\n"),
   "src/a.ts": [
@@ -171,7 +170,7 @@ describe("configs", () => {
   })
 
   it("lets profiles be disabled", () => {
-    const config = fizzbin.customize({ typescript: false, react: false, pathAliases: false })
+    const config = fizzbin.customize({ typescript: false, react: false, codeStyle: false, pathAliases: false })
     expect(config.extends?.some((entry) => entry.jsPlugins?.length)).toBe(false)
   })
 

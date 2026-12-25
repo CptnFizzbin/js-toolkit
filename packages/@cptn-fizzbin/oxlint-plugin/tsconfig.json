@@ -21,7 +21,6 @@
     "oxlint.config.ts",
     "src",
     "tsdown.config.ts",
-    "eslint.config.ts",
     "vitest.config.ts",
     "vitest.setup.ts"
   ]

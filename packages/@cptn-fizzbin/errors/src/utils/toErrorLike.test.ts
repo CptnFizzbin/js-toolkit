@@ -35,6 +35,7 @@ describe.concurrent("toErrorLike", () => {
   it("wraps a value that cannot be JSON-stringified using String()", () => {
     const circular: Record<string, unknown> = {}
     circular.self = circular
+    // eslint-disable-next-line typescript/no-base-to-string -- the String() fallback is what is under test
     expect(toErrorLike(circular)).toEqual({ name: "UnknownError", message: String(circular) })
   })
 })

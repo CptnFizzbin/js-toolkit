@@ -156,6 +156,7 @@ export class ServiceRegistry<TScopes extends string = DefaultScopes> {
     }
 
     if (serviceRef.cleanup) {
+      // eslint-disable-next-line typescript/unbound-method -- method syntax is for type variance; cleanups never use `this`
       this.cleanups.set(serviceId, serviceRef.cleanup)
     }
   }

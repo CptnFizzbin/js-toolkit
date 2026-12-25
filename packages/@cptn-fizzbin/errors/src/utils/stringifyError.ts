@@ -16,6 +16,7 @@ export function stringifyError(error: ErrorLike): string {
   if (isErrorLike(error.cause)) {
     parts.push(`Caused by: ${stringifyError(error.cause)}`)
   } else if (error.cause !== undefined) {
+    // eslint-disable-next-line typescript/no-base-to-string -- a cause can be any value; this is best-effort text for logs
     parts.push(`Caused by: ${String(error.cause)}`)
   }
 

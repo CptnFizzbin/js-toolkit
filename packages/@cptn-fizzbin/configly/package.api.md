@@ -198,7 +198,7 @@ export const readRawConfig: <T extends object = JsonObject>(configFiles: (Config
 
 // @public (undocumented)
 export interface ResolutionOptions {
-    relativeTo?: ResolvePathOption | string;
+    relativeTo?: ResolvePathOption | (string & {});
     requireAbsolutePath?: boolean;
 }
 

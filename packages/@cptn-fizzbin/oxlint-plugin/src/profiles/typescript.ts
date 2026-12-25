@@ -60,7 +60,12 @@ export const typescript = createProfileFactory<TypescriptProfileOptions>((opts =
       {
         files: tsFileGlobs,
         rules: {
+          "typescript/ban-ts-comment": "error",
           "typescript/consistent-type-imports": "error",
+          "typescript/no-explicit-any": "error",
+          "typescript/no-namespace": "error",
+          "typescript/no-require-imports": "error",
+          "typescript/no-unsafe-function-type": "error",
           "typescript/no-empty-object-type": "off",
           "no-unused-vars": [
             "error",

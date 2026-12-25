@@ -144,6 +144,5 @@ so each linted TypeScript file must be part of a `tsconfig.json`.
 
 ## Testing
 
-The package has no unit tests yet. Its own `eslint.config.ts` uses
-the presets, and every workspace in the repo lints with it, so
-`yarn eslint` (per package) or `yarn lint` (root) exercises the presets.
+This repository lints with [`@cptn-fizzbin/oxlint-plugin`](oxlint-plugin.md),
+including this package, so the presets are only exercised by its unit tests.

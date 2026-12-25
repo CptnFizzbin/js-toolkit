@@ -13,7 +13,7 @@
     ]
   },
   "include": [
-    "eslint.config.ts",
+    "oxlint.config.ts",
     "tsdown.config.ts",
     "vite.config.ts",
     "vitest.config.ts",

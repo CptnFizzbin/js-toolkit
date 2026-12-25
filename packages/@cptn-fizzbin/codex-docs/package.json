@@ -15,14 +15,22 @@
     "directory": "packages/@cptn-fizzbin/codex-docs"
   },
   "license": "MPL-2.0",
+  "author": "CptnFizzbin",
+  "sideEffects": [
+    "./bin/codex.mjs",
+    "./dist/cli.mjs",
+    "./dist/client.mjs",
+    "./src/cli.ts",
+    "./src/client.tsx"
+  ],
   "type": "module",
   "imports": {
     "#/*": "./src/*"
   },
   "exports": {
     ".": "./src/index.ts",
-    "./ui": "./src/ui.ts",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./ui": "./src/ui.ts"
   },
   "types": "./src/index.ts",
   "bin": {
@@ -31,29 +39,31 @@
   "files": [
     "bin",
     "dist",
-    "CHANGELOG.md",
-    "README.md"
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "prepack": "yarn build",
-    "build": "yarn clean && tsdown",
-    "build:api-report": "yarn api-report --local",
-    "fix": "npm-run-all -lsn '*:fix'",
-    "lint": "npm-run-all -lsn '*:lint'",
-    "tsc": "tsc -b",
-    "tsc:fix": "yarn tsc",
-    "tsc:lint": "yarn tsc",
-    "eslint": "eslint .",
-    "eslint:fix": "yarn eslint --fix",
-    "eslint:lint": "yarn eslint",
-    "test": "vitest",
-    "test:watch": "yarn test --watch",
-    "test:ui": "yarn test --ui",
     "api-report": "yarn build && api-extractor run",
     "api-report:check": "api-extractor run",
     "api-report:fix": "yarn build:api-report",
+    "build": "yarn clean && tsdown",
+    "build:api-report": "yarn api-report --local",
+    "changeset": "yarn root:changeset",
     "clean": "rimraf dist types node_modules/.tmp",
-    "changeset": "yarn root:changeset"
+    "fix": "npm-run-all -lsn '*:fix'",
+    "lint": "npm-run-all -lsn '*:lint'",
+    "oxlint": "oxlint",
+    "oxlint:fix": "yarn oxlint --fix",
+    "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
+    "package-json": "eslint package.json",
+    "package-json:fix": "yarn package-json --fix",
+    "package-json:lint": "yarn package-json",
+    "test": "vitest",
+    "test:ui": "yarn test --ui",
+    "test:watch": "yarn test --watch",
+    "tsc": "tsc -b",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
   },
   "dependencies": {
     "@cptn-fizzbin/configly": "workspace:^",
@@ -78,7 +88,7 @@
   },
   "devDependencies": {
     "@cptn-fizzbin/api-reports": "workspace:^",
-    "@cptn-fizzbin/eslint-plugin": "workspace:^",
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@microsoft/api-extractor": "^7.61.1",
@@ -88,6 +98,8 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "npm-run-all2": "^9.1.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2008",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rimraf": "^6.1.6",

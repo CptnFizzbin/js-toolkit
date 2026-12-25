@@ -17,7 +17,7 @@ interface EsmProfileOptions {
 interface FilenamesProfileOptions {
     // (undocumented)
     filenameConventions: {
-        [pattern: string]: "CAMEL_CASE" | "PASCAL_CASE" | "SNAKE_CASE" | "KEBAB_CASE" | "SCREAMING_SNAKE_CASE" | "FLAT_CASE" | string;
+        [pattern: string]: "CAMEL_CASE" | "PASCAL_CASE" | "SNAKE_CASE" | "KEBAB_CASE" | "SCREAMING_SNAKE_CASE" | "FLAT_CASE" | (string & {});
     };
     // (undocumented)
     ignore: string[];

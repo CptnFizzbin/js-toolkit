@@ -1,3 +1,4 @@
+import { createPage, Divider, HEADING_FONT, Prose } from "@cptn-fizzbin/codex-docs/ui"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button"
 import Card from "@mui/material/Card"
@@ -8,8 +9,6 @@ import Link from "@mui/material/Link"
 import Tooltip from "@mui/material/Tooltip"
 import Typography from "@mui/material/Typography"
 import { RiCodeSSlashLine } from "@remixicon/react"
-
-import { createPage, Divider, HEADING_FONT, Prose } from "@cptn-fizzbin/codex-docs/ui"
 
 interface Group {
   id: string
