@@ -1,0 +1,62 @@
+---
+title: MDX pages
+order: 3
+---
+
+import { Bell } from "./_parts/examples.tsx"
+
+# MDX pages
+
+A `.mdx` file in the content directory is a page written in
+[MDX](https://mdxjs.com/): markdown that can import and render React
+components. This page is one.
+
+## Using a component
+
+```mdx
+---
+title: Playground
+---
+
+import { Bell } from "./_parts/examples.tsx"
+
+# Playground
+
+<Bell />
+```
+
+The component is rendered when the site is built and hydrated in the browser, so
+it responds to clicks:
+
+<Bell />
+
+## What works like markdown
+
+MDX pages take the same [front matter](writing-pages.md#front-matter), and their
+headings, tables, code blocks and relative links behave the same way.
+
+Links and images written as HTML or JSX, such as `<a href>` and `<img src>`, are
+not rewritten. Use markdown syntax for links, and import assets you need in JSX:
+
+```mdx
+import logo from "./logo.png"
+
+<img src={logo} alt="Logo" width="120" />
+```
+
+## Partials
+
+A file that starts with `_`, such as `_note.mdx`, is not a page. Import it from
+other pages. Pass your components on so that its relative links are resolved:
+
+```mdx
+import Note from "./_note.mdx"
+
+<Note components={props.components} />
+```
+
+## Limits
+
+- MDX pages must be inside the content directory.
+- MDX reads `{` and `<` as code. Write them in backticks, or escape them with
+  `\`, when you mean the characters.

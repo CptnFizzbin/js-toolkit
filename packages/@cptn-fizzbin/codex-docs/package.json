@@ -1,0 +1,142 @@
+{
+  "name": "@cptn-fizzbin/codex-docs",
+  "version": "0.0.0",
+  "description": "Codex Docs: a static documentation site generator for markdown and API Extractor models, built with React and MUI",
+  "keywords": [
+    "documentation",
+    "static-site",
+    "react",
+    "mui",
+    "api-extractor"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CptnFizzbin/js-toolkit",
+    "directory": "packages/@cptn-fizzbin/codex-docs"
+  },
+  "license": "MPL-2.0",
+  "author": "CptnFizzbin",
+  "sideEffects": [
+    "./bin/codex.mjs",
+    "./dist/cli.mjs",
+    "./dist/client.mjs",
+    "./src/cli.ts",
+    "./src/client.tsx"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json",
+    "./ui": "./src/ui.ts"
+  },
+  "types": "./src/index.ts",
+  "bin": {
+    "codex": "./bin/codex.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "api-report": "yarn build && api-extractor run",
+    "api-report:check": "api-extractor run",
+    "api-report:fix": "yarn build:api-report",
+    "build": "yarn clean && tsdown",
+    "build:api-report": "yarn api-report --local",
+    "changeset": "yarn root:changeset",
+    "clean": "rimraf dist types node_modules/.tmp",
+    "fix": "npm-run-all -lsn '*:fix'",
+    "lint": "npm-run-all -lsn '*:lint'",
+    "oxlint": "oxlint",
+    "oxlint:fix": "yarn oxlint --fix",
+    "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
+    "package-json": "eslint package.json",
+    "package-json:fix": "yarn package-json --fix",
+    "package-json:lint": "yarn package-json",
+    "test": "vitest",
+    "test:ui": "yarn test --ui",
+    "test:watch": "yarn test --watch",
+    "tsc": "tsc -b",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
+  },
+  "dependencies": {
+    "@cptn-fizzbin/configly": "workspace:^",
+    "@emotion/cache": "^11.14.0",
+    "@fontsource/josefin-sans": "^5.3.1",
+    "@fontsource/limelight": "^5.3.1",
+    "@fontsource/poiret-one": "^5.3.1",
+    "@mdx-js/rollup": "^3.1.1",
+    "@microsoft/api-extractor-model": "^7.33.20",
+    "@microsoft/tsdoc": "^0.17.1",
+    "@remixicon/react": "^4.9.0",
+    "@shikijs/rehype": "^4.8.2",
+    "markdown-it": "^15.2.1",
+    "markdown-it-anchor": "^10.1.0",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.8.2",
+    "tsx": "^4.23.16",
+    "vite": "^8.4.5",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cptn-fizzbin/api-reports": "workspace:^",
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@microsoft/api-extractor": "^7.61.1",
+    "@mui/material": "^9.6.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "npm-run-all2": "^9.1.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2008",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rimraf": "^6.1.6",
+    "tsdown": "^0.23.11",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-7": "npm:typescript@^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": {
+    "node": "^22.24.0 || ^24.22.1 || >=26.12.1"
+  },
+  "engineStrict": true,
+  "publishConfig": {
+    "access": "public",
+    "bin": {
+      "codex": "./bin/codex.mjs"
+    },
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.mts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./ui": {
+        "types": "./dist/ui.d.mts",
+        "default": "./dist/ui.mjs"
+      },
+      "./package.json": "./package.json"
+    }
+  }
+}

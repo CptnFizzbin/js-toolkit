@@ -1,0 +1,1138 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.1",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@default",
+          "syntaxKind": "block"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true,
+        "@default": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!",
+  "docComment": "",
+  "name": "@cptn-fizzbin/oxlint-plugin",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@cptn-fizzbin/oxlint-plugin!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!CodeStyleProfileOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface CodeStyleProfileOptions "
+            }
+          ],
+          "fileUrlPath": "dist/profiles/codeStyle.d.mts",
+          "releaseTag": "Public",
+          "name": "CodeStyleProfileOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!CodeStyleProfileOptions#sortImports:member",
+              "docComment": "/**\n * Also enforce import ordering and grouping (`perfectionist/sort-imports`),\n * the counterpart of the ESLint plugin's `import-x/order`.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "sortImports?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "sortImports",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!detectCodeStyle:function(1)",
+          "docComment": "/**\n * Whether `codeStyle` should be included by default: not when Prettier or the ESLint formatter is in charge.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function detectCodeStyle(): "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/profiles/codeStyle.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "detectCodeStyle"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!detectEslintFormatter:function(1)",
+          "docComment": "/**\n * Detects whether `@cptn-fizzbin/eslint-plugin` is installed, in which case\n * ESLint is assumed to format (the hybrid setup) and `codeStyle` stays off by default.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function detectEslintFormatter(): "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/profiles/codeStyle.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "detectEslintFormatter"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!detectModuleType:function(1)",
+          "docComment": "/**\n * Determines whether the nearest `package.json` (searched upward from `cwd`)\n * declares `\"type\": \"module\"`. Falls back to `\"commonjs\"` when the field is\n * absent, unreadable, or no `package.json` is found, matching Node's own default.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function detectModuleType(): "
+            },
+            {
+              "kind": "Reference",
+              "text": "ModuleType",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ModuleType:type"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/profiles/esm.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "detectModuleType"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!detectPathAliases:function(1)",
+          "docComment": "/**\n * Detects whether path aliases are configured for the project, via `#`-prefixed\n * `imports` in the nearest `package.json` or a non-empty `compilerOptions.paths`\n * in the sibling `tsconfig.json`.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function detectPathAliases(opts?: "
+            },
+            {
+              "kind": "Content",
+              "text": "{\n  warn?: boolean;\n}"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/profiles/pathAliases.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 4
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "opts",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "detectPathAliases"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!detectReact:function(1)",
+          "docComment": "/**\n * Detects whether the project uses React: `react` is declared as a dependency,\n * dev dependency, or peer dependency in the nearest `package.json`.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function detectReact(): "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/profiles/react.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "detectReact"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!detectTypescript:function(1)",
+          "docComment": "/**\n * Detects whether the project uses TypeScript: either a `tsconfig.json` sits\n * alongside the nearest `package.json`, or `typescript` is declared as a\n * dependency, dev dependency, or peer dependency.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function detectTypescript(): "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/profiles/typescript.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "detectTypescript"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!EsmProfileOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface EsmProfileOptions "
+            }
+          ],
+          "fileUrlPath": "dist/profiles/esm.d.mts",
+          "releaseTag": "Public",
+          "name": "EsmProfileOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!EsmProfileOptions#moduleType:member",
+              "docComment": "/**\n * Module type used by the `esm` profile.\n *\n * @defaultValue detected from `package.json` `\"type\"`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "moduleType?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ModuleType",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ModuleType:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "moduleType",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FilenamesProfileOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface FilenamesProfileOptions "
+            }
+          ],
+          "fileUrlPath": "dist/profiles/filenames.d.mts",
+          "releaseTag": "Public",
+          "name": "FilenamesProfileOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FilenamesProfileOptions#filenameConventions:member",
+              "docComment": "/**\n * Map of file glob to the case its file names must use.\n *\n * @defaultValue `{ \"**\\/*.{ts,tsx}\": \"CAMEL_CASE\" }`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "filenameConventions: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Record",
+                  "canonicalReference": "!Record:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string, "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "FilenameCase",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~FilenameCase:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "filenameConventions",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FilenamesProfileOptions#ignore:member",
+              "docComment": "/**\n * Globs exempt from the convention.\n *\n * @defaultValue `[\"**\\/routes/**\"]`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "ignore: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "ignore",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!fizzbin:var",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "fizzbin: "
+            },
+            {
+              "kind": "Reference",
+              "text": "FizzbinOxlintPlugin",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FizzbinOxlintPlugin:interface"
+            }
+          ],
+          "fileUrlPath": "dist/index.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "fizzbin",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FizzbinOxlintPlugin:interface",
+          "docComment": "/**\n * The default export: the plugin's Oxlint configs, each of which can be passed\n * in the `extends` array of an `oxlint.config.ts`, plus the `plugin` itself.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface FizzbinOxlintPlugin "
+            }
+          ],
+          "fileUrlPath": "dist/index.d.mts",
+          "releaseTag": "Public",
+          "name": "FizzbinOxlintPlugin",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FizzbinOxlintPlugin#configs:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "configs: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "{\n    recommended: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    codeStyle: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    base: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    esm: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    filenames: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    browser: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    imports: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    node: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    pathAliases: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    react: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    typescript: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n  }"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "configs",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 24
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FizzbinOxlintPlugin#customize:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "customize: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(opts: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "RecommendedConfigOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "OxlintConfig",
+                  "canonicalReference": "oxlint!OxlintConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "customize",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FizzbinOxlintPlugin#plugin:member",
+              "docComment": "/**\n * The JS plugin, exposing the custom rules.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "plugin: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ESLint.Plugin",
+                  "canonicalReference": "eslint!ESLint.Plugin:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "plugin",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions:interface",
+          "docComment": "/**\n * Options for creating a customized setup. Each profile defaults to being\n * auto-detected from the nearest `package.json`; pass a boolean to force it on or off,\n * or an object to configure it.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface RecommendedConfigOptions "
+            }
+          ],
+          "fileUrlPath": "dist/recommended.d.mts",
+          "releaseTag": "Public",
+          "name": "RecommendedConfigOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#base:member",
+              "docComment": "/**\n * Include the `base` config.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "base?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "base",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#codeStyle:member",
+              "docComment": "/**\n * Include the `codeStyle` config (`@stylistic` rules and import order, run inside Oxlint).\n *\n * @defaultValue `true` unless Prettier or `@cptn-fizzbin/eslint-plugin` (which formats under the hybrid setup) is detected\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "codeStyle?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "CodeStyleProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!CodeStyleProfileOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "codeStyle",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#esm:member",
+              "docComment": "/**\n * Include the `esm` config.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "esm?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "EsmProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!EsmProfileOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "esm",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#filenames:member",
+              "docComment": "/**\n * Include the `filenames` config.\n *\n * @defaultValue same as `typescript`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "filenames?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "FilenamesProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!FilenamesProfileOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "filenames",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#imports:member",
+              "docComment": "/**\n * Include the `imports` config.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "imports?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "imports",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#pathAliases:member",
+              "docComment": "/**\n * Include the `pathAliases` config.\n *\n * @defaultValue `true` when `package.json` `imports` or `tsconfig.json` `paths` define aliases\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "pathAliases?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "pathAliases",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#react:member",
+              "docComment": "/**\n * Include the `react` config.\n *\n * @defaultValue `true` when `react` is a dependency\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "react?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "react",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!RecommendedConfigOptions#typescript:member",
+              "docComment": "/**\n * Include the `typescript` config.\n *\n * @defaultValue `true` when `typescript` is a dependency or a `tsconfig.json` exists\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "typescript?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!~ProfileOptions:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "TypescriptProfileOptions",
+                  "canonicalReference": "@cptn-fizzbin/oxlint-plugin!TypescriptProfileOptions:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "typescript",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/oxlint-plugin!TypescriptProfileOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface TypescriptProfileOptions "
+            }
+          ],
+          "fileUrlPath": "dist/profiles/typescript.d.mts",
+          "releaseTag": "Public",
+          "name": "TypescriptProfileOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/oxlint-plugin!TypescriptProfileOptions#typeAware:member",
+              "docComment": "/**\n * Enable type-aware rules (`switch-exhaustiveness-check`, `consistent-type-exports`).\n * Requires the optional `oxlint-tsgolint` peer dependency.\n *\n * @defaultValue `true`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "typeAware?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "typeAware",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        }
+      ]
+    }
+  ]
+}

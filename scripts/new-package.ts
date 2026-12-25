@@ -117,7 +117,7 @@ async function scaffoldPackage(type: string, name: string): Promise<string> {
     recursive: true,
     filter: (source) => {
       const base = source.split("/").pop() ?? ""
-      return !["dist", "types", "node_modules"].includes(base)
+      return !["dist", "types", "node_modules", "package.api.json"].includes(base)
     },
   })
 

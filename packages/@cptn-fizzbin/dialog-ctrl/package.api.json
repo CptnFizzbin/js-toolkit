@@ -1,0 +1,1856 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.1",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@default",
+          "syntaxKind": "block"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true,
+        "@default": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!",
+  "docComment": "",
+  "name": "@cptn-fizzbin/dialog-ctrl",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@cptn-fizzbin/dialog-ctrl!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!AnyDialogCtrl:type",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type AnyDialogCtrl = "
+            },
+            {
+              "kind": "Reference",
+              "text": "DialogCtrl",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl:class"
+            },
+            {
+              "kind": "Content",
+              "text": "<any>"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/dialogCtrl.d.mts",
+          "releaseTag": "Public",
+          "name": "AnyDialogCtrl",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 3
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!ControlledDialogProps:interface",
+          "docComment": "/**\n * Props shared by all controlled dialog components.\n * Extend this instead of declaring your own `ctrl` and `onClose` props.\n *\n * @example\n * ```tsx\n * interface ConfirmDialogProps extends ControlledDialogProps<boolean> {\n *   title?: ReactNode\n *   body: ReactNode\n * }\n * ```\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ControlledDialogProps<TReturn = "
+            },
+            {
+              "kind": "Content",
+              "text": "void"
+            },
+            {
+              "kind": "Content",
+              "text": "> "
+            }
+          ],
+          "fileUrlPath": "dist/controlledDialogProps.d.mts",
+          "releaseTag": "Public",
+          "typeParameters": [
+            {
+              "typeParameterName": "TReturn",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "name": "ControlledDialogProps",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!ControlledDialogProps#ctrl:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "ctrl: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogCtrl",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl:class"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<TReturn>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "ctrl",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!ControlledDialogProps#onClose:member",
+              "docComment": "/**\n * Override the default close-on-backdrop / escape behaviour.\n * - Omit (or `undefined`) — `ctrl.close()` is called (default).\n * - `false` — backdrop / escape key do not close the dialog.\n * - Function — called instead of `ctrl.close()`; useful when you want to\n *  close with a specific value or run side-effects before closing.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "onClose?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "false | ((value?: TReturn) => void)"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "onClose",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Class",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogAlreadyOpenError:class",
+          "docComment": "/**\n * Thrown by `DialogCtrl.open()` when the dialog is already open.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare class DialogAlreadyOpenError extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "Error",
+              "canonicalReference": "!Error:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/dialogAlreadyOpenError.d.mts",
+          "releaseTag": "Public",
+          "isAbstract": false,
+          "name": "DialogAlreadyOpenError",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "Constructor",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogAlreadyOpenError:constructor(1)",
+              "docComment": "/**\n * Constructs a new instance of the `DialogAlreadyOpenError` class\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "constructor();"
+                }
+              ],
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": []
+            }
+          ],
+          "extendsTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "implementsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!dialogBackGuardState:var",
+          "docComment": "/**\n * History state an open dialog's back-button guard entry carries.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "dialogBackGuardState: "
+            },
+            {
+              "kind": "Content",
+              "text": "{\n  dialogBackGuard: boolean;\n}"
+            }
+          ],
+          "fileUrlPath": "dist/dialogBackGuard.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "dialogBackGuardState",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Class",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl:class",
+          "docComment": "/**\n * Controls the lifecycle of a single dialog. Created locally via `useDialogCtrl()`\n * (or internally by `useDialog()`) and handed to the dialog component, which reads its open\n * state with `useIsDialogOpen(ctrl)` or `useDialogProps(ctrl)`.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare class DialogCtrl<TReturn> "
+            }
+          ],
+          "fileUrlPath": "dist/dialogCtrl.d.mts",
+          "releaseTag": "Public",
+          "typeParameters": [
+            {
+              "typeParameterName": "TReturn",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              }
+            }
+          ],
+          "isAbstract": false,
+          "name": "DialogCtrl",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "Constructor",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl:constructor(1)",
+              "docComment": "/**\n * Constructs a new instance of the `DialogCtrl` class\n *\n * @param manager - the manager this dialog reports opening and closing to; defaults to the shared\n *  one used outside a `DialogCtrlProvider`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "constructor(manager?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogManager",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager:class"
+                },
+                {
+                  "kind": "Content",
+                  "text": ");"
+                }
+              ],
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "manager",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": true
+                }
+              ]
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl#close:member(1)",
+              "docComment": "/**\n * Close the dialog. Resolves the result promise with any staged or explicit\n * value and sets `store.open` to `false` to trigger the exit animation.\n *\n * Safe to call multiple times — the promise resolves only once.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "close(value?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "TReturn"
+                },
+                {
+                  "kind": "Content",
+                  "text": "): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "value",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": true
+                }
+              ],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "close"
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl#dispose:member(1)",
+              "docComment": "/**\n * Stop counting the dialog as open, without resolving the result promise: the manager's open\n * count drops and `onDialogClosed` fires. Call from an unmount cleanup so a dialog torn down\n * without an explicit `close()` (e.g. its page unmounts from navigating away) doesn't stay\n * counted as \"open\".\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "dispose(): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "dispose"
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl#open:member(1)",
+              "docComment": "/**\n * Open the dialog. Resets the result promise and transitions `store.open` to `true`.\n * Returns a promise that resolves when the dialog is closed.\n *\n * @throws\n *\n * DialogAlreadyOpenError if the dialog is already open. The call is ignored: the open\n *  dialog and its pending result are left as they were.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "open(): "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<TReturn | undefined>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "open"
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl#result:member(1)",
+              "docComment": "/**\n * Resolves when the dialog is closed.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "result(): "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<TReturn | undefined>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "result"
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl#save:member(1)",
+              "docComment": "/**\n * Save a return value without closing the dialog. Call before `close()` to\n * stage a result, then call `close()` to resolve it.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "save(value: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "TReturn"
+                },
+                {
+                  "kind": "Content",
+                  "text": "): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "value",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": false
+                }
+              ],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "save"
+            },
+            {
+              "kind": "Property",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl#store:member",
+              "docComment": "/**\n * Reactive store tracking whether the dialog is currently open.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly store: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogOpenStore",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!~DialogOpenStore:class"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "store",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isStatic": false,
+              "isProtected": false,
+              "isAbstract": false
+            }
+          ],
+          "implementsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig:interface",
+          "docComment": "/**\n * Everything a `DialogCtrlProvider` configures. Every field is optional.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DialogCtrlConfig "
+            }
+          ],
+          "fileUrlPath": "dist/dialogManager.d.mts",
+          "releaseTag": "Public",
+          "name": "DialogCtrlConfig",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig#history:member",
+              "docComment": "/**\n * The history dialogs use to close on the browser's back button. Needed only when a router owns\n * the browser history; dialogs default to `window.history`. Keep its identity stable, since\n * every open dialog re-registers when it changes.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "history?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogHistory",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogHistory:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "history",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig#onAllDialogsClosed:member",
+              "docComment": "/**\n * Called each time the last open dialog closes, so no dialog is open any more. Runs after\n * `onDialogClosed` for that dialog.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "onAllDialogsClosed?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "() => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "onAllDialogsClosed",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig#onDialogClosed:member",
+              "docComment": "/**\n * Called each time a dialog goes from open to closed, including one disposed while open.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "onDialogClosed?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "() => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "onDialogClosed",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig#onDialogOpened:member",
+              "docComment": "/**\n * Called each time a dialog goes from closed to open.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "onDialogOpened?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "() => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "onDialogOpened",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlProvider:var",
+          "docComment": "/**\n * Top-level configuration for every dialog below it: back-button history, and callbacks for\n * dialogs opening and closing. Dialogs work without one; render it once near the root to\n * configure them. It renders no dialogs itself.\n *\n * @example\n * ```tsx\n * <DialogCtrlProvider history={routerHistory} onDialogOpened={pauseGestures} onDialogClosed={resumeGestures}>\n *   <App />\n * </DialogCtrlProvider>\n * ```\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "DialogCtrlProvider: "
+            },
+            {
+              "kind": "Reference",
+              "text": "FC",
+              "canonicalReference": "@types/react!React.FC:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "PropsWithChildren",
+              "canonicalReference": "@types/react!React.PropsWithChildren:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "DialogCtrlConfig",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ">>"
+            }
+          ],
+          "fileUrlPath": "dist/dialogManager.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "DialogCtrlProvider",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 7
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogHistory:interface",
+          "docComment": "/**\n * The slice of the browser history that dialogs use to close on the browser's back button.\n * Dialogs use `window.history` unless an app supplies a router-backed implementation through\n * `DialogCtrlProvider`.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DialogHistory "
+            }
+          ],
+          "fileUrlPath": "dist/dialogHistory.d.mts",
+          "releaseTag": "Public",
+          "name": "DialogHistory",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogHistory#back:member",
+              "docComment": "/**\n * Steps back one entry, as the browser's back button does.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "back: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "() => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "back",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogHistory#push:member",
+              "docComment": "/**\n * Pushes a new entry for the current location, carrying `state`. The entry must be in the\n * browser's history by the time this returns.\n *\n * @param state - the history state the new entry carries\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "push: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(state: object) => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "push",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogHistory#subscribeToBack:member",
+              "docComment": "/**\n * Registers `listener` to be called whenever history steps back a single entry, whether by the\n * browser's back button or by `back()`. Jumps of more than one entry are not reported.\n *\n * @param listener - called after each back navigation\n *\n * @returns a function that unregisters `listener`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "subscribeToBack: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(listener: () => void) => () => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "subscribeToBack",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Class",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager:class",
+          "docComment": "/**\n * Tracks every dialog under one `DialogCtrlProvider`: how many are open, and the configuration\n * they share. Controllers report to it; apps read it through the hooks.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare class DialogManager implements "
+            },
+            {
+              "kind": "Reference",
+              "text": "DialogManagerHandle",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManagerHandle:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/dialogManager.d.mts",
+          "releaseTag": "Public",
+          "isAbstract": false,
+          "name": "DialogManager",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "Constructor",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager:constructor(1)",
+              "docComment": "/**\n * Constructs a new instance of the `DialogManager` class\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "constructor(config?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogCtrlConfig",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ");"
+                }
+              ],
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "config",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": true
+                }
+              ]
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#configure:member(1)",
+              "docComment": "/**\n * Replaces the configuration; the provider re-applies its props here whenever they change.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "configure(config: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogCtrlConfig",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrlConfig:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "config",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": false
+                }
+              ],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "configure"
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#getOpenCount:member(1)",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "getOpenCount(): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "getOpenCount"
+            },
+            {
+              "kind": "Property",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#getSnapshot:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly getSnapshot: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "() => number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "getSnapshot",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isStatic": false,
+              "isProtected": false,
+              "isAbstract": false
+            },
+            {
+              "kind": "Property",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#history:member",
+              "docComment": "/**\n * The configured history, if any.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "get history(): "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogHistory",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogHistory:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | undefined"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "history",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              },
+              "isStatic": false,
+              "isProtected": false,
+              "isAbstract": false
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#isAnyDialogOpen:member(1)",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "isAnyDialogOpen(): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "isAnyDialogOpen"
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#reportClosed:member(1)",
+              "docComment": "/**\n * Reports that a dialog closed. Called by controllers.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "reportClosed(): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "reportClosed"
+            },
+            {
+              "kind": "Method",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#reportOpened:member(1)",
+              "docComment": "/**\n * Reports that a dialog opened. Called by controllers.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "reportOpened(): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isStatic": false,
+              "returnTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "releaseTag": "Public",
+              "isProtected": false,
+              "overloadIndex": 1,
+              "parameters": [],
+              "isOptional": false,
+              "isAbstract": false,
+              "name": "reportOpened"
+            },
+            {
+              "kind": "Property",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManager#subscribe:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly subscribe: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(listener: () => void) => (() => void)"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "subscribe",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isStatic": false,
+              "isProtected": false,
+              "isAbstract": false
+            }
+          ],
+          "implementsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManagerHandle:interface",
+          "docComment": "/**\n * A read-only view of the dialogs under one `DialogCtrlProvider`. The object is the same for the\n * provider's whole life, so holding or passing it never causes a rerender; its methods read the\n * current state when called.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DialogManagerHandle "
+            }
+          ],
+          "fileUrlPath": "dist/dialogManager.d.mts",
+          "releaseTag": "Public",
+          "name": "DialogManagerHandle",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManagerHandle#getOpenCount:member",
+              "docComment": "/**\n * The number of dialogs open right now.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "getOpenCount: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "() => number"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "getOpenCount",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManagerHandle#history:member",
+              "docComment": "/**\n * The configured history, if any.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readonly history: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DialogHistory",
+                  "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogHistory:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | undefined"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": true,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "history",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManagerHandle#isAnyDialogOpen:member",
+              "docComment": "/**\n * Whether at least one dialog is open right now.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "isAnyDialogOpen: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "() => boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "isAnyDialogOpen",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManagerHandle#subscribe:member",
+              "docComment": "/**\n * Registers `listener` to be called after every change of the open count.\n *\n * @param listener - called with no arguments; read the new count with `getOpenCount`\n *\n * @returns a function that unregisters `listener`\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "subscribe: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(listener: () => void) => () => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "subscribe",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!isDialogBackGuardState:function(1)",
+          "docComment": "/**\n * Whether a history entry's `state` marks it as the entry an open dialog pushed to catch the\n * browser's back button, rather than a real navigation.\n *\n * @param state - the history entry's state object\n *\n * @returns `true` for a dialog's back-button guard entry\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "isDialogBackGuardState: (state: "
+            },
+            {
+              "kind": "Content",
+              "text": "object"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            }
+          ],
+          "fileUrlPath": "dist/dialogBackGuard.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 4
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "state",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "isDialogBackGuardState"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useCloseOnBrowserBack:function(1)",
+          "docComment": "/**\n * Pushes a history entry while the dialog is open so that pressing the\n * browser's back button closes it instead of navigating away. The entry is\n * popped again as soon as the dialog closes by any other means (backdrop,\n * Escape, an action button, ...), so it never lingers in history. With dialogs\n * nested inside each other, the back button closes only the topmost one.\n *\n * No-ops when `onClose` is undefined — those dialogs already opt out of\n * backdrop/Escape dismissal, so back-button dismissal is skipped too. Uses\n * `window.history` unless a `DialogCtrlProvider` supplies another history.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function useCloseOnBrowserBack(open: "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            },
+            {
+              "kind": "Content",
+              "text": ", onClose: "
+            },
+            {
+              "kind": "Content",
+              "text": "(() => void) | undefined"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Content",
+              "text": "void"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/useCloseOnBrowserBack.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 5,
+            "endIndex": 6
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "open",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "onClose",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "useCloseOnBrowserBack"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useDialog:function(1)",
+          "docComment": "/**\n * Foundation for reusable `use*Dialog()` hooks. Returns `{ open, outlet }` — `outlet` is a node the\n * caller renders once, anywhere in its own JSX, alongside whatever triggers `open(props)`. When\n * the caller unmounts, `outlet` unmounts with it and dialogs still open stop counting as open.\n *\n * Every `open(props)` call creates and mounts a new instance, with its own controller and its\n * own result, so components with state initialised at first mount (e.g. a form's default values)\n * never go stale across repeated opens with different props. Calling `open` while an instance is\n * still open mounts another one beside it; the open one is left untouched. An instance that has\n * closed is unmounted when the next one opens.\n *\n * @example\n * ```tsx\n * export const useAboutDialog = () => useDialog<void>((ctrl) => <AboutDialog ctrl={ctrl} />)\n *\n * export const useRenameDialog = () => useDialog<string, { currentName: string }>(\n *   (ctrl, props) => <RenameDialog ctrl={ctrl} {...props} />,\n * )\n * ```\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function useDialog<TReturn, TProps = "
+            },
+            {
+              "kind": "Content",
+              "text": "void"
+            },
+            {
+              "kind": "Content",
+              "text": ">(render: "
+            },
+            {
+              "kind": "Content",
+              "text": "(ctrl: "
+            },
+            {
+              "kind": "Reference",
+              "text": "DialogCtrl",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl:class"
+            },
+            {
+              "kind": "Content",
+              "text": "<TReturn>, props: TProps) => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ReactNode",
+              "canonicalReference": "@types/react!React.ReactNode:type"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Content",
+              "text": "{\n  open: (props?: TProps) => "
+            },
+            {
+              "kind": "Reference",
+              "text": "Promise",
+              "canonicalReference": "!Promise:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<TReturn | undefined>;\n  outlet: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ReactNode",
+              "canonicalReference": "@types/react!React.ReactNode:type"
+            },
+            {
+              "kind": "Content",
+              "text": ";\n}"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/useDialog.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 8,
+            "endIndex": 13
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "render",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 7
+              },
+              "isOptional": false
+            }
+          ],
+          "typeParameters": [
+            {
+              "typeParameterName": "TReturn",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              }
+            },
+            {
+              "typeParameterName": "TProps",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "name": "useDialog"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useDialogCtrl:function(1)",
+          "docComment": "/**\n * Creates a controller that stays the same across renders. When the component using it unmounts,\n * a dialog left open stops counting as open.\n *\n * @returns a controller for one dialog\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function useDialogCtrl<TReturn>(): "
+            },
+            {
+              "kind": "Reference",
+              "text": "DialogCtrl",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogCtrl:class"
+            },
+            {
+              "kind": "Content",
+              "text": "<TReturn>"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/useDialogCtrl.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 3
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "typeParameters": [
+            {
+              "typeParameterName": "TReturn",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              }
+            }
+          ],
+          "name": "useDialogCtrl"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useDialogManager:function(1)",
+          "docComment": "/**\n * The surrounding provider's manager handle, for reading dialog state without subscribing to it.\n * The handle is stable, so reading it never rerenders the caller; use `useOpenDialogCount` or\n * `useIsAnyDialogOpen` when the caller should rerender as dialogs open and close.\n *\n * @returns the provider's handle, or a shared default outside a provider\n *\n * @example\n * ```tsx\n * const dialogManager = useDialogManager()\n * const handleKeyDown = () => {\n *   if (dialogManager.isAnyDialogOpen()) return\n *   // ...\n * }\n * ```\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "useDialogManager: () => "
+            },
+            {
+              "kind": "Reference",
+              "text": "DialogManagerHandle",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!DialogManagerHandle:interface"
+            }
+          ],
+          "fileUrlPath": "dist/dialogManager.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "useDialogManager"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useDialogProps:function(1)",
+          "docComment": "/**\n * Reactive `{ open, onClose }` for spreading onto a modal component that takes those props.\n * Back-button handling belongs to the modal component (see `useCloseOnBrowserBack`).\n * Override `onClose` after the spread for a non-default close value.\n *\n * @param ctrl - the dialog's controller\n *\n * @returns the dialog's current `open` state and an `onClose` that closes it with no result\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function useDialogProps(ctrl: "
+            },
+            {
+              "kind": "Reference",
+              "text": "AnyDialogCtrl",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!AnyDialogCtrl:type"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Content",
+              "text": "{\n  open: boolean;\n  onClose: () => void;\n}"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/useDialogProps.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 4
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "ctrl",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "useDialogProps"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useIsAnyDialogOpen:function(1)",
+          "docComment": "/**\n * Reactive read of whether any dialog is open under the surrounding provider.\n *\n * @returns `true` while at least one dialog is open\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "useIsAnyDialogOpen: () => "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            }
+          ],
+          "fileUrlPath": "dist/dialogManager.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "useIsAnyDialogOpen"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useIsDialogOpen:function(1)",
+          "docComment": "/**\n * Reactive read of whether `ctrl`'s dialog is open; re-renders the caller when it opens or closes.\n *\n * @param ctrl - the dialog's controller\n *\n * @returns `true` while the dialog is open\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function useIsDialogOpen(ctrl: "
+            },
+            {
+              "kind": "Reference",
+              "text": "AnyDialogCtrl",
+              "canonicalReference": "@cptn-fizzbin/dialog-ctrl!AnyDialogCtrl:type"
+            },
+            {
+              "kind": "Content",
+              "text": "): "
+            },
+            {
+              "kind": "Content",
+              "text": "boolean"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/useIsDialogOpen.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 4
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "ctrl",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "useIsDialogOpen"
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/dialog-ctrl!useOpenDialogCount:function(1)",
+          "docComment": "/**\n * Reactive count of the dialogs currently open under the surrounding provider.\n *\n * @returns how many dialogs are open\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export declare function useOpenDialogCount(): "
+            },
+            {
+              "kind": "Content",
+              "text": "number"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/dialogManager.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [],
+          "name": "useOpenDialogCount"
+        }
+      ]
+    }
+  ]
+}

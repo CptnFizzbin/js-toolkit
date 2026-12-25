@@ -1,0 +1,3484 @@
+{
+  "metadata": {
+    "toolPackage": "@microsoft/api-extractor",
+    "toolVersion": "7.61.1",
+    "schemaVersion": 1011,
+    "oldestForwardsCompatibleVersion": 1001,
+    "tsdocConfig": {
+      "$schema": "https://developer.microsoft.com/json-schemas/tsdoc/v0/tsdoc.schema.json",
+      "noStandardTags": true,
+      "tagDefinitions": [
+        {
+          "tagName": "@alpha",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@beta",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@defaultValue",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@decorator",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@deprecated",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@eventProperty",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@example",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@experimental",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@inheritDoc",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@internal",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@label",
+          "syntaxKind": "inline"
+        },
+        {
+          "tagName": "@link",
+          "syntaxKind": "inline",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@override",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@packageDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@param",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@privateRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@public",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@readonly",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@remarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@returns",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@sealed",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@see",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@throws",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@typeParam",
+          "syntaxKind": "block",
+          "allowMultiple": true
+        },
+        {
+          "tagName": "@virtual",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@jsx",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxRuntime",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxFrag",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@jsxImportSource",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@betaDocumentation",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@internalRemarks",
+          "syntaxKind": "block"
+        },
+        {
+          "tagName": "@preapproved",
+          "syntaxKind": "modifier"
+        },
+        {
+          "tagName": "@default",
+          "syntaxKind": "block"
+        }
+      ],
+      "supportForTags": {
+        "@alpha": true,
+        "@beta": true,
+        "@defaultValue": true,
+        "@decorator": true,
+        "@deprecated": true,
+        "@eventProperty": true,
+        "@example": true,
+        "@experimental": true,
+        "@inheritDoc": true,
+        "@internal": true,
+        "@label": true,
+        "@link": true,
+        "@override": true,
+        "@packageDocumentation": true,
+        "@param": true,
+        "@privateRemarks": true,
+        "@public": true,
+        "@readonly": true,
+        "@remarks": true,
+        "@returns": true,
+        "@sealed": true,
+        "@see": true,
+        "@throws": true,
+        "@typeParam": true,
+        "@virtual": true,
+        "@betaDocumentation": true,
+        "@internalRemarks": true,
+        "@preapproved": true,
+        "@default": true
+      },
+      "reportUnsupportedHtmlElements": false
+    }
+  },
+  "kind": "Package",
+  "canonicalReference": "@cptn-fizzbin/configly!",
+  "docComment": "",
+  "name": "@cptn-fizzbin/configly",
+  "preserveMemberOrder": false,
+  "members": [
+    {
+      "kind": "EntryPoint",
+      "canonicalReference": "@cptn-fizzbin/configly!",
+      "name": "",
+      "preserveMemberOrder": false,
+      "members": [
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfigFileRef:type",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ConfigFileRef = "
+            },
+            {
+              "kind": "Content",
+              "text": "string | {\n  required: string;\n} | {\n  optional: string;\n}"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/loaderOptions.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfigFileRef",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/configly!Configly:var",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "Configly: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyInstance",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance:interface"
+            }
+          ],
+          "fileUrlPath": "dist/loader.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "Configly",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConfiglyContext "
+            }
+          ],
+          "fileUrlPath": "dist/configlyContext.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyContext",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext#emptyStringAsUndefined:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "emptyStringAsUndefined: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "emptyStringAsUndefined",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext#logger:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "logger: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyLogger",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "logger",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConfiglyInstance "
+            }
+          ],
+          "fileUrlPath": "dist/loader.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyInstance",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance#defaultLogger:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "defaultLogger: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "defaultLogger",
+                  "canonicalReference": "@cptn-fizzbin/configly!~defaultLogger:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "defaultLogger",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance#loadConfig:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "loadConfig: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "loadConfig",
+                  "canonicalReference": "@cptn-fizzbin/configly!loadConfig:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "loadConfig",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance#loadMergedConfig:member",
+              "docComment": "/**\n * @deprecated\n *\n * Use `readRawConfig`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "loadMergedConfig: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "readRawConfig",
+                  "canonicalReference": "@cptn-fizzbin/configly!readRawConfig:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "loadMergedConfig",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance#middleware:member",
+              "docComment": "/**\n * @deprecated\n *\n * Use `plugins`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "middleware: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "plugins",
+                  "canonicalReference": "@cptn-fizzbin/configly!plugins:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "middleware",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance#parseData:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "parseData: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "parseData",
+                  "canonicalReference": "@cptn-fizzbin/configly!parseData:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "parseData",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance#plugins:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "plugins: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "plugins",
+                  "canonicalReference": "@cptn-fizzbin/configly!plugins:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "plugins",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance#readRawConfig:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "readRawConfig: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "readRawConfig",
+                  "canonicalReference": "@cptn-fizzbin/configly!readRawConfig:var"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "readRawConfig",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConfiglyLogger "
+            }
+          ],
+          "fileUrlPath": "dist/configlyLogger.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyLogger",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger#debug:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "debug: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(message: string) => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "debug",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "MethodSignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger#error:member(1)",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "error(message: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": "): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isOptional": false,
+              "returnTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              },
+              "releaseTag": "Public",
+              "overloadIndex": 1,
+              "parameters": [
+                {
+                  "parameterName": "message",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": false
+                }
+              ],
+              "name": "error"
+            },
+            {
+              "kind": "MethodSignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger#error:member(2)",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "error(error: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Error",
+                  "canonicalReference": "!Error:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", ...meta: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "unknown[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": "): "
+                },
+                {
+                  "kind": "Content",
+                  "text": "void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isOptional": false,
+              "returnTypeTokenRange": {
+                "startIndex": 5,
+                "endIndex": 6
+              },
+              "releaseTag": "Public",
+              "overloadIndex": 2,
+              "parameters": [
+                {
+                  "parameterName": "error",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 1,
+                    "endIndex": 2
+                  },
+                  "isOptional": false
+                },
+                {
+                  "parameterName": "meta",
+                  "parameterTypeTokenRange": {
+                    "startIndex": 3,
+                    "endIndex": 4
+                  },
+                  "isOptional": false
+                }
+              ],
+              "name": "error"
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger#info:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "info: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(message: string) => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "info",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger#warn:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "warn: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(message: string) => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "warn",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLoggerFactory:type",
+          "docComment": "/**\n * Builds the logger before any config is loaded, so it can bootstrap itself\n * (e.g. by reading logging settings from the config files).\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ConfiglyLoggerFactory = "
+            },
+            {
+              "kind": "Content",
+              "text": "(ctx: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyLoggerFactoryContext",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLoggerFactoryContext:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyLogger",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " | "
+            },
+            {
+              "kind": "Reference",
+              "text": "Promise",
+              "canonicalReference": "!Promise:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyLogger",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ">"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/configlyLogger.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyLoggerFactory",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 10
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLoggerFactoryContext:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConfiglyLoggerFactoryContext "
+            }
+          ],
+          "fileUrlPath": "dist/configlyLogger.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyLoggerFactoryContext",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLoggerFactoryContext#configFiles:member",
+              "docComment": "/**\n * The config files that will be loaded, in load order, with absolute paths. Empty for `parseData`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "configFiles: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ResolvedConfigFile",
+                  "canonicalReference": "@cptn-fizzbin/configly!ResolvedConfigFile:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "configFiles",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyMiddleware:type",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link ConfiglyPluginObject}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ConfiglyMiddleware = "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginObject",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/configlyPlugin.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyMiddleware",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPlugin:type",
+          "docComment": "/**\n * A plugin, or a factory that builds one.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ConfiglyPlugin = "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginObject",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " | "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginFactory",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginFactory:type"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/configlyPlugin.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyPlugin",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 4
+          }
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginFactory:type",
+          "docComment": "/**\n * Builds a plugin from a {@link PluginContext}, e.g. so the logger can be\n * passed down into the plugin.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ConfiglyPluginFactory = "
+            },
+            {
+              "kind": "Content",
+              "text": "(ctx: "
+            },
+            {
+              "kind": "Reference",
+              "text": "PluginContext",
+              "canonicalReference": "@cptn-fizzbin/configly!PluginContext:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginObject",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/configlyPlugin.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyPluginFactory",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 5
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConfiglyPluginObject "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/configlyPlugin.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyPluginObject",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject#afterMerged:member",
+              "docComment": "/**\n * Called after all config files have been loaded and merged, but before any\n * values have been parsed. Can be used to modify the merged config object\n * before it is used.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "afterMerged?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(value: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonObject",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => void | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<void>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "afterMerged",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 8
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject#onFileLoaded:member",
+              "docComment": "/**\n * Called after a config file has been loaded, but before any values have been\n * parsed. Can be used to modify the config object before it is used.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "onFileLoaded?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(config: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonObject",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": " & {\n    filePath: string;\n  }) => void | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<void>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "onFileLoaded",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 8
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject#parseValue:member",
+              "docComment": "/**\n * Called for each value that is parsed from the config files. Can be used to\n * modify the value before it is used.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "parseValue?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(value: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonValue",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonValue:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": " & {\n    path: string;\n  }) => "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonValue",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonValue:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonValue",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonValue:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ">"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "parseValue",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 12
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject#providers:member",
+              "docComment": "/**\n * Providers for `$!name{ref}` tokens. Tokens are resolved after every\n * plugin's `parseValue`, regardless of plugin order. Provider names\n * must be unique; a provider named `env` replaces the built-in one.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "providers?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyProvider",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "providers",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider:interface",
+          "docComment": "/**\n * A named source of string values referenced from config files with\n * `$!name{ref}` tokens. Configly owns the token grammar (defaults, casts,\n * optional and embedding); a provider only turns a `ref` into a value.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConfiglyProvider "
+            }
+          ],
+          "fileUrlPath": "dist/providers/configlyProvider.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyProvider",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider#afterResolve:member",
+              "docComment": "/**\n * Called once at the end of every load, even when resolution failed.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "afterResolve?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => void | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<void>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "afterResolve",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 6
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider#allowEmpty:member",
+              "docComment": "/**\n * When `true`, a plain `$!name{ref}` token may resolve to `''` instead of throwing.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "allowEmpty?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "allowEmpty",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider#beforeResolve:member",
+              "docComment": "/**\n * Called once at the start of every load, before any value is resolved.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "beforeResolve?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => void | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<void>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "beforeResolve",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 6
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider#name:member",
+              "docComment": "/**\n * Name used in tokens, e.g. `secret` for `$!secret{…}`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "name: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "name",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider#resolve:member",
+              "docComment": "/**\n * Returns the value for `ref`, or `null`/`undefined` when it does not exist.\n * Throw for any other failure (auth, permissions, network) so that defaults\n * never mask an outage. Never put secret values in error messages.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "resolve: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(ref: string, ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyProviderContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProviderContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => string | null | undefined | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "Promise",
+                  "canonicalReference": "!Promise:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<string | null | undefined>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "resolve",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 6
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProviderContext:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ConfiglyProviderContext extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyContext",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/providers/configlyProvider.d.mts",
+          "releaseTag": "Public",
+          "name": "ConfiglyProviderContext",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProviderContext#path:member",
+              "docComment": "/**\n * Config key path of the value being resolved, e.g. `database.hosts[0]`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "path: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "path",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/configly!defaultIgnoredKeys:var",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "defaultIgnoredKeys: "
+            },
+            {
+              "kind": "Content",
+              "text": "readonly [\"$file\", \"$url\"]"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/serviceOverrides.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "defaultIgnoredKeys",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/configly!envVariables:function(1)",
+          "docComment": "/**\n * Configures the built-in `env` provider (`$!env{VAR}`, `${VAR}`, `$VAR`).\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "envVariables: (options?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "EnvVariablesOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "EnvVariablesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesPlugin:interface"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/envVariables.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 4
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "envVariables"
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesMiddleware:type",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link EnvVariablesPlugin}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type EnvVariablesMiddleware = "
+            },
+            {
+              "kind": "Reference",
+              "text": "EnvVariablesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/envVariables.d.mts",
+          "releaseTag": "Public",
+          "name": "EnvVariablesMiddleware",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface EnvVariablesOptions "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/envVariables.d.mts",
+          "releaseTag": "Public",
+          "name": "EnvVariablesOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesOptions#processEnv:member",
+              "docComment": "/**\n * The environment variables to use for substitution. Defaults to `process.env`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "processEnv?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "typeof "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "process.env",
+                  "canonicalReference": "!\"\\\"node:process\\\"\".__global.NodeJS.Process#env:member"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "processEnv",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesOptions#throwWhenUndefined:member",
+              "docComment": "/**\n * When `true` (default), a `$!env{VAR}` / `${VAR}` / `$VAR` reference with no\n * matching environment variable and no default throws. When `false`, a\n * missing variable resolves to `''`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "throwWhenUndefined?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "throwWhenUndefined",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesPlugin:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface EnvVariablesPlugin extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginObject",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/envVariables.d.mts",
+          "releaseTag": "Public",
+          "name": "EnvVariablesPlugin",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesPlugin#providers:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "providers: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "["
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyProvider",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyProvider:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "providers",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/configly!loadConfig:function(1)",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "loadConfig: <TOutput = "
+            },
+            {
+              "kind": "Reference",
+              "text": "JsonObject",
+              "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+            },
+            {
+              "kind": "Content",
+              "text": ">(options: "
+            },
+            {
+              "kind": "Reference",
+              "text": "LoaderOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<TOutput>"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "Promise",
+              "canonicalReference": "!Promise:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<TOutput>"
+            }
+          ],
+          "fileUrlPath": "dist/loader.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 6,
+            "endIndex": 8
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 5
+              },
+              "isOptional": false
+            }
+          ],
+          "typeParameters": [
+            {
+              "typeParameterName": "TOutput",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "name": "loadConfig"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface LoaderOptions<TOutput = "
+            },
+            {
+              "kind": "Reference",
+              "text": "JsonObject",
+              "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+            },
+            {
+              "kind": "Content",
+              "text": "> "
+            }
+          ],
+          "fileUrlPath": "dist/loaderOptions.d.mts",
+          "releaseTag": "Public",
+          "typeParameters": [
+            {
+              "typeParameterName": "TOutput",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "name": "LoaderOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions#configFiles:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "configFiles: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfigFileRef",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfigFileRef:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "configFiles",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions#emptyStringAsUndefined:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "emptyStringAsUndefined?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "emptyStringAsUndefined",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions#logger:member",
+              "docComment": "/**\n * A logger, or a factory called once per load with the resolved config files before any are loaded.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "logger?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyLogger",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyLoggerFactory",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLoggerFactory:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "logger",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions#middleware:member",
+              "docComment": "/**\n * @deprecated\n *\n * Use `plugins`. Entries are applied after those in `plugins`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "middleware?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "("
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyPlugin",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPlugin:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | false | null | undefined)[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "middleware",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions#plugins:member",
+              "docComment": "/**\n * Plugins and plugin factories, run in array order; each factory is called once per load.\n * `false`, `null` and `undefined` entries are ignored, so `ENABLED && plugin()` is allowed.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "plugins?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "("
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyPlugin",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPlugin:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | false | null | undefined)[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "plugins",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions#schema:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "schema?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "StandardSchemaV1",
+                  "canonicalReference": "@standard-schema/spec!StandardSchemaV1:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "<"
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonObject",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", TOutput>"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "schema",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 5
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/configly!loadMergedConfig:function(1)",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link readRawConfig}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "loadMergedConfig: <T extends "
+            },
+            {
+              "kind": "Content",
+              "text": "object"
+            },
+            {
+              "kind": "Content",
+              "text": " = "
+            },
+            {
+              "kind": "Reference",
+              "text": "JsonObject",
+              "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+            },
+            {
+              "kind": "Content",
+              "text": ">(configFiles: "
+            },
+            {
+              "kind": "Content",
+              "text": "("
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfigFileRef",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfigFileRef:type"
+            },
+            {
+              "kind": "Content",
+              "text": " | "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolvedConfigFile",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolvedConfigFile:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ")[]"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "Promise",
+              "canonicalReference": "!Promise:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<T>"
+            }
+          ],
+          "fileUrlPath": "dist/loader.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 11,
+            "endIndex": 13
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "configFiles",
+              "parameterTypeTokenRange": {
+                "startIndex": 5,
+                "endIndex": 10
+              },
+              "isOptional": false
+            }
+          ],
+          "typeParameters": [
+            {
+              "typeParameterName": "T",
+              "constraintTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              }
+            }
+          ],
+          "name": "loadMergedConfig"
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/configly!middleware:var",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link plugins}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "middleware: "
+            },
+            {
+              "kind": "Content",
+              "text": "{\n  envVariables: (options?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "EnvVariablesOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "EnvVariablesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";\n  serviceOverrides: ({ service, ignoreKeys }: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ServiceOverridesOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesOptions:type"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ServiceOverridesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";\n  resolveFilepath: ({ relativeTo, requireAbsolutePath, resolveKeys, autoResolveKey, autoResolvePrefix }?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolveFilepathOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilepathOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolveFilePathPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";\n}"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/index.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "middleware",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 14
+          }
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!MiddlewareContext:type",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link PluginContext}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type MiddlewareContext = "
+            },
+            {
+              "kind": "Reference",
+              "text": "PluginContext",
+              "canonicalReference": "@cptn-fizzbin/configly!PluginContext:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/configlyPlugin.d.mts",
+          "releaseTag": "Public",
+          "name": "MiddlewareContext",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!MiddlewareFactory:type",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link ConfiglyPluginFactory}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type MiddlewareFactory = "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginFactory",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginFactory:type"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/configlyPlugin.d.mts",
+          "releaseTag": "Public",
+          "name": "MiddlewareFactory",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/configly!parseData:function(1)",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "parseData: <TOutput = "
+            },
+            {
+              "kind": "Reference",
+              "text": "JsonObject",
+              "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+            },
+            {
+              "kind": "Content",
+              "text": ">(options: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ParseObjectOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ParseObjectOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<TOutput>"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "Promise",
+              "canonicalReference": "!Promise:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<TOutput>"
+            }
+          ],
+          "fileUrlPath": "dist/loader.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 6,
+            "endIndex": 8
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "options",
+              "parameterTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 5
+              },
+              "isOptional": false
+            }
+          ],
+          "typeParameters": [
+            {
+              "typeParameterName": "TOutput",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "name": "parseData"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ParseObjectOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ParseObjectOptions<TOutput> extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "Omit",
+              "canonicalReference": "!Omit:type"
+            },
+            {
+              "kind": "Content",
+              "text": "<"
+            },
+            {
+              "kind": "Reference",
+              "text": "LoaderOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!LoaderOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<TOutput>, \"configFiles\">"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/loader.d.mts",
+          "releaseTag": "Public",
+          "typeParameters": [
+            {
+              "typeParameterName": "TOutput",
+              "constraintTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              }
+            }
+          ],
+          "name": "ParseObjectOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ParseObjectOptions#data:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "data: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonObject",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "data",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 5
+            }
+          ]
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!PluginContext:interface",
+          "docComment": "/**\n * Context handed to a {@link ConfiglyPluginFactory}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface PluginContext "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/configlyPlugin.d.mts",
+          "releaseTag": "Public",
+          "name": "PluginContext",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!PluginContext#configly:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "configly: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyInstance",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyInstance:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "configly",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!PluginContext#logger:member",
+              "docComment": "/**\n * The logger in use, with the default already applied.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "logger: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyLogger",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyLogger:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "logger",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/configly!plugins:var",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "plugins: "
+            },
+            {
+              "kind": "Content",
+              "text": "{\n  envVariables: (options?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "EnvVariablesOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "EnvVariablesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!EnvVariablesPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";\n  serviceOverrides: ({ service, ignoreKeys }: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ServiceOverridesOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesOptions:type"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ServiceOverridesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";\n  resolveFilepath: ({ relativeTo, requireAbsolutePath, resolveKeys, autoResolveKey, autoResolvePrefix }?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolveFilepathOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilepathOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolveFilePathPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";\n}"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/index.d.mts",
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "plugins",
+          "variableTypeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 14
+          }
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/configly!readRawConfig:function(1)",
+          "docComment": "/**\n * Reads and deep-merges the raw YAML objects of the given files, with no plugins,\n * token resolution or validation applied. Later files take precedence. Missing\n * optional files are skipped; missing required files throw.\n * Accepts the `configFiles` given to a logger factory as well as `ConfigFileRef`s.\n *\n * @param configFiles - Files to read, in order.\n *\n * @typeParam T - Expected shape of the merged config; an unchecked assertion, since nothing is validated.\n *\n * @returns The merged raw config.\n *\n * @throws\n *\n * If a required file is missing or a file is not a YAML object.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "readRawConfig: <T extends "
+            },
+            {
+              "kind": "Content",
+              "text": "object"
+            },
+            {
+              "kind": "Content",
+              "text": " = "
+            },
+            {
+              "kind": "Reference",
+              "text": "JsonObject",
+              "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+            },
+            {
+              "kind": "Content",
+              "text": ">(configFiles: "
+            },
+            {
+              "kind": "Content",
+              "text": "("
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfigFileRef",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfigFileRef:type"
+            },
+            {
+              "kind": "Content",
+              "text": " | "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolvedConfigFile",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolvedConfigFile:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ")[]"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "Promise",
+              "canonicalReference": "!Promise:interface"
+            },
+            {
+              "kind": "Content",
+              "text": "<T>"
+            }
+          ],
+          "fileUrlPath": "dist/loader.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 11,
+            "endIndex": 13
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "configFiles",
+              "parameterTypeTokenRange": {
+                "startIndex": 5,
+                "endIndex": 10
+              },
+              "isOptional": false
+            }
+          ],
+          "typeParameters": [
+            {
+              "typeParameterName": "T",
+              "constraintTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "defaultTypeTokenRange": {
+                "startIndex": 3,
+                "endIndex": 4
+              }
+            }
+          ],
+          "name": "readRawConfig"
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ResolutionOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ResolutionOptions "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "releaseTag": "Public",
+          "name": "ResolutionOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolutionOptions#relativeTo:member",
+              "docComment": "/**\n * key specific override for the base path to resolve relative file paths\n * against.\n *\n * If set to `__config_file__` (default) it will resolve relative to the config file,\n * otherwise it will use the provided string as the base path.\n *\n * If set to `__working_dir__` it will resolve relative to the process's working directory,\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "relativeTo?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ResolvePathOption",
+                  "canonicalReference": "@cptn-fizzbin/configly!ResolvePathOption:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": " | (string & {})"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "relativeTo",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolutionOptions#requireAbsolutePath:member",
+              "docComment": "/**\n * if true, the value must be an absolute path, if false (default) it will be\n * resolved relative to the base path if it's not already absolute.\n *\n * Setting this to true will throw an error if the value is not an absolute\n * path, even if a base path is provided.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "requireAbsolutePath?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "requireAbsolutePath",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/configly!RESOLVE_CONFIG_FILE:var",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "RESOLVE_CONFIG_FILE = "
+            },
+            {
+              "kind": "Content",
+              "text": "\"__config_file__\""
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "initializerTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "RESOLVE_CONFIG_FILE",
+          "variableTypeTokenRange": {
+            "startIndex": 0,
+            "endIndex": 0
+          }
+        },
+        {
+          "kind": "Variable",
+          "canonicalReference": "@cptn-fizzbin/configly!RESOLVE_WORKING_DIR:var",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "RESOLVE_WORKING_DIR = "
+            },
+            {
+              "kind": "Content",
+              "text": "\"__working_dir__\""
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "initializerTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          },
+          "isReadonly": true,
+          "releaseTag": "Public",
+          "name": "RESOLVE_WORKING_DIR",
+          "variableTypeTokenRange": {
+            "startIndex": 0,
+            "endIndex": 0
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ResolvedConfigFile:interface",
+          "docComment": "/**\n * A config file with its path and whether it must exist.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ResolvedConfigFile "
+            }
+          ],
+          "fileUrlPath": "dist/loaderOptions.d.mts",
+          "releaseTag": "Public",
+          "name": "ResolvedConfigFile",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolvedConfigFile#path:member",
+              "docComment": "/**\n * Absolute when provided by a logger factory.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "path: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "path",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolvedConfigFile#required:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "required: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "required",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/configly!resolveFilepath:function(1)",
+          "docComment": "/**\n * Plugin to resolve file paths in the server configuration.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "resolveFilepath: (input?: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolveFilepathOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilepathOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolveFilePathPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathPlugin:interface"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 4
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "{ relativeTo, requireAbsolutePath, resolveKeys, autoResolveKey, autoResolvePrefix }",
+              "parameterTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "isOptional": true
+            },
+            {
+              "parameterName": "input",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": true
+            }
+          ],
+          "name": "resolveFilepath"
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathMiddleware:type",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link ResolveFilePathPlugin}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ResolveFilePathMiddleware = "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolveFilePathPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "releaseTag": "Public",
+          "name": "ResolveFilePathMiddleware",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ResolveFilepathOptions:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ResolveFilepathOptions extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolutionOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolutionOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "releaseTag": "Public",
+          "name": "ResolveFilepathOptions",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilepathOptions#autoResolveKey:member",
+              "docComment": "/**\n * Child key names that mark a value as a file path to resolve. When a config\n * key ends with one of these suffixes, its value is resolved to an absolute\n * path and promoted to the parent key, replacing the sentinel key entirely.\n *\n * Prefer this over `autoResolvePrefix` when the file path is nested inside a\n * larger config object, and you can't control the value's string format.\n *\n * @default\n *\n * ['$file']\n *\n * @example\n * ```yaml\n * # Input\n * logging:\n *   logFile:\n *     $file: './logs'\n * ---\n * # Resolved\n * logging:\n *   logFile: '/absolute/path/to/logs'\n * ```\n *\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "autoResolveKey?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "autoResolveKey",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilepathOptions#autoResolvePrefix:member",
+              "docComment": "/**\n * list of prefixes to resolve as file paths, if a value is a string that starts\n * with one of these prefixes, the prefix will be stripped and the rest of the\n * value will be resolved as a file path. This is useful for cases where you\n * want to explicitly indicate that a value should be resolved as a file path,\n * even if it doesn't match one of the keys specified in resolveKeys.\n *\n * @default\n *\n * ['file:', '@file:']\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "autoResolvePrefix?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "autoResolvePrefix",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilepathOptions#resolveKeys:member",
+              "docComment": "/**\n * list of specific keys to treat as file paths. Supports nested keys using dot\n * notation. If a value is a string and the key matches one of these keys, the\n * value will be resolved as a file path.\n *\n * This is useful for cases where you want to explicitly specify which keys\n * should be treated as file paths, rather than relying on prefixes.\n *\n * @example\n * ```ts\n * [\n *   'logging.logFile',\n *   'sslCertPath',\n *   { key: 'sslKeyPath', relativeTo: ResolvePath.CONFIG_FILE }\n * ]\n * ```\n *\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "resolveKeys?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(string | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ResolveKey",
+                  "canonicalReference": "@cptn-fizzbin/configly!ResolveKey:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ")[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "resolveKeys",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 4
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathPlugin:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ResolveFilePathPlugin extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginObject",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "releaseTag": "Public",
+          "name": "ResolveFilePathPlugin",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathPlugin#onFileLoaded:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "onFileLoaded: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(config: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonObject",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": " & {\n    filePath: string;\n  }) => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "onFileLoaded",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 6
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveFilePathPlugin#parseValue:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "parseValue: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(value: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonValue",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonValue:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", ctx: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ") => "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonValue",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonValue:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "parseValue",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 7
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ResolveKey:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ResolveKey extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "ResolutionOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolutionOptions:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "releaseTag": "Public",
+          "name": "ResolveKey",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ResolveKey#key:member",
+              "docComment": "/**\n * key to resolve as file path, supports nested keys using dot notation\n *\n * @example\n *\n * 'logging.logsDir' or 'server.tls.certPath'\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "key: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "key",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ResolvePathOption:type",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ResolvePathOption = "
+            },
+            {
+              "kind": "Content",
+              "text": "typeof "
+            },
+            {
+              "kind": "Reference",
+              "text": "RESOLVE_CONFIG_FILE",
+              "canonicalReference": "@cptn-fizzbin/configly!RESOLVE_CONFIG_FILE:var"
+            },
+            {
+              "kind": "Content",
+              "text": " | typeof "
+            },
+            {
+              "kind": "Reference",
+              "text": "RESOLVE_WORKING_DIR",
+              "canonicalReference": "@cptn-fizzbin/configly!RESOLVE_WORKING_DIR:var"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/resolveFilepath.d.mts",
+          "releaseTag": "Public",
+          "name": "ResolvePathOption",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 5
+          }
+        },
+        {
+          "kind": "Function",
+          "canonicalReference": "@cptn-fizzbin/configly!serviceOverrides:function(1)",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "serviceOverrides: (input: "
+            },
+            {
+              "kind": "Reference",
+              "text": "ServiceOverridesOptions",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesOptions:type"
+            },
+            {
+              "kind": "Content",
+              "text": ") => "
+            },
+            {
+              "kind": "Reference",
+              "text": "ServiceOverridesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesPlugin:interface"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/serviceOverrides.d.mts",
+          "returnTypeTokenRange": {
+            "startIndex": 3,
+            "endIndex": 4
+          },
+          "releaseTag": "Public",
+          "overloadIndex": 1,
+          "parameters": [
+            {
+              "parameterName": "{ service, ignoreKeys }",
+              "parameterTypeTokenRange": {
+                "startIndex": 0,
+                "endIndex": 0
+              },
+              "isOptional": false
+            },
+            {
+              "parameterName": "input",
+              "parameterTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              },
+              "isOptional": false
+            }
+          ],
+          "name": "serviceOverrides"
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesMiddleware:type",
+          "docComment": "/**\n * @deprecated\n *\n * Use {@link ServiceOverridesPlugin}.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ServiceOverridesMiddleware = "
+            },
+            {
+              "kind": "Reference",
+              "text": "ServiceOverridesPlugin",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesPlugin:interface"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/serviceOverrides.d.mts",
+          "releaseTag": "Public",
+          "name": "ServiceOverridesMiddleware",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "TypeAlias",
+          "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesOptions:type",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export type ServiceOverridesOptions = "
+            },
+            {
+              "kind": "Content",
+              "text": "{\n  service: string;\n  ignoreKeys?: readonly string[];\n}"
+            },
+            {
+              "kind": "Content",
+              "text": ";"
+            }
+          ],
+          "fileUrlPath": "dist/plugins/serviceOverrides.d.mts",
+          "releaseTag": "Public",
+          "name": "ServiceOverridesOptions",
+          "typeTokenRange": {
+            "startIndex": 1,
+            "endIndex": 2
+          }
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesPlugin:interface",
+          "docComment": "/**\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface ServiceOverridesPlugin extends "
+            },
+            {
+              "kind": "Reference",
+              "text": "ConfiglyPluginObject",
+              "canonicalReference": "@cptn-fizzbin/configly!ConfiglyPluginObject:interface"
+            },
+            {
+              "kind": "Content",
+              "text": " "
+            }
+          ],
+          "fileUrlPath": "dist/plugins/serviceOverrides.d.mts",
+          "releaseTag": "Public",
+          "name": "ServiceOverridesPlugin",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/configly!ServiceOverridesPlugin#onFileLoaded:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "onFileLoaded: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "(value: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "JsonObject",
+                  "canonicalReference": "@cptn-fizzbin/json!JsonObject:type"
+                },
+                {
+                  "kind": "Content",
+                  "text": ", ctx?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "ConfiglyContext",
+                  "canonicalReference": "@cptn-fizzbin/configly!ConfiglyContext:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": " & {\n    filePath: string;\n  }) => void"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "onFileLoaded",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 6
+              }
+            }
+          ],
+          "extendsTokenRanges": [
+            {
+              "startIndex": 1,
+              "endIndex": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

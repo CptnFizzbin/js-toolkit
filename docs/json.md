@@ -16,7 +16,7 @@ yarn add @cptn-fizzbin/json
 
 - **Peer dependencies:** none.
 - **Runtime dependencies:** none.
-- **Node:** `^24.22.1 || >=26.12.1`.
+- **Node:** `^22.24.0 || ^24.22.1 || >=26.12.1`.
 
 ## Getting started
 

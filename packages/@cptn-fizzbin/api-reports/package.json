@@ -54,7 +54,7 @@
     "oxlint-tsgolint": "^7.0.2008"
   },
   "engines": {
-    "node": "^24.22.1 || >=26.12.1"
+    "node": "^22.24.0 || ^24.22.1 || >=26.12.1"
   },
   "engineStrict": true,
   "publishConfig": {

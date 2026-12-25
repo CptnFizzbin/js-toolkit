@@ -9,6 +9,9 @@ A Yarn workspaces monorepo of shared TypeScript packages.
 - **`@cptn-fizzbin/api-reports`**
     - Shared API Extractor and TSDoc base configuration used by every package
       to generate consistent `package.api.md` API reports.
+- **`@cptn-fizzbin/codex-docs`**
+    - Codex Docs, a static documentation site generator built with React and MUI. Run
+      `yarn docs:serve` to preview this repository's docs.
 - **`@cptn-fizzbin/configly`**
     - YAML configuration loader and validator, with schema validation and
       deep-merge support.
