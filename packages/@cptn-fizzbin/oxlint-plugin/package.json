@@ -13,53 +13,57 @@
     "directory": "packages/@cptn-fizzbin/oxlint-plugin"
   },
   "license": "MIT",
+  "author": "CptnFizzbin",
+  "sideEffects": false,
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./plugin": "./src/plugin.ts",
-    "./path-aliases-plugin": "./src/pathAliasesPlugin.ts",
+    "./package-json": "./src/packageJsonConfig.ts",
     "./package.json": "./package.json",
-    "./stylistic-plugin": "./src/stylisticPlugin.ts",
-    "./perfectionist-plugin": "./src/perfectionistPlugin.ts"
+    "./path-aliases-plugin": "./src/pathAliasesPlugin.ts",
+    "./perfectionist-plugin": "./src/perfectionistPlugin.ts",
+    "./plugin": "./src/plugin.ts",
+    "./stylistic-plugin": "./src/stylisticPlugin.ts"
   },
   "types": "./src/index.ts",
   "files": [
     "dist",
-    "CHANGELOG.md",
-    "README.md"
+    "CHANGELOG.md"
   ],
   "scripts": {
-    "prepack": "yarn build",
-    "build": "yarn clean && tsdown",
-    "build:api-report": "yarn api-report --local",
-    "fix": "npm-run-all -lsn '*:fix'",
-    "lint": "npm-run-all -lsn '*:lint'",
-    "tsc": "tsc -b",
-    "tsc:fix": "yarn tsc",
-    "tsc:lint": "yarn tsc",
-    "format": "eslint .",
-    "format:fix": "yarn format --fix",
-    "format:lint": "yarn format",
-    "code:fix": "oxlint --fix",
-    "code:lint": "oxlint",
-    "test": "vitest",
-    "test:watch": "yarn test --watch",
-    "test:ui": "yarn test --ui",
     "api-report": "yarn build && api-extractor run",
     "api-report:check": "api-extractor run",
     "api-report:fix": "yarn build:api-report",
+    "build": "yarn clean && tsdown",
+    "build:api-report": "yarn api-report --local",
+    "changeset": "yarn root:changeset",
     "clean": "rimraf dist types node_modules/.tmp",
-    "changeset": "yarn root:changeset"
+    "fix": "npm-run-all -lsn '*:fix'",
+    "lint": "npm-run-all -lsn '*:lint'",
+    "oxlint": "oxlint",
+    "oxlint:fix": "yarn oxlint --fix",
+    "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
+    "package-json": "eslint package.json",
+    "package-json:fix": "yarn package-json --fix",
+    "package-json:lint": "yarn package-json",
+    "test": "vitest",
+    "test:ui": "yarn test --ui",
+    "test:watch": "yarn test --watch",
+    "tsc": "tsc -b",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
   },
   "dependencies": {
     "@dword-design/eslint-plugin-import-alias": "^8.1.8",
+    "@eslint/json": "^2.1.2",
     "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint-plugin-package-json": "^1.15.1",
     "eslint-plugin-perfectionist": "^5.14.0",
     "json5": "^2.2.3"
   },
   "devDependencies": {
     "@cptn-fizzbin/api-reports": "workspace:^",
-    "@cptn-fizzbin/eslint-plugin": "workspace:^",
     "@microsoft/api-extractor": "^7.61.1",
     "eslint": "^10.17.0",
     "npm-run-all2": "^9.1.0",
@@ -73,10 +77,14 @@
     "vitest": "^5.1.2"
   },
   "peerDependencies": {
+    "eslint": "^10.0.0",
     "oxlint": ">=1.98.0",
     "oxlint-tsgolint": ">=7.0.2008"
   },
   "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
     "oxlint-tsgolint": {
       "optional": true
     }
@@ -141,7 +149,17 @@
           "default": "./dist/perfectionistPlugin.cjs"
         }
       },
-      "./package.json": "./package.json"
+      "./package.json": "./package.json",
+      "./package-json": {
+        "import": {
+          "types": "./dist/packageJsonConfig.d.mts",
+          "default": "./dist/packageJsonConfig.mjs"
+        },
+        "require": {
+          "types": "./dist/packageJsonConfig.d.cts",
+          "default": "./dist/packageJsonConfig.cjs"
+        }
+      }
     }
   }
 }

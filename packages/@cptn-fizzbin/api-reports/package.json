@@ -7,8 +7,56 @@
     "url": "https://github.com/CptnFizzbin/js-toolkit",
     "directory": "packages/@cptn-fizzbin/api-reports"
   },
-  "type": "module",
   "license": "MIT",
+  "author": "CptnFizzbin",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    "./CHANGELOG.md": "./CHANGELOG.md",
+    "./api-extractor-base.json": "./src/api-extractor-base.json",
+    "./package.json": "./package.json",
+    "./tsdoc-base.json": "./src/tsdoc-base.json"
+  },
+  "files": [
+    "api-extractor-base.json",
+    "tsdoc-base.json",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "api-report": "echo 'no api reports to build'",
+    "api-report:check": "echo 'no api reports to check'",
+    "api-report:fix": "yarn build:api-report",
+    "build": "echo 'no build step'",
+    "build:api-report": "yarn api-report",
+    "changeset": "yarn root:changeset",
+    "clean": "rimraf dist",
+    "fix": "npm-run-all -lsn '*:fix'",
+    "lint": "npm-run-all -lsn '*:lint'",
+    "oxlint": "oxlint",
+    "oxlint:fix": "yarn oxlint --fix",
+    "oxlint:lint": "yarn oxlint",
+    "prepack": "yarn build",
+    "package-json": "eslint package.json",
+    "package-json:fix": "yarn package-json --fix",
+    "package-json:lint": "yarn package-json",
+    "test": "echo 'no types to run'",
+    "test:ui": "yarn test --ui",
+    "test:watch": "yarn test --watch",
+    "tsc": "echo 'no types to check'",
+    "tsc:fix": "yarn tsc",
+    "tsc:lint": "yarn tsc"
+  },
+  "devDependencies": {
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^",
+    "eslint": "^10.17.0",
+    "npm-run-all2": "^9.1.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2008"
+  },
+  "engines": {
+    "node": "^24.22.1 || >=26.12.1"
+  },
+  "engineStrict": true,
   "publishConfig": {
     "access": "public",
     "exports": {
@@ -17,48 +65,5 @@
       "./package.json": "./package.json",
       "./CHANGELOG.md": "./CHANGELOG.md"
     }
-  },
-  "engines": {
-    "node": "^24.22.1 || >=26.12.1"
-  },
-  "engineStrict": true,
-  "exports": {
-    "./api-extractor-base.json": "./src/api-extractor-base.json",
-    "./tsdoc-base.json": "./src/tsdoc-base.json",
-    "./package.json": "./package.json",
-    "./CHANGELOG.md": "./CHANGELOG.md"
-  },
-  "files": [
-    "api-extractor-base.json",
-    "tsdoc-base.json",
-    "CHANGELOG.md",
-    "README.md"
-  ],
-  "scripts": {
-    "prepack": "yarn build",
-    "fix": "npm-run-all -lsn '*:fix'",
-    "lint": "npm-run-all -lsn '*:lint'",
-    "build": "echo 'no build step'",
-    "build:api-report": "yarn api-report",
-    "test": "echo 'no types to run'",
-    "test:watch": "yarn test --watch",
-    "test:ui": "yarn test --ui",
-    "tsc": "echo 'no types to check'",
-    "tsc:fix": "yarn tsc",
-    "tsc:lint": "yarn tsc",
-    "eslint": "eslint .",
-    "eslint:fix": "yarn eslint --fix",
-    "eslint:lint": "yarn eslint",
-    "api-report": "echo 'no api reports to build'",
-    "api-report:fix": "yarn build:api-report",
-    "api-report:check": "echo 'no api reports to check'",
-    "clean": "rimraf dist",
-    "changeset": "yarn root:changeset"
-  },
-  "devDependencies": {
-    "@cptn-fizzbin/eslint-plugin": "workspace:^",
-    "@eslint/json": "^2.1.2",
-    "eslint": "^10.17.0",
-    "npm-run-all2": "^9.1.0"
   }
 }

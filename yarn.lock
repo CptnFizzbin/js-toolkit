@@ -439,10 +439,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@cptn-fizzbin/api-reports@workspace:packages/@cptn-fizzbin/api-reports"
   dependencies:
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
-    "@eslint/json": "npm:^2.1.2"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
   languageName: unknown
   linkType: soft
 
@@ -451,11 +452,13 @@ __metadata:
   resolution: "@cptn-fizzbin/appctl@workspace:packages/@cptn-fizzbin/appctl"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -470,13 +473,15 @@ __metadata:
   resolution: "@cptn-fizzbin/configly@workspace:packages/@cptn-fizzbin/configly"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@standard-schema/spec": "npm:^1.1.0"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     ts-deepmerge: "npm:^8.0.0"
     tsdown: "npm:^0.23.11"
@@ -494,7 +499,7 @@ __metadata:
   resolution: "@cptn-fizzbin/dialog-ctrl@workspace:packages/@cptn-fizzbin/dialog-ctrl"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
@@ -505,6 +510,8 @@ __metadata:
     eslint: "npm:^10.17.0"
     happy-dom: "npm:^21.0.4"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     rimraf: "npm:^6.1.6"
@@ -523,10 +530,12 @@ __metadata:
   resolution: "@cptn-fizzbin/errors@workspace:packages/@cptn-fizzbin/errors"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -536,11 +545,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cptn-fizzbin/eslint-plugin@workspace:^, @cptn-fizzbin/eslint-plugin@workspace:packages/@cptn-fizzbin/eslint-plugin":
+"@cptn-fizzbin/eslint-plugin@workspace:packages/@cptn-fizzbin/eslint-plugin":
   version: 0.0.0-use.local
   resolution: "@cptn-fizzbin/eslint-plugin@workspace:packages/@cptn-fizzbin/eslint-plugin"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@dword-design/eslint-plugin-import-alias": "npm:^8.1.8"
     "@eslint/compat": "npm:^2.1.1"
     "@eslint/core": "npm:^1.2.1"
@@ -560,6 +570,8 @@ __metadata:
     globals: "npm:^17.15.0"
     json5: "npm:^2.2.3"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -578,8 +590,8 @@ __metadata:
   dependencies:
     "@changesets/cli": "npm:^3.2.0"
     "@clack/prompts": "npm:^1.9.0"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@rollup/plugin-swc": "npm:^0.5.1"
     "@swc/core": "npm:^1.16.32"
     "@testing-library/dom": "npm:^10.4.2"
@@ -595,6 +607,8 @@ __metadata:
     happy-dom: "npm:^21.0.4"
     jiti: "npm:^2.7.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
     tsx: "npm:^4.23.16"
@@ -616,10 +630,12 @@ __metadata:
   resolution: "@cptn-fizzbin/json@workspace:packages/@cptn-fizzbin/json"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -634,14 +650,16 @@ __metadata:
   resolution: "@cptn-fizzbin/nexus-di-express@workspace:packages/@cptn-fizzbin/nexus-di-express"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/nexus-di": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@types/express": "npm:^5.0.6"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     express: "npm:^5.3.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -659,10 +677,12 @@ __metadata:
   resolution: "@cptn-fizzbin/nexus-di@workspace:packages/@cptn-fizzbin/nexus-di"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -672,16 +692,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@cptn-fizzbin/oxlint-plugin@workspace:packages/@cptn-fizzbin/oxlint-plugin":
+"@cptn-fizzbin/oxlint-plugin@workspace:^, @cptn-fizzbin/oxlint-plugin@workspace:packages/@cptn-fizzbin/oxlint-plugin":
   version: 0.0.0-use.local
   resolution: "@cptn-fizzbin/oxlint-plugin@workspace:packages/@cptn-fizzbin/oxlint-plugin"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@dword-design/eslint-plugin-import-alias": "npm:^8.1.8"
+    "@eslint/json": "npm:^2.1.2"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@stylistic/eslint-plugin": "npm:^6.1.0"
     eslint: "npm:^10.17.0"
+    eslint-plugin-package-json: "npm:^1.15.1"
     eslint-plugin-perfectionist: "npm:^5.14.0"
     json5: "npm:^2.2.3"
     npm-run-all2: "npm:^9.1.0"
@@ -694,9 +715,12 @@ __metadata:
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   peerDependencies:
+    eslint: ^10.0.0
     oxlint: ">=1.98.0"
     oxlint-tsgolint: ">=7.0.2008"
   peerDependenciesMeta:
+    eslint:
+      optional: true
     oxlint-tsgolint:
       optional: true
   languageName: unknown
@@ -707,7 +731,7 @@ __metadata:
   resolution: "@cptn-fizzbin/tasker@workspace:packages/@cptn-fizzbin/tasker"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@faker-js/faker": "npm:^10.6.0"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@types/node": "npm:^26.6.12"
@@ -716,6 +740,8 @@ __metadata:
     eslint: "npm:^10.17.0"
     knex: "npm:^3.3.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -735,12 +761,14 @@ __metadata:
   resolution: "@cptn-fizzbin/vcr@workspace:packages/@cptn-fizzbin/vcr"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -1163,9 +1191,9 @@ __metadata:
   linkType: hard
 
 "@humanwhocodes/momoa@npm:^3.3.13":
-  version: 3.3.15
-  resolution: "@humanwhocodes/momoa@npm:3.3.15"
-  checksum: 10c0/1b179a212cef6fe2f0305ee7048d364c1ea187df9a1652621cd8ea4b30b563eca64a6db2f3aa08f3cc3bec418c25915108f00cdb82e216a59e6a8daa07e55e08
+  version: 3.3.16
+  resolution: "@humanwhocodes/momoa@npm:3.3.16"
+  checksum: 10c0/5180bb411d52d93f2afae9cfe2f9c85381f2f8a9382fb5e5dcc3147440933139e444d04e5a7c75f19df161675265b4d5b9d1f714b55733d8d07e7d9a34ebd0cd
   languageName: node
   linkType: hard
 
@@ -1950,10 +1978,12 @@ __metadata:
   resolution: "@template/browser-library@workspace:packages/@template/browser-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -1968,10 +1998,12 @@ __metadata:
   resolution: "@template/common-library@workspace:packages/@template/common-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -1986,11 +2018,13 @@ __metadata:
   resolution: "@template/node-library@workspace:packages/@template/node-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -2005,11 +2039,13 @@ __metadata:
   resolution: "@template/react-library@workspace:packages/@template/react-library"
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
-    "@cptn-fizzbin/eslint-plugin": "workspace:^"
+    "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@microsoft/api-extractor": "npm:^7.61.1"
     "@vitejs/plugin-react": "npm:^6.3.1"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
+    oxlint: "npm:^1.98.0"
+    oxlint-tsgolint: "npm:^7.0.2008"
     react: "npm:^19.3.1"
     rimraf: "npm:^6.1.6"
     tsdown: "npm:^0.23.11"

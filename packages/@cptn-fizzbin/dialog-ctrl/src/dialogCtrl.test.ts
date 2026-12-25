@@ -24,7 +24,7 @@ describe.concurrent("DialogCtrl", () => {
   it("sets store.open to true on open() and false on close()", () => {
     const ctrl = new DialogCtrl<number>()
 
-    ctrl.open()
+    void ctrl.open()
     expect(ctrl.store.getState().open).toBe(true)
 
     ctrl.close(42)
@@ -38,7 +38,7 @@ describe.concurrent("DialogCtrl", () => {
     ctrl.store.subscribe(() => notifiedOpenStates.push(ctrl.store.getState().open))
 
     // Act
-    ctrl.open()
+    void ctrl.open()
     ctrl.close()
     ctrl.close()
 
@@ -101,7 +101,7 @@ describe("DialogCtrl reporting to a DialogManager", () => {
     const ctrl = new DialogCtrl<void>(manager)
 
     // Act
-    ctrl.open()
+    void ctrl.open()
     const countWhileOpen = manager.getOpenCount()
     ctrl.close()
 
@@ -118,8 +118,8 @@ describe("DialogCtrl reporting to a DialogManager", () => {
     const second = new DialogCtrl<void>(manager)
 
     // Act
-    first.open()
-    second.open()
+    void first.open()
+    void second.open()
     first.close()
 
     // Assert
@@ -132,7 +132,7 @@ describe("DialogCtrl reporting to a DialogManager", () => {
     const ctrl = new DialogCtrl<void>(manager)
 
     // Act
-    ctrl.open()
+    void ctrl.open()
     expect(() => ctrl.open()).toThrow(DialogAlreadyOpenError)
     ctrl.close()
     ctrl.close()
@@ -145,7 +145,7 @@ describe("DialogCtrl reporting to a DialogManager", () => {
     // Arrange
     const { manager, events } = trackedManager()
     const ctrl = new DialogCtrl<void>(manager)
-    ctrl.open()
+    void ctrl.open()
 
     // Act
     ctrl.dispose()
@@ -159,7 +159,7 @@ describe("DialogCtrl reporting to a DialogManager", () => {
     // Arrange
     const { manager, events } = trackedManager()
     const ctrl = new DialogCtrl<void>(manager)
-    ctrl.open()
+    void ctrl.open()
     ctrl.close()
 
     // Act
@@ -174,7 +174,7 @@ describe.concurrent("DialogCtrl opened twice", () => {
   it("throws DialogAlreadyOpenError on the second open()", () => {
     // Arrange
     const ctrl = new DialogCtrl<string>()
-    ctrl.open()
+    void ctrl.open()
 
     // Act
     const openAgain = () => ctrl.open()
@@ -221,7 +221,7 @@ describe.concurrent("DialogCtrl opened twice", () => {
   it("leaves the dialog open, with no change notification, when the second open() is ignored", () => {
     // Arrange
     const ctrl = new DialogCtrl<void>()
-    ctrl.open()
+    void ctrl.open()
     let notifications = 0
     ctrl.store.subscribe(() => notifications++)
 
@@ -237,7 +237,7 @@ describe.concurrent("DialogCtrl opened twice", () => {
     // Arrange
     const manager = new DialogManager()
     const ctrl = new DialogCtrl<void>(manager)
-    ctrl.open()
+    void ctrl.open()
 
     // Act
     expect(() => ctrl.open()).toThrow()

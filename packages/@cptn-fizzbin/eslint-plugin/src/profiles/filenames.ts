@@ -23,7 +23,7 @@ export interface FilenamesProfileOptions {
       | "KEBAB_CASE"
       | "SCREAMING_SNAKE_CASE"
       | "FLAT_CASE"
-      | string
+      | (string & {})
   }
 }
 

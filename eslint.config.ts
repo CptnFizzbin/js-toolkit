@@ -1,24 +1,15 @@
-import { defineConfig, globalIgnores } from "eslint/config"
-
-import toolkit from "@cptn-fizzbin/eslint-plugin"
+// ESLint only lints package.json files here; everything else is Oxlint's (oxlint.config.ts).
+// ESLint finds this config from every workspace.
+import packageJson from "@cptn-fizzbin/oxlint-plugin/package-json"
+import { defineConfig } from "eslint/config"
 
 export default defineConfig(
-  globalIgnores([
-    "packages/**", // Packages are linted by their own eslint.config.ts
-  ]),
-  ...toolkit.configs.recommended,
-  ...toolkit.configs.node,
+  ...packageJson,
   {
-    files: ["scripts/**"],
+    // Templates carry a <PACKAGE_NAME> placeholder that `yarn new` fills in
+    files: ["packages/@template/*/package.json"],
     rules: {
-      "no-console": "off",
-      "n/no-process-exit": "off",
-      "check-file/filename-naming-convention": [
-        "error",
-        {
-          "**/*.{js,ts}": "KEBAB_CASE",
-        },
-      ],
+      "package-json/valid-repository-directory": "off",
     },
   },
 )

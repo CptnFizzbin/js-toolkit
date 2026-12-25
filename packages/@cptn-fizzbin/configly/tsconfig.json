@@ -21,7 +21,7 @@
     "src",
     "test-utils",
     "tsdown.config.ts",
-    "eslint.config.ts",
+    "oxlint.config.ts",
     "vitest.config.ts",
     "vitest.setup.ts"
   ]
