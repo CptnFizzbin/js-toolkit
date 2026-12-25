@@ -54,7 +54,7 @@ export function joinRoute(base: string, path: string): string {
 /** Folder of the generated API pages. A `.` directory does not include it. */
 export const API_DIR = "__api__"
 
-const isIndex = (file: string): boolean => /(?:^|\/)(?:index|readme)\.(?:md|tsx|jsx)$/i.test(file)
+const isIndex = (file: string): boolean => /(?:^|\/)(?:index|readme)\.(?:mdx?|tsx|jsx)$/i.test(file)
 
 const stem = (file: string): string => posix.basename(file).replace(PAGE_EXTENSION, "")
 

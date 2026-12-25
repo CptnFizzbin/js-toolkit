@@ -9,14 +9,14 @@ import { parseFrontmatter } from "./frontmatter.ts"
 import type { PageProps } from "./types.ts"
 
 /** Extensions of the files that can be pages. */
-export const PAGE_EXTENSION = /\.(?:md|tsx|jsx)$/i
+export const PAGE_EXTENSION = /\.(?:mdx?|tsx|jsx)$/i
 
 /** A markdown or component page before its route is known. */
 export interface SourcePage {
   /** Path relative to the content directory, with `/` separators. */
   file: string
   frontmatter: Frontmatter
-  /** Markdown source. Empty for component pages. */
+  /** Markdown or MDX source. Empty for `.tsx` and `.jsx` pages. */
   body: string
   /** Set for pages written as React components. */
   component?: ComponentType<PageProps>
@@ -44,10 +44,10 @@ async function findFiles(contentDir: string, pattern: string, exclude: string[])
  * helpers, and tests and stories are skipped.
  */
 export async function findComponentFiles(contentDir: string, exclude: string[]): Promise<string[]> {
-  const files = await findFiles(contentDir, "**/*.{tsx,jsx}", exclude)
+  const files = await findFiles(contentDir, "**/*.{tsx,jsx,mdx}", exclude)
 
   return files.filter((file) =>
-    !file.split("/").some((segment) => segment.startsWith("_")) && !/\.(?:test|spec|stories)\.[jt]sx$/.test(file))
+    !file.split("/").some((segment) => segment.startsWith("_")) && !/\.(?:test|spec|stories)\.(?:[jt]sx|mdx)$/.test(file))
 }
 
 export async function readContent(contentDir: string, exclude: string[]): Promise<Map<string, SourcePage>> {

@@ -5,7 +5,14 @@ import { resolve } from "node:path"
 import { build } from "vite"
 
 import { SHARED_PACKAGES } from "./components.ts"
+import { mdxPlugin } from "./mdx.ts"
 import type { Assets } from "./renderPage.tsx"
+
+/** The source file beside this one, or its built form. */
+const sibling = (source: string, built: string): string => {
+  const path = resolve(import.meta.dirname, source)
+  return existsSync(path) ? path : resolve(import.meta.dirname, built)
+}
 
 const VIRTUAL_PAGES = "virtual:codex-pages"
 
@@ -18,8 +25,8 @@ const stringLiteral = (value: string): string =>
  * `<outDir>/assets`. `components` maps each content file to its absolute path.
  */
 export async function bundleClient(outDir: string, base: string, components: Map<string, string>): Promise<Assets> {
-  const source = resolve(import.meta.dirname, "client.tsx")
-  const entry = existsSync(source) ? source : resolve(import.meta.dirname, "client.mjs")
+  const entry = sibling("client.tsx", "client.mjs")
+  const mdxPage = sibling("mdxPage.tsx", "mdxPage.mjs")
   const assetsDir = resolve(outDir, "assets")
 
   await build({
@@ -30,14 +37,16 @@ export async function bundleClient(outDir: string, base: string, components: Map
     publicDir: false,
     oxc: { jsx: { runtime: "automatic" } },
     resolve: { dedupe: SHARED_PACKAGES },
-    plugins: [{
+    plugins: [mdxPlugin(), {
       name: "codex-pages",
       resolveId: (id) => id === VIRTUAL_PAGES ? `\0${VIRTUAL_PAGES}` : undefined,
       load: (id) => {
         if (id !== `\0${VIRTUAL_PAGES}`) return undefined
-        const loaders = [...components].map(([file, path]) =>
-          `[${stringLiteral(file)}]: () => import(${stringLiteral(path)})`)
-        return `export default {${loaders.join(",")}}`
+        const loaders = [...components].map(([file, path]) => {
+          const wrap = file.endsWith(".mdx") ? ".then((module) => ({ default: mdxPage(module.default) }))" : ""
+          return `[${stringLiteral(file)}]: () => import(${stringLiteral(path)})${wrap}`
+        })
+        return `import { mdxPage } from ${stringLiteral(mdxPage)}\nexport default {${loaders.join(",")}}`
       },
     }],
     define: { "process.env.NODE_ENV": JSON.stringify("production") },
@@ -48,6 +57,7 @@ export async function bundleClient(outDir: string, base: string, components: Map
       assetsDir: ".",
       chunkSizeWarningLimit: 900,
       rollupOptions: {
+        checks: { pluginTimings: false },
         input: entry,
         onwarn: (warning, warn) => {
           // MUI's "use client" directives mean nothing to a client-only bundle.

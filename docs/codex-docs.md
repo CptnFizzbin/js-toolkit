@@ -74,7 +74,7 @@ api:
 ```
 
 Without `nav`, the whole content directory is used. A plain string is shorthand
-for a `page` (ending in `.md`, `.tsx` or `.jsx`) or a `directory`.
+for a `page` (ending in `.md`, `.mdx`, `.tsx` or `.jsx`) or a `directory`.
 
 ## Path prefixes
 
@@ -115,6 +115,35 @@ sidebar: false            # hide the navigation sidebar on this page
 ```
 
 On a directory's `index.md`, `name` and `path` move the whole directory.
+
+## MDX pages
+
+A `.mdx` file in the content directory is a page written in
+[MDX](https://mdxjs.com/): markdown that can import and render React
+components. It takes the same front matter as markdown, and its headings,
+tables, code blocks and relative links behave the same way.
+
+```mdx
+---
+title: Playground
+---
+
+import { Sunburst } from "@cptn-fizzbin/codex-docs/ui"
+
+# Playground
+
+<Sunburst />
+
+See [the guide](guide.md).
+```
+
+- Like component pages, MDX pages are rendered at build time and hydrated in the
+  browser, and must be inside the content directory.
+- Files starting with `_`, such as `_note.mdx`, are partials to import from
+  other pages. Relative links in a partial are only resolved if the page passes
+  its components on: `<Note components={props.components} />`.
+- Links and images written as HTML or JSX (`<a href>`, `<img src>`) are not
+  rewritten. Import images instead: `import logo from "./logo.png"`.
 
 ## Component pages
 

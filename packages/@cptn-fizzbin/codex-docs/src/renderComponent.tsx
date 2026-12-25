@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import type { DocsConfig } from "./config.ts"
 import type { Heading } from "./markdown.ts"
+import type { ResolveUrl } from "./mdxPage.tsx"
+import { UrlContext } from "./mdxPage.tsx"
 import { createDecoTheme } from "./theme/theme.ts"
 import type { PageProps } from "./types.ts"
 
@@ -22,6 +24,7 @@ export function inspectComponent(
   Page: ComponentType<PageProps>,
   props: PageProps,
   theme: DocsConfig["theme"],
+  resolveUrl: ResolveUrl = (url) => url,
 ): { headings: Heading[]; text: string } {
   const cache = createCache({ key: "deco" })
   cache.compat = true
@@ -29,7 +32,9 @@ export function inspectComponent(
   const html = renderToStaticMarkup(
     <CacheProvider value={cache}>
       <ThemeProvider theme={createDecoTheme(theme)}>
-        <Page {...props} />
+        <UrlContext value={resolveUrl}>
+          <Page {...props} />
+        </UrlContext>
       </ThemeProvider>
     </CacheProvider>,
   )

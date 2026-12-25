@@ -31,6 +31,8 @@ export interface PageData {
   html: string
   /** Content file of the component to render in place of `html`. */
   component?: string
+  /** Published URLs of the relative links and images of an MDX page. */
+  urls?: Record<string, string>
   headings: Heading[]
   hero?: DocsConfig["hero"]
   previous?: PageLink

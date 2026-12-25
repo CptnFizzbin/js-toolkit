@@ -1079,7 +1079,7 @@
         {
           "kind": "TypeAlias",
           "canonicalReference": "@cptn-fizzbin/codex-docs!NavItemConfig:type",
-          "docComment": "/**\n * One entry of the `nav` list in `docs.config.yaml`. A plain string is a\n * page (`.md`, `.tsx` or `.jsx`) or a directory, relative to the content directory\n * or starting with a prefix from `paths`. Markdown may be outside the content\n * directory, such as `~package/json/README.md`.\n *\n * @public\n */\n",
+          "docComment": "/**\n * One entry of the `nav` list in `docs.config.yaml`. A plain string is a\n * page (`.md`, `.mdx`, `.tsx` or `.jsx`) or a directory, relative to the content directory\n * or starting with a prefix from `paths`. Markdown may be outside the content\n * directory, such as `~package/json/README.md`.\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",

@@ -12,6 +12,7 @@ import { RiGithubFill, RiMenuLine } from "@remixicon/react"
 import type { ComponentType } from "react"
 import { useMemo, useState } from "react"
 
+import { UrlContext } from "#/mdxPage.tsx"
 import { Divider } from "#/theme/ornaments.tsx"
 import { createDecoTheme, DISPLAY_FONT, HEADING_FONT } from "#/theme/theme.ts"
 import type { ClientData, PageProps } from "#/types.ts"
@@ -86,7 +87,11 @@ function Layout({ data, article, Page }: AppProps) {
           <Box sx={{ maxWidth: 860, mx: "auto" }}>
             {data.hero && <Hero {...data.hero} title={data.hero.title ?? site.title} />}
             {Page
-              ? <Box component="article"><Page title={data.title} route={route} base={site.base} /></Box>
+              ? (
+                  <UrlContext value={(url) => data.urls?.[url] ?? url}>
+                    <Box component="article"><Page title={data.title} route={route} base={site.base} /></Box>
+                  </UrlContext>
+                )
               : <Article html={article} />}
             <Divider />
             <Pager previous={data.previous} next={data.next} />

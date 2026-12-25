@@ -139,10 +139,14 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
       return url
     }
 
+    // Filled while the component is inspected, for the links an MDX page renders.
+    const urls: Record<string, string> = {}
+    const collectUrl = (url: string, kind: "link" | "image"): string => urls[url] ??= resolveUrl(url, kind)
+
     const rendered = page.component
       ? {
           html: "",
-          ...inspectComponent(page.component, { title: page.title, route: page.route, base }, config.theme),
+          ...inspectComponent(page.component, { title: page.title, route: page.route, base }, config.theme, collectUrl),
         }
       : await render(page.body, page.title, { resolveUrl })
     const data: PageData = {
@@ -152,6 +156,7 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
       sidebar: page.frontmatter.sidebar,
       html: rendered.html,
       component: page.component ? page.file : undefined,
+      urls: page.component ? urls : undefined,
       headings: rendered.headings,
       hero: page.route === "/" ? config.hero : undefined,
       previous: link(index - 1),

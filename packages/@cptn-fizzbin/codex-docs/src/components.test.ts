@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
 import { loadComponentPages } from "./components.ts"
 import { findComponentFiles } from "./content.ts"
+import { inspectComponent } from "./renderComponent.tsx"
 
 describe("component pages", () => {
   let dir: string
@@ -55,6 +56,55 @@ describe("component pages", () => {
     await write("a.tsx", "export default () => <p>a</p>")
 
     await expect(load()).rejects.toThrow("must default export createPage")
+  })
+
+  it("loads MDX pages with their front matter and source", async () => {
+    await write("a.mdx", "---\norder: 2\n---\n# A\n")
+    await write("_part.mdx", "Part")
+
+    const [loaded, ...rest] = await load()
+
+    expect(rest).toEqual([])
+    expect([loaded?.file, loaded?.frontmatter.order, loaded?.body, typeof loaded?.component])
+      .toEqual(["a.mdx", 2, "# A\n", "function"])
+  })
+
+  it("renders MDX headings, tables, code and resolved links", async () => {
+    await write("_part.mdx", "Shared text")
+    await write("a.mdx", [
+      "import Part from './_part.mdx'",
+      "",
+      "## Twice",
+      "## Twice {1 + 1}",
+      "",
+      "| a |",
+      "|---|",
+      "| [other](./b.md) |",
+      "",
+      "```ts",
+      "const a = 1",
+      "```",
+      "",
+      "<Part />",
+    ].join("\n"))
+    const [loaded] = await load()
+    const asked: string[] = []
+
+    const result = inspectComponent(
+      loaded!.component!,
+      { title: "Given title", route: "/a", base: "/" },
+      { defaultMode: "system" },
+      (url) => {
+        asked.push(url)
+        return url
+      },
+    )
+
+    expect(result.headings.map(({ id }) => id)).toEqual(["twice", "twice-1"])
+    expect(result.text).toContain("Twice 2")
+    expect(result.text).toContain("Given title")
+    expect(result.text).toContain("Shared text")
+    expect(asked).toEqual(["./b.md"])
   })
 
   it("validates the config", async () => {
