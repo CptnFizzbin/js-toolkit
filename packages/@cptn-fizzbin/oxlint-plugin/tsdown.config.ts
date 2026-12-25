@@ -6,7 +6,7 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   unbundle: true,
-  format: ["esm", "cjs"],
+  format: ["esm"],
   deps: {
     neverBundle: true,
   },
