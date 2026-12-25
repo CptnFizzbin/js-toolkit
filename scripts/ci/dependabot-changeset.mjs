@@ -1,5 +1,6 @@
-// Writes a patch changeset covering every workspace package whose package.json a Dependabot
-// PR touched. Run from the root of the PR checkout.
+// Writes a patch changeset covering every public workspace package whose package.json a
+// Dependabot PR touched. Private packages are left out: Changesets ignores them, and rejects a
+// changeset that mixes ignored and not ignored packages. Run from the root of the PR checkout.
 //   BASE_SHA  PR base commit (required)
 //   PR_NUMBER PR number, used for the changeset file name (required)
 //   PR_TITLE  PR title, used as the changeset summary
@@ -17,7 +18,9 @@ const changed = execFileSync("git", ["diff", "--name-only", `${BASE_SHA}...HEAD`
 
 const names = changed
   .filter((file) => existsSync(file))
-  .map((file) => JSON.parse(readFileSync(file, "utf8")).name)
+  .map((file) => JSON.parse(readFileSync(file, "utf8")))
+  .filter((pkg) => !pkg.private)
+  .map((pkg) => pkg.name)
   .filter(Boolean)
   .sort()
 
