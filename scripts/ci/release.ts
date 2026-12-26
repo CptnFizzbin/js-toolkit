@@ -25,7 +25,7 @@ function run(command: string, args: string[], input?: string): { ok: boolean; ou
 }
 
 async function isPublished({ name, version }: PackageJson): Promise<boolean> {
-  const response = await fetch(`${REGISTRY}/${name.replace("/", "%2F")}`)
+  const response = await fetch(`${REGISTRY}/${name.replaceAll("/", "%2F")}`)
   if (response.status === 404) return false
   if (!response.ok) throw new Error(`Registry lookup for ${name} failed: HTTP ${response.status}`)
 
