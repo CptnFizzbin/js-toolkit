@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/appctl",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Configurable application operations CLI for deployment steps, offline mode, and templated config files",
   "keywords": [
     "cli",

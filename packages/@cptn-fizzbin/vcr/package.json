@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/vcr",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Testing tool for recording and replaying HTTP requests",
   "repository": {
     "type": "git",
