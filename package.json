@@ -20,6 +20,7 @@
     "ci:check-packages": "vite-node scripts/ci/check-packages.ts",
     "ci:check-packages:fix": "yarn ci:check-packages --fix",
     "ci:check-packages:lint": "yarn ci:check-packages",
+    "ci:release": "vite-node scripts/ci/release.ts",
     "clean": "yarn foreach:all clean",
     "docs:api": "yarn foreach:all -t --exclude @cptn-fizzbin/javascript-toolkit-root run build:api-report",
     "docs:build": "yarn docs:api && yarn codex build",
