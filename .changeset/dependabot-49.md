@@ -10,10 +10,6 @@
 "@cptn-fizzbin/oxlint-plugin": patch
 "@cptn-fizzbin/tasker": patch
 "@cptn-fizzbin/vcr": patch
-"@template/browser-library": patch
-"@template/common-library": patch
-"@template/node-library": patch
-"@template/react-library": patch
 ---
 
 Bump the production-dependencies group across 1 directory with 5 updates
