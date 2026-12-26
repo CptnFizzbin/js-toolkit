@@ -22,6 +22,8 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       changed: ${{ steps.plan.outputs.changed }}
       build: ${{ steps.plan.outputs.build }}
+      packFlags: ${{ steps.plan.outputs.packFlags }}
+      privateFlags: ${{ steps.plan.outputs.privateFlags }}
       lintMatrix: ${{ steps.plan.outputs.lintMatrix }}
       hasChanged: ${{ steps.plan.outputs.hasChanged }}
       hasTests: ${{ steps.plan.outputs.hasTests }}
@@ -33,6 +35,38 @@ jobs:
         env:
           BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
         run: node scripts/ci/plan.mjs
+
+  # Builds once for the whole run. Lint and test jobs consume the artifact instead of rebuilding.
+  build:
+    name: Build
+    needs: plan
+    if: needs.plan.outputs.hasChanged == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      # `pack` builds each package through its `prepack` script, so public packages aren't built
+      # separately. This also verifies they can be packed.
+      - name: Build and pack public packages
+        if: needs.plan.outputs.packFlags != ''
+        env:
+          FLAGS: ${{ needs.plan.outputs.packFlags }}
+        run: |
+          mkdir -p build/tarballs
+          yarn workspaces foreach -Apt $FLAGS pack --out "$PWD/build/tarballs/%s.tgz"
+      - name: Build private packages
+        if: needs.plan.outputs.privateFlags != ''
+        env:
+          FLAGS: ${{ needs.plan.outputs.privateFlags }}
+        run: yarn workspaces foreach -Apt $FLAGS run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: |
+            packages/*/*/dist
+            build/tarballs
+          retention-days: 7
 
   # Repo-level checks: the root tsc/oxlint and the workspace package conventions.
   lint-root:
@@ -48,8 +82,7 @@ jobs:
   # One job per changed package, so a failure names the package and packages lint in parallel.
   lint-package:
     name: Lint · ${{ matrix.package }}
-    needs: plan
-    if: needs.plan.outputs.hasChanged == 'true'
+    needs: [plan, build]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -58,33 +91,36 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      # Build first: api-report checks and some lint rules need dist output.
-      - name: Build ${{ matrix.package }} and its dependencies
-        run: yarn workspaces foreach -Apt ${{ matrix.buildFlags }} run build
+      # api-report checks and some lint rules need dist output.
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
       - name: Lint ${{ matrix.package }} (tsc, oxlint, package.json, api-reports)
         run: yarn workspace ${{ matrix.package }} run lint
-      - name: Verify ${{ matrix.package }} can be packed
-        if: matrix.public
-        run: yarn workspace ${{ matrix.package }} pack
 
   # Stable-named gate for the branch ruleset: the per-package lint jobs have dynamic names, so
   # they can't be required directly. Always runs; fails when the root lint or any package lint
   # failed. Require this name ("Lint") in the ruleset.
   lint:
     name: Lint
-    needs: [plan, lint-root, lint-package]
+    needs: [plan, build, lint-root, lint-package]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Evaluate lint results
         env:
           PLAN_RESULT: ${{ needs.plan.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
           ROOT_RESULT: ${{ needs.lint-root.result }}
           PACKAGE_RESULT: ${{ needs.lint-package.result }}
         run: |
           echo "plan=$PLAN_RESULT root=$ROOT_RESULT packages=$PACKAGE_RESULT"
           [ "$PLAN_RESULT" = "success" ] || { echo "::error::Planning failed ($PLAN_RESULT)"; exit 1; }
           [ "$ROOT_RESULT" = "success" ] || { echo "::error::Root lint failed ($ROOT_RESULT)"; exit 1; }
+          case "$BUILD_RESULT" in
+            success|skipped) ;;
+            *) echo "::error::Build failed ($BUILD_RESULT)"; exit 1 ;;
+          esac
           # "skipped" means no package changed.
           case "$PACKAGE_RESULT" in
             success|skipped) echo "Lint passed." ;;
@@ -93,7 +129,7 @@ jobs:
 
   test:
     name: ${{ matrix.label }}
-    needs: plan
+    needs: [plan, build]
     if: needs.plan.outputs.hasTests == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -114,6 +150,14 @@ jobs:
           yarn why react
       - name: Test ${{ matrix.package }}
         run: yarn workspace ${{ matrix.package }} run test --run
+      # The unit tests run from source; this checks that what would be published loads here.
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+      - name: Smoke test the built ${{ matrix.package }}
+        env:
+          REACT: ${{ matrix.react }}
+        run: node scripts/ci/smoke.mjs ${{ matrix.package }} build/tarballs
 
   # Stable-named gates for the branch ruleset. The per-package `test` matrix has dynamic job
   # names, so it can't be required directly; each gate here always runs and fails only when a
@@ -121,7 +165,7 @@ jobs:
   # "Changeset") in the ruleset.
   test-gate:
     name: ${{ matrix.gate.name }}
-    needs: [plan, test]
+    needs: [plan, build, test]
     if: always()
     runs-on: ubuntu-latest
     permissions:
@@ -141,11 +185,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PLAN_RESULT: ${{ needs.plan.result }}
+          BUILD_RESULT: ${{ needs.build.result }}
           TEST_RESULT: ${{ needs.test.result }}
           SUFFIX: ${{ matrix.gate.suffix }}
         run: |
           if [ "$PLAN_RESULT" != "success" ]; then
             echo "::error::Planning failed ($PLAN_RESULT)"; exit 1
+          fi
+          # A failed build skips the tests, which must not read as a pass.
+          if [ "$BUILD_RESULT" != "success" ] && [ "$BUILD_RESULT" != "skipped" ]; then
+            echo "::error::Build failed ($BUILD_RESULT)"; exit 1
           fi
           # No tests planned (skipped) or all green.
           if [ "$TEST_RESULT" = "success" ] || [ "$TEST_RESULT" = "skipped" ]; then
