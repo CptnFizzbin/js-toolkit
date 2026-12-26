@@ -1,11 +1,13 @@
 /**
- * Stages every unreleased public package on npm, then creates its git tag and GitHub release.
+ * Selects the public packages with an unreleased version, stages each on npm, creates its git tag
+ * and GitHub release, then prints a table of results.
  *
  * A package version is skipped when it is already on the registry, or already has a GitHub
  * release (staged and awaiting approval). If you reject a staged package, delete its release and
  * tag, then re-run to stage it again.
  *
- * Needs `YARN_NPM_AUTH_TOKEN` and `GH_TOKEN`, and built packages. `--dry-run` changes nothing.
+ * Nothing needs building first: publishing runs each selected package's `prepack` script.
+ * Needs `YARN_NPM_AUTH_TOKEN` and `GH_TOKEN`. `--dry-run` changes nothing.
  */
 import { spawnSync } from "node:child_process"
 import { readFile } from "node:fs/promises"
@@ -19,7 +21,7 @@ const REGISTRY = "https://registry.npmjs.org"
 const isDryRun = process.argv.includes("--dry-run")
 
 function run(command: string, args: string[], input?: string): { ok: boolean; output: string } {
-  const { status, stdout, stderr, error } = spawnSync(command, args, { encoding: "utf8", input })
+  const { status, stdout, stderr, error } = spawnSync(command, args, { encoding: "utf8", input, maxBuffer: 64 * 1024 * 1024 })
   if (error) throw error
   return { ok: status === 0, output: `${stdout}${stderr}`.trim() }
 }
@@ -67,30 +69,43 @@ if (!isDryRun && !process.env.YARN_NPM_AUTH_TOKEN) {
   process.exit(1)
 }
 
-const failed: string[] = []
+const results: { package: string; version: string; result: string }[] = []
+const selected: { pkg: PackageJson; pkgDir: string }[] = []
+
+function record({ name, version }: PackageJson, result: string): void {
+  results.push({ package: name, version, result })
+}
+
+function fail(pkg: PackageJson, err: unknown): void {
+  console.error(`❌ ${err instanceof Error ? err.message : String(err)}`)
+  record(pkg, "❌ failed")
+  process.exitCode = 1
+}
 
 for await (const { pkg, pkgDir } of getWorkspacePackages({ publicOnly: true })) {
-  const tag = `${pkg.name}@${pkg.version}`
-
   try {
-    if (await isPublished(pkg)) {
-      console.log(`⏭️  ${tag} is already published`)
-    } else if (run("gh", ["release", "view", tag]).ok) {
-      console.log(`⏭️  ${tag} is already staged`)
-    } else if (isDryRun) {
-      console.log(`📦 ${tag} would be staged`)
-    } else {
-      console.log(`📦 Staging ${tag}`)
-      stage(pkg)
-      await createRelease(pkg, pkgDir)
-    }
+    if (await isPublished(pkg)) record(pkg, "⏭️ already published")
+    else if (run("gh", ["release", "view", `${pkg.name}@${pkg.version}`]).ok) record(pkg, "⏭️ already staged")
+    else selected.push({ pkg, pkgDir })
   } catch (err) {
-    console.error(`❌ ${err instanceof Error ? err.message : String(err)}`)
-    failed.push(tag)
+    fail(pkg, err)
   }
 }
 
-if (failed.length > 0) {
-  console.error(`\n❌ Failed: ${failed.join(", ")}`)
-  process.exit(1)
+for (const { pkg, pkgDir } of selected) {
+  if (isDryRun) {
+    record(pkg, "📦 would be staged")
+    continue
+  }
+
+  console.log(`📦 Staging ${pkg.name}@${pkg.version}`)
+  try {
+    stage(pkg)
+    await createRelease(pkg, pkgDir)
+    record(pkg, "✅ staged")
+  } catch (err) {
+    fail(pkg, err)
+  }
 }
+
+console.table(results.toSorted((a, b) => a.package.localeCompare(b.package)))
