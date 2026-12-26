@@ -2,7 +2,7 @@ name: Publish
 
 # Versions and publishes packages with Changesets (changesets/action v2):
 #   select-mode -> "version": open/update the "Version Packages" PR
-#               -> "publish": build, then publish to npm (trusted publishing)
+#               -> "publish": build, then stage on npm (a maintainer approves each package)
 #               -> "none":    nothing to do
 # Docs: https://changesets.dev/guide/automating
 
@@ -73,14 +73,13 @@ jobs:
           YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
 
   publish:
-    name: Build and publish
+    name: Build and stage
     if: needs.select-mode.outputs.mode == 'publish'
     needs: select-mode
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: write # to push tags and create releases (changesets/action/publish)
-      id-token: write # for npm trusted publishing (changesets/action/publish)
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -98,8 +97,12 @@ jobs:
 
       # No pack step: changesets cannot publish a pre-packed tarball with Yarn
       # ("Yarn does not support publishing from a tarball"), so it runs
-      # `yarn npm publish` directly from the workspaces. Yarn 4.19 supports OIDC.
-      - name: Publish packages
+      # `yarn npm publish --staged` directly from the workspaces. Staged packages go live
+      # only after a maintainer approves them with 2FA (npmjs.com or `yarn npm stage approve`).
+      - name: Stage packages
         uses: changesets/action/publish@v2
         with:
+          script: yarn changeset publish --stage
           create-github-releases: true
+        env:
+          YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
