@@ -55,9 +55,9 @@ for (const [subpath, entry] of Object.entries(publishConfig?.exports ?? {})) {
   if (entry.require) cjs.push(`require("${specifier}")`)
 }
 
-for (const [file, lines] of [["load.mjs", esm], ["load.cjs", cjs]]) {
+for (const [file, lines] of Object.entries({ "load.mjs": esm, "load.cjs": cjs })) {
   if (lines.length === 0) continue
   writeFileSync(join(project, file), lines.join("\n"))
   run(process.execPath, [file])
-  console.log(`${file}: loaded ${String(lines.length)} entry point(s) of ${target} on ${String(process.version)}`)
+  console.log(`${file}: loaded ${lines.length} entry point(s) of ${target} on ${process.version}`)
 }
