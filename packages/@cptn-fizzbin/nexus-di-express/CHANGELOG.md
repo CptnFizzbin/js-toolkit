@@ -1,5 +1,19 @@
 # @cptn-fizzbin/nexus-di-express
 
+## 0.1.2
+
+### Patch Changes
+
+- 9613e9b: Bump the production-dependencies group across 1 directory with 5 updates
+- 3c86366: Update Eslint
+- 86c0000: Declare `author` and `"sideEffects": false` in `package.json`, so bundlers can drop unused modules.
+- 54ce0c8: Support Node 22 (`^22.24.0`) again alongside Node 24 and 26.
+- Updated dependencies [9613e9b]
+- Updated dependencies [3c86366]
+- Updated dependencies [86c0000]
+- Updated dependencies [54ce0c8]
+  - @cptn-fizzbin/nexus-di@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes
