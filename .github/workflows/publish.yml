@@ -79,7 +79,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: write # to push tags and create releases (changesets/action/publish)
+      contents: write # to push tags and create releases (scripts/ci/release.ts)
     steps:
       - name: Check out repo
         uses: actions/checkout@v7
@@ -95,14 +95,11 @@ jobs:
       - name: Build packages
         run: yarn foreach:all run build
 
-      # No pack step: changesets cannot publish a pre-packed tarball with Yarn
-      # ("Yarn does not support publishing from a tarball"), so it runs
-      # `yarn npm publish --staged` directly from the workspaces. Staged packages go live
-      # only after a maintainer approves them with 2FA (npmjs.com or `yarn npm stage approve`).
+      # scripts/ci/release.ts runs `yarn npm publish --staged` for each unreleased package and
+      # creates its GitHub release. Staged packages go live only after a maintainer approves
+      # them with 2FA (npmjs.com or `yarn npm stage approve`).
       - name: Stage packages
-        uses: changesets/action/publish@v2
-        with:
-          script: yarn changeset publish --stage
-          create-github-releases: true
+        run: yarn ci:release
         env:
+          GH_TOKEN: ${{ github.token }}
           YARN_NPM_AUTH_TOKEN: ${{ secrets.NPM_AUTH_TOKEN }}
