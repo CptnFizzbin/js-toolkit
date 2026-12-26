@@ -3,8 +3,9 @@
 //   matrix   test matrix ({ include: [...] }) for the packages that need testing
 //   changed  names of packages to build, lint and pack
 //   build    names of packages to build (changed packages plus their workspace dependencies)
-//   lintMatrix  lint matrix ({ include: [...] }), one entry per changed package, each with the
-//            `yarn workspaces foreach` flags to build that package and its workspace dependencies
+//   packFlags / privateFlags   `yarn workspaces foreach` flags selecting the public (packed) and
+//            private (only built) members of `build`
+//   lintMatrix  lint matrix ({ include: [...] }), one entry per changed package
 //   hasChanged / hasTests   "true" when `changed` / `matrix` are non-empty
 //
 // With BASE_SHA set (pull requests), only packages touched by the diff against it are planned:
@@ -118,27 +119,25 @@ for (const name of [...affected].sort((a, b) => a.localeCompare(b))) {
   }
 }
 
-// ---- Lint matrix -------------------------------------------------------------------------
+// ---- Build flags and lint matrix ---------------------------------------------------------
 
-// A package is linted on its own job, so it only builds itself and its own dependencies
-// (lint steps such as api-report checks need dist output).
-function dependencyClosure(name) {
-  const closure = new Set([name])
-  for (const member of closure) for (const dep of packages.get(member).deps) closure.add(dep)
-  return [...closure].sort((a, b) => a.localeCompare(b))
+function includeFlags(isPrivate) {
+  return [...build]
+    .filter((name) => Boolean(packages.get(name).pkg.private) === isPrivate)
+    .sort((a, b) => a.localeCompare(b))
+    .map((name) => `--include ${name}`)
+    .join(" ")
 }
 
-const lintInclude = [...affected].sort((a, b) => a.localeCompare(b)).map((name) => ({
-  package: name,
-  public: !packages.get(name).pkg.private,
-  buildFlags: dependencyClosure(name).map((member) => `--include ${member}`).join(" "),
-}))
+const lintInclude = [...affected].sort((a, b) => a.localeCompare(b)).map((name) => ({ package: name }))
 
 const outputs = {
   lintMatrix: JSON.stringify({ include: lintInclude }),
   matrix: JSON.stringify({ include }),
   changed: JSON.stringify([...affected].sort((a, b) => a.localeCompare(b))),
   build: JSON.stringify([...build].sort((a, b) => a.localeCompare(b))),
+  packFlags: includeFlags(false),
+  privateFlags: includeFlags(true),
   hasChanged: String(affected.size > 0),
   hasTests: String(include.length > 0),
 }
