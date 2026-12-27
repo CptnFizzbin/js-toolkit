@@ -16,8 +16,6 @@ configured with a single type declaration.
 yarn add @cptn-fizzbin/nexus-di-express @cptn-fizzbin/nexus-di express
 ```
 
-Peer dependencies: `@cptn-fizzbin/nexus-di` and `express` `^5.0.0`.
-
 ## Guides
 
 - [Getting started](getting-started.md)

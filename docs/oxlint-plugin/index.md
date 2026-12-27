@@ -15,10 +15,7 @@ Source: `packages/@cptn-fizzbin/oxlint-plugin`
 yarn add -D @cptn-fizzbin/oxlint-plugin oxlint oxlint-tsgolint
 ```
 
-| Peer dependency   | Version                                  |
-|-------------------|------------------------------------------|
-| `oxlint`          | `>=1.98.0`                               |
-| `oxlint-tsgolint` | `>=7.0.2008` (optional, type-aware rules) |
+`oxlint-tsgolint` is only needed for type-aware rules.
 
 ## Guides
 

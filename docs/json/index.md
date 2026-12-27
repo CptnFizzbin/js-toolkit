@@ -18,8 +18,6 @@ and parent. It has no runtime dependencies and underpins the plugins in
 yarn add @cptn-fizzbin/json
 ```
 
-- **Peer dependencies:** none.
-- **Runtime dependencies:** none.
 - **Node:** `^22.24.0 || ^24.22.1 || >=26.12.1`.
 
 ## Guides
