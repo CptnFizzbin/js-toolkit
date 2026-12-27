@@ -2,7 +2,7 @@ name: Publish
 
 # Versions and publishes packages with Changesets (changesets/action v2):
 #   select-mode -> "version": open/update the "Version Packages" PR
-#               -> "publish": build, then stage on npm (a maintainer approves each package)
+#               -> "publish": stage on npm (a maintainer approves each package)
 #               -> "none":    nothing to do
 # Docs: https://changesets.dev/guide/automating
 
@@ -92,12 +92,9 @@ jobs:
         with:
           cache: "false" # recommended: avoid cache poisoning
 
-      - name: Build packages
-        run: yarn foreach:all run build
-
-      # scripts/ci/release.ts runs `yarn npm publish --staged` for each unreleased package and
-      # creates its GitHub release. Staged packages go live only after a maintainer approves
-      # them with 2FA (npmjs.com or `yarn npm stage approve`).
+      # scripts/ci/release.ts runs `yarn npm publish --staged` for each unreleased package (which
+      # builds it through `prepack`) and creates its GitHub release. Staged packages go live only
+      # after a maintainer approves them with 2FA (npmjs.com or `yarn npm stage approve`).
       - name: Stage packages
         run: yarn ci:release
         env:
