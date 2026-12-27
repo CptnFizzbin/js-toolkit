@@ -6,7 +6,7 @@ order: 4
 
 Part of [`@cptn-fizzbin/dialog-ctrl`](index.md).
 
-## Configuration: `DialogCtrlProvider`
+## `DialogCtrlProvider`
 
 Everything configurable lives on one provider, rendered once near the root. It renders no dialogs itself.
 
