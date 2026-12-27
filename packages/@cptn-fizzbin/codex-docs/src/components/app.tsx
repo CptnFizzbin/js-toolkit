@@ -43,8 +43,8 @@ function Layout({ data, article, Page }: AppProps) {
   const showSidebar = data.sidebar !== false
   const sidebar = <Sidebar nav={nav} base={site.base} route={route} />
   const links = site.header.links
-  // The drawer holds the sidebar on small screens, and the header links on the smallest.
-  const menuBelow = showSidebar ? "md" : links.length > 0 ? "sm" : undefined
+  // With a sidebar beside the page, the drawer only stands in for it on small screens.
+  const drawerDisplay = showSidebar ? { md: "none" } : undefined
 
   return (
     <Box sx={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
@@ -55,11 +55,9 @@ function Layout({ data, article, Page }: AppProps) {
         sx={{ bgcolor: "background.default", color: "text.primary", backgroundImage: "none", borderBottom: "5px double", borderColor: "primary.main" }}
       >
         <Toolbar sx={{ gap: 1 }}>
-          {menuBelow && (
-            <IconButton color="primary" aria-label="Open navigation" onClick={() => setMenuOpen(true)} sx={{ display: { [menuBelow]: "none" } }}>
-              <RiMenuLine />
-            </IconButton>
-          )}
+          <IconButton color="primary" aria-label="Open navigation" onClick={() => setMenuOpen(true)} sx={{ display: drawerDisplay }}>
+            <RiMenuLine />
+          </IconButton>
           <Link href={site.base} underline="none" noWrap sx={{ fontFamily: DISPLAY_FONT, fontSize: { xs: "1.1rem", sm: "1.5rem" }, mr: "auto" }}>
             {site.title}
           </Link>
@@ -69,18 +67,16 @@ function Layout({ data, article, Page }: AppProps) {
         </Toolbar>
       </AppBar>
 
-      {menuBelow && (
-        <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} sx={{ display: { [menuBelow]: "none" } }}>
-          <Box sx={{ width: SIDEBAR_WIDTH }}>
-            {links.length > 0 && (
-              <Box sx={{ display: { sm: "none" } }}>
-                <HeaderMenu links={links} />
-              </Box>
-            )}
-            {showSidebar && sidebar}
-          </Box>
-        </Drawer>
-      )}
+      <Drawer open={menuOpen} onClose={() => setMenuOpen(false)} sx={{ display: drawerDisplay }}>
+        <Box sx={{ width: SIDEBAR_WIDTH }}>
+          {links.length > 0 && (
+            <Box sx={{ display: { sm: "none" } }}>
+              <HeaderMenu links={links} />
+            </Box>
+          )}
+          {sidebar}
+        </Box>
+      </Drawer>
 
       <Box sx={{ display: "flex", flex: 1, width: "100%", maxWidth: 1500, mx: "auto" }}>
         {showSidebar && (
