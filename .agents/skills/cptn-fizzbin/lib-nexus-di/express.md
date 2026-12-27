@@ -68,39 +68,26 @@ type error.
 
 ## Sharing app-wide singletons across requests
 
-Each request gets a new `Context` with its own cache, so registering `dbRef` by
-factory in the provider creates a new database client per request. Resolve
-expensive globals once and register the instances on a reusable base builder:
+Each request gets a new `Context`, so a factory registered in the provider runs again for every
+request. For services the whole app should share (database pools, HTTP clients), define the ref with
+`createSingletonRef`. Its factory runs at most once, and every context gets the same instance:
 
 ```ts
-const appCtx = new ContextBuilder()
-  .add(configRef)
-  .add(dbRef)
-  .build()
-  .resolveAll()
+const dbRef = createSingletonRef({
+  id: "db",
+  factory: () => new Database(process.env.DATABASE_URL),
+})
 
-const requestBase = new ContextBuilder()
+app.use(nexusDiContext((req) => new ContextBuilder()
   .scope("request")
-  .add(dbRef, appCtx.resolve(dbRef))
+  .add(dbRef)
+  .add(requestInfoRef, { id: req.get("x-request-id") })
   .add(userServiceRef)
   .add(auditRef)
-
-// clone() so per-request add() calls don't collide on the shared builder.
-app.use(nexusDiContext((req) => requestBase
-  .clone()
-  .add(requestInfoRef, { id: req.get("x-request-id") })
   .build()))
-
-app.get("/me", (req, res) => {
-  res.json(req.ctx.resolve(requestInfoRef))
-})
 ```
 
-Caveat: `req.ctx.cleanup()` runs per request, and hooks also run on instances
-passed to `add(ref, instance)`. If `dbRef` declares `cleanup`, this shared
-instance would be closed after the first request, and again on exit even with
-`skipCleanup`. Don't register such refs this way; give the shared resource's ref
-no `cleanup` hook and manage its lifecycle outside the context; see
-[api-context.md](api-context.md).
+A singleton may only depend on other singletons, and it can't declare `cleanup`, so closing a request
+context leaves it open. Close shared resources yourself when the app shuts down.
 
 See [scopes.md](scopes.md) for request scopes.

@@ -48,25 +48,23 @@ app.use(nexusDiContext((req) => new ContextBuilder()
 
 ## Sharing app-wide singletons
 
-To avoid rebuilding expensive global services (database pools, HTTP clients) on every request,
-resolve them once and register the instances on a reusable base builder:
+Each request gets a new `Context`, so a factory registered in the provider runs again for every
+request. For services the whole app should share (database pools, HTTP clients), define the ref with
+`createSingletonRef`. Its factory runs at most once, and every context gets the same instance:
 
 ```ts
-const appCtx = new ContextBuilder().add(dbRef).build()
+const dbRef = createSingletonRef({
+  id: "db",
+  factory: () => new Database(process.env.DATABASE_URL),
+})
 
-const requestBase = new ContextBuilder()
+app.use(nexusDiContext((req) => new ContextBuilder()
   .scope("request")
-  .add(dbRef, appCtx.resolve(dbRef))
-  .add(userServiceRef)
-
-app.use(nexusDiContext((req) => requestBase
-  .clone()
+  .add(dbRef)
   .add(requestInfoRef, { id: req.get("x-request-id") })
+  .add(userServiceRef)
   .build()))
 ```
 
-Registering a shared instance of a ref that declares `cleanup` means that hook runs on the shared
-instance whenever the request context is cleaned up: after the first request, and again on process
-exit if the context was never cleaned. `skipCleanup` only disables the per-request call. Don't
-register such shared instances in request contexts; give the shared resource's ref no `cleanup`
-hook and manage its lifecycle outside the context.
+A singleton may only depend on other singletons, and it can't declare `cleanup`, so closing a request
+context leaves it open. Close shared resources yourself when the app shuts down.
