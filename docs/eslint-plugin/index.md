@@ -4,7 +4,7 @@ order: 1
 
 # @cptn-fizzbin/eslint-plugin
 
-Shared ESLint 9 flat-config presets and custom rules. Each preset is exported
+Shared ESLint 10 flat-config presets and custom rules. Each preset is exported
 as a plain flat config array (`fizzbin.recommended`, `fizzbin.typescript`,
 `fizzbin.codeStyle`, ...) that you spread into your `eslint.config.ts`, along
 with the custom `@cptn-fizzbin/no-as-unknown-as` rule.

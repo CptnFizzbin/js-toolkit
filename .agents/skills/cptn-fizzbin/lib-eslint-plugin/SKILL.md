@@ -1,11 +1,11 @@
 ---
 name: lib-eslint-plugin
-description: Shared ESLint 9 flat-config presets and custom rules via @cptn-fizzbin/eslint-plugin, exported as plain flat configs. Use when creating or editing an eslint.config.ts, composing configs from fizzbin.recommended/typescript/react/node/browser/imports/codeStyle/pathAliases, overriding rules, debugging why a rule is (not) applied, or handling the @cptn-fizzbin/no-as-unknown-as rule.
+description: Shared ESLint 10 flat-config presets and custom rules via @cptn-fizzbin/eslint-plugin, exported as plain flat configs. Use when creating or editing an eslint.config.ts, composing configs from fizzbin.recommended/typescript/react/node/browser/imports/codeStyle/pathAliases, overriding rules, debugging why a rule is (not) applied, or handling the @cptn-fizzbin/no-as-unknown-as rule.
 ---
 
 # @cptn-fizzbin/eslint-plugin
 
-Flat-config presets for ESLint 9. Each preset is a plain `ConfigObject[]`
+Flat-config presets for ESLint 10. Each preset is a plain `ConfigObject[]`
 exported on the default export (`fizzbin.recommended`, `fizzbin.typescript`,
 `fizzbin.codeStyle`, ...). There is no config factory and nothing is
 auto-selected: spread the presets your project needs.
@@ -16,7 +16,7 @@ auto-selected: spread the presets your project needs.
 yarn add -D @cptn-fizzbin/eslint-plugin eslint
 ```
 
-Peer dependency: `eslint` `^9.0.0`. All third-party plugins (typescript-eslint,
+Peer dependency: `eslint` `^10.0.0`. All third-party plugins (typescript-eslint,
 import-x, stylistic, react, react-hooks, import-alias) are regular
 dependencies of this package — do not install them separately.
 

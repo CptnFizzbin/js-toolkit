@@ -206,7 +206,7 @@ export default [
 
 ## Peer Dependencies
 
-- `eslint` ^9.0.0
+- `eslint` ^10.0.0
 
 ## License
 
