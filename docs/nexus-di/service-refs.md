@@ -35,12 +35,17 @@ const requestInfoRef = createServiceRef<RequestInfo, "request">({
 Define refs either adjacent to the class or interface they are for, or in a
 `*.ref.ts` file, and name them `*Ref` (e.g. `fooBarRef`, `fooBarServiceRef`).
 
-Declaring `deps` is preferred over calling `ctx.resolve()` inside a factory:
-dependencies are fully typed, their scopes are validated, and
-`ContextBuilder.build()` throws a `MissingDependenciesError` listing **every**
-unregistered dependency without constructing any services. The `factory` stored
-on a ref always has the signature `(ctx) => service`, even when created
-with `deps`.
+Prefer declaring `deps` to calling `ctx.resolve()` inside a factory. Declared
+dependencies give you:
+
+- **Typed arguments:** the factory receives the resolved services, under the
+  names used in `deps`.
+- **Scope checks:** a ref can't depend on a service in a scope it can't reach.
+- **Early failure:** `ContextBuilder.build()` throws a `MissingDependenciesError`
+  that lists every unregistered dependency, before any service is constructed.
+
+You call a ref's factory the same way with or without `deps`: `ref.factory(ctx)`
+resolves any declared dependencies from `ctx` for you.
 
 ## Registering services
 
