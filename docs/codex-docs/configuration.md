@@ -189,7 +189,7 @@ Write colours as hex, `rgb()` or `hsl()`.
 
 ## Environment variables
 
-The file is loaded with [Configly](../configly.md), so values can come from the
+The file is loaded with [Configly](../configly/index.md), so values can come from the
 environment:
 
 ```yaml

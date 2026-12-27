@@ -36,7 +36,7 @@ const GROUPS: Group[] = [
       },
       {
         name: "nexus-di-express",
-        guide: "frameworks/nexus-di-express/",
+        guide: "frameworks/nexus-di/express/",
         api: "api/nexus-di-express/",
         summary: "A Nexus DI context for every Express request.",
       },

@@ -52,27 +52,25 @@ nav:
     items:
       - directory: nexus-di
         label: Nexus DI
-      - page: nexus-di-express.md
-        label: Nexus DI Express
-      - page: configly.md
+      - directory: configly
         label: Configly
-      - page: tasker.md
+      - directory: tasker
         label: Tasker
   - label: Utilities
     items:
-      - page: errors.md
+      - directory: errors
         label: Errors
-      - page: json.md
+      - directory: json
         label: JSON
-      - page: vcr.md
+      - directory: vcr
         label: VCR
-      - page: ~package/dialog-ctrl/README.md
+      - directory: dialog-ctrl
         label: Dialog Ctrl
   - label: Tooling
     items:
-      - page: eslint-plugin.md
+      - directory: eslint-plugin
         label: ESLint plugin
-      - page: oxlint-plugin.md
+      - directory: oxlint-plugin
         label: Oxlint plugin
       - directory: codex-docs
         label: Codex Docs

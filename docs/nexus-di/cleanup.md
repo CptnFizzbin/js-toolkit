@@ -1,3 +1,7 @@
+---
+order: 4
+---
+
 # Cleaning up
 
 Part of [`@cptn-fizzbin/nexus-di`](index.md).
@@ -22,6 +26,9 @@ rethrown as-is when there is only one).
 `Context` implements `Symbol.asyncDispose`, so `await using ctx = builder.build()`
 runs `ctx.cleanup()` when the scope exits.
 
+Subscribe with `ctx.on(ContextEvent.cleanup, handler)` to run code at cleanup; it
+returns an unsubscribe function.
+
 ## Automatic cleanup on exit
 
 Every context from `ContextBuilder.build()` is also cleaned up automatically on the
@@ -29,7 +36,7 @@ process's `beforeExit` event, unless `ctx.cleanup()` already ran. `beforeExit` d
 on `process.exit()` or fatal signals; call `ctx.cleanup()` yourself in signal handlers.
 Failures are reported to the builder's `logger`.
 
-[`@cptn-fizzbin/nexus-di-express`](../nexus-di-express.md) additionally cleans up each
+[`@cptn-fizzbin/nexus-di-express`](express/index.md) additionally cleans up each
 request's context when the response closes.
 
 ## Singletons and shared instances

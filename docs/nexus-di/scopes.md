@@ -1,3 +1,7 @@
+---
+order: 3
+---
+
 # Scopes
 
 Part of [`@cptn-fizzbin/nexus-di`](index.md).

@@ -1,3 +1,7 @@
+---
+order: 5
+---
+
 # Testing
 
 Part of [`@cptn-fizzbin/nexus-di`](index.md).
