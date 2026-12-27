@@ -28,3 +28,14 @@ describe("a page without a sidebar", () => {
     expect(screen.getByRole("link", { name: "Guide" }).getAttribute("href")).toBe("/guide/")
   })
 })
+
+describe("breadcrumbs", () => {
+  it("links the sections that have pages and marks the current page", () => {
+    const breadcrumbs = [{ label: "Frameworks" }, { label: "Nexus DI", url: "/nexus-di/" }, { label: "Scopes", url: "/nexus-di/scopes/" }]
+    render(createElement(App, { data: { ...data, breadcrumbs } }))
+
+    expect(screen.getByRole("link", { name: "Nexus DI" }).getAttribute("href")).toBe("/nexus-di/")
+    expect(screen.queryByRole("link", { name: "Frameworks" })).toBeNull()
+    expect(screen.getByText("Scopes").getAttribute("aria-current")).toBe("page")
+  })
+})

@@ -20,6 +20,7 @@ navLabel: Start here      # sidebar label
 path: /start              # full route; replaces the name and folder
 order: 1                  # position within a directory
 sidebar: false            # no sidebar: the navigation opens in a drawer
+breadcrumbs: true         # show the page's sections above it
 ---
 ```
 
@@ -27,6 +28,12 @@ A `title` replaces the text of the first `#` heading. On a folder's `index.md`,
 `name`, `path` and `navLabel` apply to the whole folder.
 
 See [Navigation](navigation.md) for how these combine with the config file.
+
+## Breadcrumbs
+
+A page with `breadcrumbs: true` shows its place in the navigation above its
+content, from the top section down to the page. Sections that have a page are
+links. A React page sets `breadcrumbs` in its `config`.
 
 ## Headings
 
@@ -36,6 +43,19 @@ made from its title.
 `##` and `###` headings are listed under "On this page". Each heading gets an
 anchor from its text: `## Set it up` becomes `#set-it-up`, and a second heading
 with the same text becomes `#set-it-up-1`.
+
+## Diagrams
+
+A fenced `mermaid` block is drawn as a [Mermaid](https://mermaid.js.org/)
+diagram in markdown pages. It is drawn in the browser, so without scripts the
+page shows its source.
+
+````markdown
+```mermaid
+flowchart LR
+  write[Write] --> build[Build] --> publish[Publish]
+```
+````
 
 ## Links
 

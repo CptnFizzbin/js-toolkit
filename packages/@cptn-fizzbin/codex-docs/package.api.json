@@ -1565,6 +1565,33 @@
           "members": [
             {
               "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!PageConfig#breadcrumbs:member",
+              "docComment": "/**\n * `true` shows the page's place in the navigation above it.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "breadcrumbs?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "boolean"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "breadcrumbs",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
               "canonicalReference": "@cptn-fizzbin/codex-docs!PageConfig#name:member",
               "docComment": "/**\n * The page's URL segment.\n */\n",
               "excerptTokens": [

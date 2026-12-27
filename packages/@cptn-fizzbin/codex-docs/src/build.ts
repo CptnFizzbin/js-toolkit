@@ -10,7 +10,7 @@ import { findComponentFiles, readContent, readExternalContent, isExternal } from
 import type { SiteLink } from "./links.ts"
 import { checkLinks, findAnchorLinks, findAnchorTargets, safeDecode, splitUrl } from "./links.ts"
 import { createMarkdownRenderer } from "./markdown.ts"
-import { API_DIR, buildSite, joinRoute } from "./navigation.ts"
+import { API_DIR, buildSite, findTrail, joinRoute } from "./navigation.ts"
 import { inspectComponent } from "./renderComponent.tsx"
 import type { Assets } from "./renderPage.tsx"
 import { escapeHtml, renderPage } from "./renderPage.tsx"
@@ -240,6 +240,12 @@ export async function buildDocs(config: DocsConfig, options: BuildOptions = {}):
       route: page.route,
       title: page.title,
       sidebar: page.frontmatter.sidebar,
+      breadcrumbs: page.frontmatter.breadcrumbs
+        ? findTrail(site.nav, page.route).map((node) => ({
+            label: node.label,
+            url: node.hasPage && node.path !== undefined ? routeUrl(base, node.path) : undefined,
+          }))
+        : undefined,
       // A component page renders itself, from its own module.
       html: page.component ? "" : rendered.html,
       component: page.component ? page.file : undefined,

@@ -25,6 +25,9 @@ export interface MarkdownOptions {
 
 const EXTERNAL = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i
 
+// From a throwaway instance: the renderer's own can't be used in its options.
+const { escapeHtml } = new MarkdownIt().utils
+
 export async function createMarkdownRenderer() {
   const highlighter = await createHighlighter({ themes: ["light-plus", "dark-plus"], langs: [] })
 
@@ -34,6 +37,9 @@ export async function createMarkdownRenderer() {
       html: true,
       linkify: false,
       highlight: (code, lang) => {
+        // Drawn in the browser. Without scripts, the source stays readable.
+        if (lang === "mermaid") return `<pre class="mermaid">${escapeHtml(code)}</pre>`
+
         const known = highlighter.getLoadedLanguages().includes(lang)
         return highlighter.codeToHtml(code.replace(/\n$/, ""), {
           lang: known ? lang : "text",

@@ -24,7 +24,7 @@ describe("UserService", () => {
     const ctx = new TestContext().add(dbRef, { query })
 
     // Calling the real factory keeps the test honest about which deps it needs.
-    const service = UserService.ref.factory(ctx)
+    const service = userServiceRef.factory(ctx)
 
     expect(service.findAll()).toEqual([{ id: "1" }])
   })

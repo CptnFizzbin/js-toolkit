@@ -11,6 +11,8 @@ const frontmatterSchema = z.looseObject({
   order: z.number().optional(),
   /** `false` hides the navigation sidebar. */
   sidebar: z.boolean().optional(),
+  /** `true` shows the page's place in the navigation above it. */
+  breadcrumbs: z.boolean().optional(),
 })
 
 export type Frontmatter = z.output<typeof frontmatterSchema>

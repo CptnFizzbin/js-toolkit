@@ -25,4 +25,3 @@ Follow [Getting started](getting-started.md) to build a first site. After that,
 ## Requirements
 
 - Node `^22.24.0`, `^24.22.1` or `>=26.12.1`.
-- React 19, MUI and Emotion, installed in your project as peer dependencies.

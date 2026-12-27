@@ -24,12 +24,12 @@ import express from "express"
 const app = express()
 app.use(nexusDiContext(() => {
   return new ContextBuilder()
-    .add(UserService.ref)
+    .add(userServiceRef)
     .build()
 }))
 
 app.get("/users", (req, res) => {
-  const users = req.ctx.resolve(UserService.ref).findAll()
+  const users = req.ctx.resolve(userServiceRef).findAll()
   res.json(users)
 })
 ```
@@ -56,7 +56,7 @@ const requestIdRef = createServiceRef<{ id: string | undefined }>("request.id")
 app.use(nexusDiContext((req) => {
   return new ContextBuilder()
     .add(requestIdRef, () => ({ id: req.get("x-request-id") }))
-    .add(UserService.ref)
+    .add(userServiceRef)
     .build()
 }))
 ```
@@ -99,7 +99,7 @@ app.use(nexusDiContext((req) => {
   return new ContextBuilder()
     .scope("request")
     .add(requestInfoRef, { id: req.get("x-request-id") })
-    .add(UserService.ref)
+    .add(userServiceRef)
     .build()
 }))
 

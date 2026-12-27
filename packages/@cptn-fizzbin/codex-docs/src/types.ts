@@ -20,6 +20,12 @@ export interface PageLink {
   url: string
 }
 
+/** One step of a breadcrumb trail. A section without a page has no `url`. */
+export interface Breadcrumb {
+  label: string
+  url?: string
+}
+
 /** Everything a page needs to render. */
 export interface PageData {
   site: Pick<DocsConfig, "title" | "base" | "header" | "footer" | "theme" | "banner"> & {
@@ -31,6 +37,8 @@ export interface PageData {
   sidebar?: boolean
   route: string
   title: string
+  /** From the top section down to this page. Set for pages that ask for it. */
+  breadcrumbs?: Breadcrumb[]
   html: string
   /** Content file of the component to render in place of `html`. */
   component?: string

@@ -27,9 +27,9 @@ import {
 const raw: JsonValue = JSON.parse(text);
 if (!isJsonObject(raw)) throw new Error('Expected an object');
 
-const redacted = deepMap(raw, (value, { key }) =>
-  key === 'password' ? '[REDACTED]' : value,
-) as JsonObject;
+const redacted = deepMap(raw, (value, { key }) => {
+  return key === 'password' ? '[REDACTED]' : value;
+}) as JsonObject;
 
 deepForEach(raw, (value, { fullKey }) => {
   if (value === null) console.warn(`null at ${fullKey}`);

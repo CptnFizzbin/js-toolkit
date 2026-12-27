@@ -1,6 +1,8 @@
-# Scopes
+---
+order: 3
+---
 
-Part of [`@cptn-fizzbin/nexus-di`](index.md).
+# Scopes
 
 ```ts
 const ctx = new ContextBuilder() // ContextBuilder<"global">

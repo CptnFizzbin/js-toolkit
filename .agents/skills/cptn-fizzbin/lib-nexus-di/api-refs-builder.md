@@ -14,7 +14,7 @@
   `MissingDependenciesError` listing every unregistered dep without
   constructing anything.
 - `ref.factory` is always `(ctx) => service`, even for refs created with `deps`
-  (it resolves them itself), so `UserService.ref.factory(testCtx)` works in
+  (it resolves them itself), so `userServiceRef.factory(testCtx)` works in
   tests.
 - Never write `createServiceRef("id", { factory })` — the two-argument form
   treats the second argument as the factory function itself. Always use the
@@ -50,7 +50,7 @@
 import type { ContextProvider } from "@cptn-fizzbin/nexus-di"
 
 export const userServices: ContextProvider<"global"> = (builder) => {
-  builder.add(dbRef).add(UserService.ref)
+  builder.add(dbRef).add(userServiceRef)
 }
 
 const builder = new ContextBuilder()
