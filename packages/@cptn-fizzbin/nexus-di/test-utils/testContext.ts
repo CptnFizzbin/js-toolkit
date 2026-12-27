@@ -19,7 +19,7 @@ import { getServiceId } from "#/services/serviceUtils.ts"
  *   .add(dbRef, () => ({ query: () => 'stubbed' }))
  *
  * // run the real factory against the stubbed dependencies
- * const userService = UserService.ref.factory(ctx)
+ * const userService = userServiceRef.factory(ctx)
  * ```
  *
  * By default a `TestContext` accepts refs of any scope. Pass `scopes` (or use

@@ -80,7 +80,7 @@ dependencies.
 import type { ContextProvider } from "@cptn-fizzbin/nexus-di"
 
 export const userServices: ContextProvider<"global"> = (builder) => {
-  builder.add(dbRef).add(UserService.ref)
+  builder.add(dbRef).add(userServiceRef)
 }
 
 const builder = new ContextBuilder()

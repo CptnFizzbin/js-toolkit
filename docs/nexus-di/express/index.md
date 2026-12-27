@@ -32,11 +32,11 @@ const app = express()
 app.use(nexusDiContext((req) => new ContextBuilder()
   .add(requestIdRef, { id: req.get("x-request-id") })
   .add(dbRef)
-  .add(UserService.ref)
+  .add(userServiceRef)
   .build()))
 
 app.get("/users", (req, res) => {
-  res.json(req.ctx.resolve(UserService.ref).findAll())
+  res.json(req.ctx.resolve(userServiceRef).findAll())
 })
 ```
 

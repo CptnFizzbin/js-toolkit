@@ -42,7 +42,7 @@ const requestInfoRef = createServiceRef<{ id: string | undefined }, "request">({
 app.use(nexusDiContext((req) => new ContextBuilder()
   .scope("request")
   .add(requestInfoRef, { id: req.get("x-request-id") })
-  .add(UserService.ref)
+  .add(userServiceRef)
   .build()))
 ```
 
@@ -57,7 +57,7 @@ const appCtx = new ContextBuilder().add(dbRef).build()
 const requestBase = new ContextBuilder()
   .scope("request")
   .add(dbRef, appCtx.resolve(dbRef))
-  .add(UserService.ref)
+  .add(userServiceRef)
 
 app.use(nexusDiContext((req) => requestBase
   .clone()

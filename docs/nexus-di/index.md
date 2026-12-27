@@ -32,12 +32,6 @@ const dbRef = createServiceRef({
 })
 
 class UserService {
-  static readonly ref = createServiceRef({
-    id: "service.users",
-    deps: { db: dbRef },
-    factory: (deps) => new UserService(deps),
-  })
-
   private readonly db: Database
 
   constructor(deps: { db: Database }) {
@@ -49,12 +43,18 @@ class UserService {
   }
 }
 
+const userServiceRef = createServiceRef({
+  id: "service.users",
+  deps: { db: dbRef },
+  factory: (deps) => new UserService(deps),
+})
+
 const ctx = new ContextBuilder()
   .add(dbRef)
-  .add(UserService.ref)
+  .add(userServiceRef)
   .build()
 
-ctx.resolve(UserService.ref).findAll()
+ctx.resolve(userServiceRef).findAll()
 ```
 
 ## Concepts

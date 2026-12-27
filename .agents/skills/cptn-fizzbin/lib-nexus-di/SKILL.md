@@ -39,12 +39,6 @@ export const dbRef = createServiceRef({
 })
 
 export class UserService {
-  static readonly ref = createServiceRef({
-    id: "service.users",
-    deps: { db: dbRef },
-    factory: (deps) => new UserService(deps),
-  })
-
   private readonly db: Database
 
   constructor(deps: { db: Database }) {
@@ -56,13 +50,19 @@ export class UserService {
   }
 }
 
+export const userServiceRef = createServiceRef({
+  id: "service.users",
+  deps: { db: dbRef },
+  factory: (deps) => new UserService(deps),
+})
+
 const ctx = new ContextBuilder()
   .add(configRef)
   .add(dbRef)
-  .add(UserService.ref)
+  .add(userServiceRef)
   .build()
 
-const users = ctx.resolve(UserService.ref).findAll()
+const users = ctx.resolve(userServiceRef).findAll()
 ```
 
 ## When to read what

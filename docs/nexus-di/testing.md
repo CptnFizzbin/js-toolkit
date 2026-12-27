@@ -15,7 +15,7 @@ import { TestContext } from "@cptn-fizzbin/nexus-di/test-utils"
 
 const ctx = new TestContext().add(dbRef, { query: () => [] })
 
-const service = UserService.ref.factory(ctx)
+const service = userServiceRef.factory(ctx)
 ```
 
 - `add(ref, valueOrProvider)` accepts a value or `(ctx) => value`, and the value

@@ -138,17 +138,11 @@ deps itself, so `ref.factory(ctx)` works the same for every ref (e.g. with
 
 ### Class-based services
 
-Give a class a static `ref` that declares the class's dependencies and passes
+Define a `*Ref` beside the class that declares the class's dependencies and passes
 them to the constructor.
 
 ```ts
 class UserService {
-  static readonly ref = createServiceRef({
-    id: 'service.users',
-    deps: { db: dbRef },
-    factory: (deps) => new UserService(deps),
-  })
-
   private readonly db: Database
 
   constructor(deps: { db: Database }) {
@@ -157,6 +151,12 @@ class UserService {
 
   findAll() { return this.db.query('SELECT * FROM users') }
 }
+
+const userServiceRef = createServiceRef({
+  id: 'service.users',
+  deps: { db: dbRef },
+  factory: (deps) => new UserService(deps),
+})
 ```
 
 ## Quick start
@@ -167,16 +167,16 @@ import { ContextBuilder, createServiceRef } from '@cptn-fizzbin/nexus-di'
 // 1. Create a ref for a third-party value
 const dbRef = createServiceRef({ id: 'db', factory: () => new Database(config) })
 
-// 2. Give class-based services a static `ref` (see `UserService` above)
+// 2. Define a sibling ref for each class-based service (see `userServiceRef` above)
 
 // 3. Build the context
 const ctx = new ContextBuilder()
   .add(dbRef)
-  .add(UserService.ref)
+  .add(userServiceRef)
   .build()
 
 // 4. Resolve
-const users = ctx.resolve(UserService.ref).findAll()
+const users = ctx.resolve(userServiceRef).findAll()
 ```
 
 ---
@@ -221,7 +221,7 @@ third-party client that requires configuration passed directly).
 ## Resolving services
 
 ```ts
-const userService = ctx.resolve(UserService.ref)
+const userService = ctx.resolve(userServiceRef)
 const db = ctx.resolve(dbRef)
 ```
 
@@ -392,8 +392,8 @@ import type { ContextProvider } from '@cptn-fizzbin/nexus-di'
 export const userServices: ContextProvider<'global'> = (builder) => {
   builder
     .add(dbRef)
-    .add(UserRepository.ref)
-    .add(UserService.ref)
+    .add(userRepositoryRef)
+    .add(userServiceRef)
 }
 
 // root composition
@@ -422,7 +422,7 @@ const logger: Logger = {
   debug: (msg) => console.debug(msg),
 }
 
-const ctx = new ContextBuilder({ logger }).add(UserService.ref).build()
+const ctx = new ContextBuilder({ logger }).add(userServiceRef).build()
 ```
 
 ## Patterns to avoid
@@ -449,7 +449,7 @@ const ctx = new TestContext()
   .add(dbRef, () => ({ query: () => 'stubbed' }))
 
 // run the real factory against the stubbed dependencies
-const userService = UserService.ref.factory(ctx)
+const userService = userServiceRef.factory(ctx)
 ```
 
 `TestContext.wrap(ctx)` opens up an existing `Context` for modification in

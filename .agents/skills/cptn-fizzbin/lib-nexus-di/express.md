@@ -17,11 +17,11 @@ const requestIdRef = createServiceRef<{ id: string | undefined }>("request.id")
 app.use(nexusDiContext((req) => new ContextBuilder()
   .add(requestIdRef, { id: req.get("x-request-id") })
   .add(dbRef)
-  .add(UserService.ref)
+  .add(userServiceRef)
   .build()))
 
 app.get("/users", (req, res) => {
-  res.json(req.ctx.resolve(UserService.ref).findAll())
+  res.json(req.ctx.resolve(userServiceRef).findAll())
 })
 ```
 
@@ -82,7 +82,7 @@ const appCtx = new ContextBuilder()
 const requestBase = new ContextBuilder()
   .scope("request")
   .add(dbRef, appCtx.resolve(dbRef))
-  .add(UserService.ref)
+  .add(userServiceRef)
   .add(auditRef)
 
 // clone() so per-request add() calls don't collide on the shared builder.
