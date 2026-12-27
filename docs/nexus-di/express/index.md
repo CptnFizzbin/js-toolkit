@@ -29,11 +29,13 @@ const requestIdRef = createServiceRef<{ id: string | undefined }>("request.id")
 
 const app = express()
 
-app.use(nexusDiContext((req) => new ContextBuilder()
-  .add(requestIdRef, { id: req.get("x-request-id") })
-  .add(dbRef)
-  .add(userServiceRef)
-  .build()))
+app.use(nexusDiContext((req) => {
+  return new ContextBuilder()
+    .add(requestIdRef, { id: req.get("x-request-id") })
+    .add(dbRef)
+    .add(userServiceRef)
+    .build()
+}))
 
 app.get("/users", (req, res) => {
   res.json(req.ctx.resolve(userServiceRef).findAll())

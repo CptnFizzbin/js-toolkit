@@ -351,19 +351,23 @@ factory therefore cannot resolve request-scoped services:
 ```ts
 createServiceRef({
   id: 'service.audit',
-  factory: (ctx) => new AuditService({ // ctx: Context<"global">
-    db: ctx.resolve(dbRef),            // ✅
-    info: ctx.resolve(requestInfoRef), // ❌ type error
-  }),
+  factory: (ctx) => {
+    return new AuditService({ // ctx: Context<"global">
+      db: ctx.resolve(dbRef),            // ✅
+      info: ctx.resolve(requestInfoRef), // ❌ type error
+    })
+  },
 })
 
 createServiceRef({
   id: 'service.request-audit',
   scope: 'request',
-  factory: (ctx) => new AuditService({ // ctx: Context<"global" | "request">
-    db: ctx.resolve(dbRef),            // ✅
-    info: ctx.resolve(requestInfoRef), // ✅
-  }),
+  factory: (ctx) => {
+    return new AuditService({ // ctx: Context<"global" | "request">
+      db: ctx.resolve(dbRef),            // ✅
+      info: ctx.resolve(requestInfoRef), // ✅
+    })
+  },
 })
 ```
 

@@ -51,10 +51,13 @@ function RenameDialog({ ctrl, currentName }: RenameDialogProps) {
   )
 }
 
-export const useRenameDialog = () =>
-  useDialog<string, { currentName: string }>((ctrl, props) => (
-    <RenameDialog ctrl={ctrl} currentName={props.currentName} />
-  ))
+export const useRenameDialog = () => {
+  return useDialog<string, { currentName: string }>((ctrl, props) => {
+    return (
+      <RenameDialog ctrl={ctrl} currentName={props.currentName} />
+    )
+  })
+}
 
 function Profile({ name, onRenamed }: { name: string, onRenamed: (name: string) => void }) {
   const renameDialog = useRenameDialog()

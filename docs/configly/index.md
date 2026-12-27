@@ -54,8 +54,8 @@ import { z } from 'zod';
 
 const rootDir = path.resolve(import.meta.dirname, '..');
 
-export const loadAppConfig = () =>
-  loadConfig({
+export const loadAppConfig = () => {
+  return loadConfig({
     configFiles: [
       path.resolve(rootDir, 'config.yaml'),
       { optional: path.resolve(rootDir, 'config.local.yaml') },
@@ -71,6 +71,7 @@ export const loadAppConfig = () =>
       vcr: z.object({ mode: z.enum(['playback', 'record', 'update']) }),
     }),
   });
+};
 ```
 
 `loadAppConfig()` resolves to an object typed from the schema.

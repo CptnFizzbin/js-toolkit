@@ -36,9 +36,11 @@ function DialogOutlet<TReturn>({ ctrls, children }: { ctrls: ReadonlySet<DialogC
  * ```tsx
  * export const useAboutDialog = () => useDialog<void>((ctrl) => <AboutDialog ctrl={ctrl} />)
  *
- * export const useRenameDialog = () => useDialog<string, { currentName: string }>(
- *   (ctrl, props) => <RenameDialog ctrl={ctrl} {...props} />,
- * )
+ * export const useRenameDialog = () => {
+ *   return useDialog<string, { currentName: string }>(
+ *     (ctrl, props) => <RenameDialog ctrl={ctrl} {...props} />,
+ *   )
+ * }
  * ```
  *
  * @public

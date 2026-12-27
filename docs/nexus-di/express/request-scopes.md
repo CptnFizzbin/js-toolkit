@@ -39,11 +39,13 @@ const requestInfoRef = createServiceRef<{ id: string | undefined }, "request">({
   scope: "request",
 })
 
-app.use(nexusDiContext((req) => new ContextBuilder()
-  .scope("request")
-  .add(requestInfoRef, { id: req.get("x-request-id") })
-  .add(userServiceRef)
-  .build()))
+app.use(nexusDiContext((req) => {
+  return new ContextBuilder()
+    .scope("request")
+    .add(requestInfoRef, { id: req.get("x-request-id") })
+    .add(userServiceRef)
+    .build()
+}))
 ```
 
 ## Sharing app-wide singletons
@@ -58,12 +60,14 @@ const dbRef = createSingletonRef({
   factory: () => new Database(process.env.DATABASE_URL),
 })
 
-app.use(nexusDiContext((req) => new ContextBuilder()
-  .scope("request")
-  .add(dbRef)
-  .add(requestInfoRef, { id: req.get("x-request-id") })
-  .add(userServiceRef)
-  .build()))
+app.use(nexusDiContext((req) => {
+  return new ContextBuilder()
+    .scope("request")
+    .add(dbRef)
+    .add(requestInfoRef, { id: req.get("x-request-id") })
+    .add(userServiceRef)
+    .build()
+}))
 ```
 
 A singleton may only depend on other singletons, and it can't declare `cleanup`, so closing a request

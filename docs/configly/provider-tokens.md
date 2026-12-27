@@ -49,15 +49,17 @@ Register providers through plugins; names must be unique (a provider named
 ```ts
 import type { ConfiglyPluginObject } from '@cptn-fizzbin/configly';
 
-const secretsFile = (secrets: Record<string, string>): ConfiglyPluginObject => ({
-  providers: [{
-    name: 'secrets',
-    // string | null | undefined (or a promise of one); null/undefined = missing
-    resolve: (ref, { path, logger }) => secrets[ref],
-    beforeResolve: () => {/* once per load, before any value */},
-    afterResolve: () => {/* once per load, in a finally block */},
-  }],
-});
+const secretsFile = (secrets: Record<string, string>): ConfiglyPluginObject => {
+  return {
+    providers: [{
+      name: 'secrets',
+      // string | null | undefined (or a promise of one); null/undefined = missing
+      resolve: (ref, { path, logger }) => secrets[ref],
+      beforeResolve: () => {/* once per load, before any value */},
+      afterResolve: () => {/* once per load, in a finally block */},
+    }],
+  };
+};
 ```
 
 `resolve` throws for anything other than "missing". Never log or throw secret

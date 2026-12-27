@@ -15,11 +15,11 @@ Types (`JsonValue`, `DeepMapData`, etc.) are listed in [api.md](api.md).
   visited. Use this to replace whole subtrees:
 
 ```ts
-const resolved = deepMap(config, (value) =>
-  isJsonObject(value) && typeof value.$ref === 'string'
+const resolved = deepMap(config, (value) => {
+  return isJsonObject(value) && typeof value.$ref === 'string'
     ? lookup(value.$ref)
-    : value,
-);
+    : value;
+});
 ```
 
 ## Gotchas

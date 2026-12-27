@@ -15,10 +15,11 @@ sanitizers on a value, e.g. for JSON embedded in a string:
 import { defaultSanitizers, sensitiveKeySanitizer, type Sanitizer } from '@cptn-fizzbin/vcr';
 
 const bodySanitizer: Sanitizer = {
-  sanitize: (value, { path, subValue }) =>
-    path.at(-1) === 'body' && typeof value === 'string'
+  sanitize: (value, { path, subValue }) => {
+    return path.at(-1) === 'body' && typeof value === 'string'
       ? JSON.stringify(subValue(JSON.parse(value)))
-      : value,
+      : value;
+  },
 };
 
 const vcr = new VCR({

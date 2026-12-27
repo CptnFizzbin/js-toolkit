@@ -38,8 +38,8 @@ import { z } from 'zod';
 
 const rootDir = path.resolve(import.meta.dirname, '..');
 
-export const loadAppConfig = () =>
-  loadConfig({
+export const loadAppConfig = () => {
+  return loadConfig({
     configFiles: [
       path.resolve(rootDir, 'config.yaml'),
       // Developer overrides; absent in CI, so it must not be required.
@@ -53,6 +53,7 @@ export const loadAppConfig = () =>
       vcr: z.object({ mode: z.enum(['playback', 'record', 'update']) }),
     }),
   });
+};
 
 const config = await loadAppConfig(); // typed from the schema
 ```
