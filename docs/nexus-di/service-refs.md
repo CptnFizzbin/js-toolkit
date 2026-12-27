@@ -6,35 +6,25 @@ order: 2
 
 ## Service refs
 
+Define refs either adjacent to the class or interface they are for, or in a
+`*.ref.ts` file, and name them `*Ref` (e.g. `fooBarRef`, `fooBarServiceRef`).
+For most services, give the ref a factory and declare its dependencies.
+
+### With a factory and dependencies (recommended)
+
+The factory receives the resolved `deps`, then the context. `repoRef` and
+`clockRef` are defined in the sections below.
+
 ```ts
-// Token only — register with a provider or instance.
-const repoRef = createServiceRef<UserRepository>("repo.users")
-
-// Bundled factory; receives the context.
-const clockRef = createServiceRef({
-  id: "clock",
-  factory: () => ({ now: () => new Date() }),
-})
-
-// Bundled factory with declared deps; receives the resolved deps, then the context.
 const reportRef = createServiceRef({
   id: "service.reports",
   deps: { repo: repoRef, clock: clockRef },
-  factory: ({ repo, clock }, ctx) => new ReportService(repo, clock),
-})
-
-// A scoped token (scopes require the options form).
-const requestInfoRef = createServiceRef<RequestInfo, "request">({
-  id: "request.info",
-  scope: "request",
+  factory: ({ repo, clock }) => new ReportService(repo, clock),
 })
 ```
 
-Define refs either adjacent to the class or interface they are for, or in a
-`*.ref.ts` file, and name them `*Ref` (e.g. `fooBarRef`, `fooBarServiceRef`).
-
-Prefer declaring `deps` to calling `ctx.resolve()` inside a factory. Declared
-dependencies give you:
+Declaring `deps`, instead of calling `ctx.resolve()` inside the factory, gives
+you:
 
 - **Typed arguments:** the factory receives the resolved services, under the
   names used in `deps`.
@@ -44,6 +34,57 @@ dependencies give you:
 
 You call a ref's factory the same way with or without `deps`: `ref.factory(ctx)`
 resolves any declared dependencies from `ctx` for you.
+
+### With a factory
+
+For a service with no dependencies. The factory receives the context.
+
+```ts
+const clockRef = createServiceRef({
+  id: "clock",
+  factory: () => ({ now: () => new Date() }),
+})
+```
+
+### Token only
+
+A ref without a factory names a service that you supply when you register it,
+as a provider or an instance.
+
+```ts
+const repoRef = createServiceRef<UserRepository>("repo.users")
+```
+
+### Singleton refs
+
+`createSingletonRef` makes a ref whose instance is shared by every context. The
+factory runs at most once. A singleton may only depend on other singletons, and
+can't declare `cleanup`.
+
+```ts
+const configRef = createSingletonRef({
+  id: "config",
+  factory: () => loadConfig(),
+})
+
+const dbRef = createSingletonRef({
+  id: "db",
+  deps: { config: configRef },
+  factory: ({ config }) => new Database(config.databaseUrl),
+})
+```
+
+### Scoped refs
+
+A ref with a `scope` can only be used where that scope is available. Scopes need
+the options form. See [Scopes](scopes.md).
+
+```ts
+const requestInfoRef = createServiceRef<RequestInfo, "request">({
+  id: "request.info",
+  scope: "request",
+})
+```
 
 ## Registering services
 
