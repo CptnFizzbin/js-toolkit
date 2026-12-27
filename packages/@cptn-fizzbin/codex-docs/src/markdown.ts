@@ -2,6 +2,7 @@ import MarkdownIt from "markdown-it"
 import anchor from "markdown-it-anchor"
 import { bundledLanguages, createHighlighter } from "shiki"
 
+import { markdownAdmonitions } from "./admonitions.ts"
 import { slugify } from "./navigation.ts"
 
 export interface Heading {
@@ -40,7 +41,7 @@ export async function createMarkdownRenderer() {
           defaultColor: false,
         })
       },
-    }).use(anchor, {
+    }).use(markdownAdmonitions).use(anchor, {
       slugify,
       tabIndex: false,
       callback: (token, info) => {

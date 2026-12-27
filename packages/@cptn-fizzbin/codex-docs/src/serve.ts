@@ -3,7 +3,7 @@ import { existsSync, watch } from "node:fs"
 import { readFile, stat } from "node:fs/promises"
 import type { ServerResponse } from "node:http"
 import { createServer } from "node:http"
-import { dirname, extname, resolve, sep } from "node:path"
+import { basename, dirname, extname, resolve, sep } from "node:path"
 
 import { buildDocs } from "./build.ts"
 import type { LoadDocsConfigOptions } from "./config.ts"
@@ -19,6 +19,12 @@ const TYPES: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml",
+  ".webmanifest": "application/manifest+json",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
 }
@@ -83,6 +89,7 @@ export async function serveDocs(options: LoadDocsConfigOptions, portOverride?: n
           result = await buildDocs(config, { assets, extraScript: RELOAD })
           result.warnings.forEach((warning) => warn(`warning: ${warning}`))
           watchExternal()
+          watchAssets()
           clients.forEach((client) => client.write("data: reload\n\n"))
           log("Rebuilt")
         } catch (error) {
@@ -106,7 +113,24 @@ export async function serveDocs(options: LoadDocsConfigOptions, portOverride?: n
       }))
   }
 
+  // The static directory and favicon, which the config can move between builds.
+  let assetWatchers: FSWatcher[] = []
+  const watchAssets = (): void => {
+    assetWatchers.forEach((watcher) => watcher.close())
+    assetWatchers = []
+    const { staticDir, favicon } = config
+    if (staticDir && existsSync(staticDir)) {
+      assetWatchers.push(watch(staticDir, { recursive: true }, () => rebuild(null)))
+    }
+    if (favicon && existsSync(dirname(favicon))) {
+      assetWatchers.push(watch(dirname(favicon), (_, name) => {
+        if (name === basename(favicon)) rebuild(null)
+      }))
+    }
+  }
+
   watchExternal()
+  watchAssets()
   watch(config.content, { recursive: true }, (_, name) => rebuild(name))
   const configName = options.configFile ?? "docs.config.yaml"
   watch(config.root, (_, name) => {
