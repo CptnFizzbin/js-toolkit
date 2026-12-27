@@ -27,43 +27,9 @@ Third-party plugins (`typescript-eslint`, `eslint-plugin-import-x`,
 regular dependencies and install automatically. Node `^22.24.0 || ^24.22.1 || >=26.12.1`
 is required.
 
-## Getting started
-
-```ts
-// eslint.config.ts
-import fizzbin from "@cptn-fizzbin/eslint-plugin"
-
-export default [
-  ...fizzbin.recommended,
-  ...fizzbin.typescript,
-  ...fizzbin.imports,
-  ...fizzbin.codeStyle,
-]
-```
-
-Add presets as needed and put project overrides last:
-
-```ts
-import fizzbin from "@cptn-fizzbin/eslint-plugin"
-
-export default [
-  ...fizzbin.recommended,
-  ...fizzbin.typescript,
-  ...fizzbin.imports,
-  ...fizzbin.codeStyle,
-  ...fizzbin.react,
-  {
-    files: ["**/*.test.*"],
-    rules: {
-      "no-console": "off",
-      "max-classes-per-file": "off",
-    },
-  },
-]
-```
-
 ## Guides
 
+- [Getting started](getting-started.md)
 - [Concepts](concepts.md)
 - [Configuration](configuration.md)
 - [API and presets](api.md)

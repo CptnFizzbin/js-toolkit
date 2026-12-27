@@ -20,20 +20,9 @@ yarn add -D @cptn-fizzbin/oxlint-plugin oxlint oxlint-tsgolint
 | `oxlint`          | `>=1.98.0`                               |
 | `oxlint-tsgolint` | `>=7.0.2008` (optional, type-aware rules) |
 
-## Getting started
-
-```ts
-// oxlint.config.ts
-import fizzbin from "@cptn-fizzbin/oxlint-plugin"
-import { defineConfig } from "oxlint"
-
-export default defineConfig({
-  extends: [fizzbin.configs.recommended],
-})
-```
-
 ## Guides
 
+- [Getting started](getting-started.md)
 - [Concepts](concepts.md)
 - [Presets](presets.md)
 - [Formatting](formatting.md)

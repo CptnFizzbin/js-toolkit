@@ -18,32 +18,9 @@ yarn add @cptn-fizzbin/nexus-di-express @cptn-fizzbin/nexus-di express
 
 Peer dependencies: `@cptn-fizzbin/nexus-di` and `express` `^5.0.0`.
 
-## Getting started
-
-```ts
-import { ContextBuilder, createServiceRef } from "@cptn-fizzbin/nexus-di"
-import { nexusDiContext } from "@cptn-fizzbin/nexus-di-express"
-import express from "express"
-
-const requestIdRef = createServiceRef<{ id: string | undefined }>("request.id")
-
-const app = express()
-
-app.use(nexusDiContext((req) => {
-  return new ContextBuilder()
-    .add(requestIdRef, { id: req.get("x-request-id") })
-    .add(dbRef)
-    .add(userServiceRef)
-    .build()
-}))
-
-app.get("/users", (req, res) => {
-  res.json(req.ctx.resolve(userServiceRef).findAll())
-})
-```
-
 ## Guides
 
+- [Getting started](getting-started.md)
 - [Requests and scopes](request-scopes.md)
 - [Testing](testing.md)
 - [API overview](api.md)

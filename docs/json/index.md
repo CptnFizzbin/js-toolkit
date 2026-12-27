@@ -22,24 +22,8 @@ yarn add @cptn-fizzbin/json
 - **Runtime dependencies:** none.
 - **Node:** `^22.24.0 || ^24.22.1 || >=26.12.1`.
 
-## Getting started
-
-```ts
-import { deepForEach, deepMap, isJsonObject, type JsonObject, type JsonValue } from '@cptn-fizzbin/json';
-
-const raw: JsonValue = JSON.parse(text);
-if (!isJsonObject(raw)) throw new Error('Expected a JSON object');
-
-const redacted = deepMap(raw, (value, { key }) => {
-  return key === 'password' ? '[REDACTED]' : value;
-}) as JsonObject;
-
-deepForEach(raw, (value, { fullKey }) => {
-  if (value === null) console.warn(`Null value at ${fullKey}`);
-});
-```
-
 ## Guides
 
+- [Getting started](getting-started.md)
 - [Types and traversal](traversal.md)
 - [API overview](api.md)
