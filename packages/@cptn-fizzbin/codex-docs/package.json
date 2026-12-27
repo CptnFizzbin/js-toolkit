@@ -79,6 +79,7 @@
     "markdown-it": "^15.2.1",
     "markdown-it-anchor": "^10.1.0",
     "mdast-util-directive": "^3.2.1",
+    "mermaid": "^13.0.0",
     "micromark-extension-directive": "^4.0.0",
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",

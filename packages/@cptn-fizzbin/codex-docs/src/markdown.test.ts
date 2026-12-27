@@ -21,3 +21,12 @@ describe("createMarkdownRenderer", () => {
     expect((await render("Text", "Added", { resolveUrl })).html).toContain("<h1>Added</h1>")
   })
 })
+
+describe("mermaid blocks", () => {
+  it("are left as escaped source for the browser to draw", async () => {
+    const render = await createMarkdownRenderer()
+    const { html } = await render("```mermaid\nflowchart LR\n  a --> b\n```", "T", { resolveUrl })
+
+    expect(html).toContain("<pre class=\"mermaid\">flowchart LR\n  a --&gt; b\n</pre>")
+  })
+})

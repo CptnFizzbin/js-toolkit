@@ -6,8 +6,10 @@ order: 2
 
 ## Loading pipeline
 
-```
-read each file → onFileLoaded → deep-merge → afterMerged → parseValue (every node) → schema
+```mermaid
+flowchart TD
+  read[Read each file] --> loaded[onFileLoaded] --> merge[Deep-merge] --> merged[afterMerged]
+  merged --> parse[parseValue, every node] --> schema[Schema]
 ```
 
 1. Each entry in `configFiles` is read and parsed as YAML. The document root

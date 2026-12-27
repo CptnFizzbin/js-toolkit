@@ -1,7 +1,10 @@
 import Box from "@mui/material/Box"
 import type { ReactNode } from "react"
+import { useRef } from "react"
 
 import { COLOR_ATTRIBUTE, HEADING_FONT } from "#/theme/theme.ts"
+
+import { useMermaid } from "./mermaid.ts"
 
 const styles = {
   "overflowWrap": "break-word",
@@ -35,6 +38,7 @@ const styles = {
     borderLeftWidth: 5,
     borderColor: "primary.main",
   },
+  "& pre.mermaid[data-rendered]": { textAlign: "center", bgcolor: "transparent", border: 0, p: 0 },
   "& .shiki span": { color: "var(--shiki-light)" },
   [`[${COLOR_ATTRIBUTE}="dark"] & .shiki span`]: { color: "var(--shiki-dark)" },
   "& table": { display: "block", overflowX: "auto", borderCollapse: "collapse", my: 3 },
@@ -66,7 +70,10 @@ const styles = {
  * markup while hydrating and, as the empty value never changes, leaves it alone.
  */
 export function Article({ html = "" }: { html?: string }) {
-  return <Box component="article" sx={styles} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />
+  const ref = useRef<HTMLElement>(null)
+  useMermaid(ref)
+
+  return <Box ref={ref} component="article" sx={styles} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: html }} />
 }
 
 /**

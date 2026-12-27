@@ -44,6 +44,19 @@ made from its title.
 anchor from its text: `## Set it up` becomes `#set-it-up`, and a second heading
 with the same text becomes `#set-it-up-1`.
 
+## Diagrams
+
+A fenced `mermaid` block is drawn as a [Mermaid](https://mermaid.js.org/)
+diagram in markdown pages. It is drawn in the browser, so without scripts the
+page shows its source.
+
+````markdown
+```mermaid
+flowchart LR
+  write[Write] --> build[Build] --> publish[Publish]
+```
+````
+
 ## Links
 
 Link to another page by the path of its file, relative to the current file.
