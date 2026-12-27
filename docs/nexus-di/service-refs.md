@@ -62,6 +62,16 @@ Registering the same id twice throws `ServiceAlreadyRegisteredError`. When a
 provider or instance is supplied, the ref's declared `deps` are not checked,
 because the bundled factory is not used.
 
+To override a registration on purpose, use `ContextBuilder.addOrReplace()`:
+
+```ts
+builder.addOrReplace(repoRef, fakeRepo)
+```
+
+It takes the same arguments as `add()`, and registers the ref if it isn't
+registered yet. It replaces only that ref: the `deps` of a factory ref are
+registered if missing, and existing registrations of them are kept.
+
 `build()` copies the registrations into the new context; the builder can keep
 being used and `clone()` returns an independent copy.
 
@@ -76,8 +86,6 @@ their deps) without registering them first, equivalent to
 `new ContextBuilder().add(ref).build()`, and
 refs without a factory still throw. `ContextBuilder.from(ctx)` returns a `ContextBuilder`
 seeded from the context, e.g. `ContextBuilder.from(ctx).addScope("request").add(ref).build()`.
-`ContextBuilder.addOrReplace(...)` overrides a single ref without replacing its
-dependencies.
 
 ## Grouping registrations
 
