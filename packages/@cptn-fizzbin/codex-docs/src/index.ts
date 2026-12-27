@@ -6,7 +6,7 @@
  */
 export type { BuildOptions, BuildResult } from "./build.ts"
 export { buildDocs } from "./build.ts"
-export type { DocsConfig, LoadDocsConfigOptions, NavItemConfig } from "./config.ts"
+export type { DocsConfig, DocsLink, DocsLinkGroup, DocsPalette, LoadDocsConfigOptions, NavItemConfig } from "./config.ts"
 export { loadDocsConfig } from "./config.ts"
 export type { PageConfig, PageDefinition } from "./createPage.ts"
 export { createPage } from "./createPage.ts"

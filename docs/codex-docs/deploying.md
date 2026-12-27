@@ -11,9 +11,12 @@ it.
 |-------------------|---------------------------------------|
 | `*/index.html`    | One file for each page                |
 | `assets/`         | Scripts, styles and fonts             |
-| `_files/`         | Images your pages refer to            |
+| `_files/`         | The favicon and images pages refer to |
 | `search.json`     | The search index                      |
 | `404.html`        | The page for unknown URLs             |
+
+The files of [`staticDir`](configuration.md#static-files) are copied to the root
+too. For a custom domain on GitHub Pages, for example, put a `CNAME` file there.
 
 If no page is at `/`, a home page listing every page is generated.
 

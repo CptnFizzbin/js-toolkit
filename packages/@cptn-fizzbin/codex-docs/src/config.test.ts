@@ -79,4 +79,47 @@ describe("loadDocsConfig", () => {
 
     await expect(loadDocsConfig({ configFile: resolve(dir, "docs.config.yaml") })).rejects.toThrow("titel")
   })
+
+  const load = async (yaml: string) => {
+    dir = await mkdtemp(resolve(tmpdir(), "codex-"))
+    await writeFile(resolve(dir, "docs.config.yaml"), yaml)
+    return loadDocsConfig({ configFile: resolve(dir, "docs.config.yaml") })
+  }
+
+  it("reads the header groups, banner, files and palettes", async () => {
+    const config = await load([
+      "header:",
+      "  links:",
+      "    - { label: A, href: /a }",
+      "    - { label: More, items: [{ label: B, href: /b }] }",
+      "banner: { id: 2, text: News }",
+      "editUrl: https://example.com/edit/main",
+      "favicon: img/icon.svg",
+      "staticDir: ./public",
+      "theme:",
+      "  light: { background: { default: \"#fff\" }, text: { primary: \"#000\" } }",
+      "  dark: { primary: \"#abc\" }",
+    ].join("\n"))
+
+    expect(config.header.links).toEqual([
+      { label: "A", href: "/a" },
+      { label: "More", items: [{ label: "B", href: "/b" }] },
+    ])
+    expect(config.banner).toEqual({ id: "2", text: "News" })
+    expect(config.editUrl).toBe("https://example.com/edit/main/")
+    expect(config.favicon).toBe(resolve(dir!, "img/icon.svg"))
+    expect(config.staticDir).toBe(resolve(dir!, "public"))
+    expect(config.theme.light).toEqual({ background: { default: "#fff" }, text: { primary: "#000" } })
+    expect(config.theme.dark).toEqual({ primary: "#abc" })
+  })
+
+  it.each([
+    "header: { links: [{ label: Empty, items: [] }] }",
+    "header: { links: [{ label: Nested, items: [{ label: A, items: [] }] }] }",
+    "banner: { text: No id }",
+    "editUrl: not-a-url",
+    "theme: { light: { accent: \"#000\" } }",
+  ])("rejects %s", async (yaml) => {
+    await expect(load(yaml)).rejects.toThrow("Invalid config")
+  })
 })

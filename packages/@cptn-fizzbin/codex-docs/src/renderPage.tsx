@@ -5,6 +5,7 @@ import type { ComponentType } from "react"
 import { renderToStaticMarkup, renderToString } from "react-dom/server"
 
 import { App } from "./components/app.tsx"
+import { bannerScript } from "./components/banner.tsx"
 import { COLOR_ATTRIBUTE } from "./theme/theme.ts"
 import type { PageData, PageProps } from "./types.ts"
 
@@ -47,11 +48,11 @@ export function renderPage(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
-${assets.styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n")}
+${data.site.favicon ? `<link rel="icon" href="${escapeHtml(data.site.favicon)}">\n` : ""}${assets.styles.map((href) => `<link rel="stylesheet" href="${href}">`).join("\n")}
 <style data-emotion="${cache.key} ${names.join(" ")}">${css}</style>
 </head>
 <body>
-${colorScript}
+${data.site.banner ? `${bannerScript(data.site.base, data.site.banner.id)}\n` : ""}${colorScript}
 <div id="root">${body}</div>
 <script id="page-data" type="application/json">${json}</script>
 <script type="module" src="${assets.script}"></script>

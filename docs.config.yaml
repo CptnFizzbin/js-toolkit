@@ -20,6 +20,22 @@ header:
   links:
     - label: GitHub
       href: https://github.com/CptnFizzbin/js-toolkit
+    - label: Project
+      items:
+        - label: Issues
+          href: https://github.com/CptnFizzbin/js-toolkit/issues
+        - label: Releases
+          href: https://github.com/CptnFizzbin/js-toolkit/releases
+        - label: Contributing
+          href: https://github.com/CptnFizzbin/js-toolkit/blob/main/CONTRIBUTING.md
+
+banner:
+  id: codex-docs-admonitions
+  text: Codex Docs now has admonitions, header menus and link checking.
+
+editUrl: https://github.com/CptnFizzbin/js-toolkit/edit/main/
+
+favicon: ./docs/favicon.svg
 
 footer:
   license: MPL-2.0

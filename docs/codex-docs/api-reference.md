@@ -53,3 +53,7 @@ nav:
   - api: true
   - directory: guides
 ```
+
+:::note
+These pages are generated, so they have no [edit link](configuration.md#edit-links).
+:::

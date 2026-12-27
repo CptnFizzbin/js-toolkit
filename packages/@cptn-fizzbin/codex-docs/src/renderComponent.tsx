@@ -25,7 +25,7 @@ export function inspectComponent(
   props: PageProps,
   theme: DocsConfig["theme"],
   resolveUrl: ResolveUrl = (url) => url,
-): { headings: Heading[]; text: string } {
+): { html: string; headings: Heading[]; text: string } {
   const cache = createCache({ key: "deco" })
   cache.compat = true
 
@@ -42,5 +42,5 @@ export function inspectComponent(
   const headings = [...html.matchAll(/<h([1-4])\b[^>]*?\sid="([^"]+)"[^>]*>(.*?)<\/h\1>/gs)]
     .map((match) => ({ level: Number(match[1]), id: match[2] ?? "", text: textOf(match[3] ?? "") }))
 
-  return { headings, text: textOf(html) }
+  return { html, headings, text: textOf(html) }
 }
