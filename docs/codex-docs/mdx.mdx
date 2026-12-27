@@ -33,7 +33,8 @@ it responds to clicks:
 ## What works like markdown
 
 MDX pages take the same [front matter](writing-pages.md#front-matter), and their
-headings, tables, code blocks and relative links behave the same way.
+headings, tables, code blocks, [admonitions](writing-pages.md#admonitions) and
+relative links behave the same way.
 
 Links and images written as HTML or JSX, such as `<a href>` and `<img src>`, are
 not rewritten. Use markdown syntax for links, and import assets you need in JSX:
@@ -57,6 +58,9 @@ import Note from "./_note.mdx"
 
 ## Limits
 
+:::warning
+MDX reads `{` and `<` as code. Write them in backticks, or escape them with
+`\`, when you mean the characters.
+:::
+
 - MDX pages must be inside the content directory.
-- MDX reads `{` and `<` as code. Write them in backticks, or escape them with
-  `\`, when you mean the characters.

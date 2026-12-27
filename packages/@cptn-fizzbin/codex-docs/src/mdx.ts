@@ -3,6 +3,7 @@ import rehypeShiki from "@shikijs/rehype"
 import remarkFrontmatter from "remark-frontmatter"
 import remarkGfm from "remark-gfm"
 
+import { remarkAdmonitions } from "./admonitions.ts"
 import { slugify } from "./navigation.ts"
 
 /** The parts of an HTML syntax tree node used here. */
@@ -55,7 +56,7 @@ export function mdxPlugin() {
     enforce: "pre" as const,
     ...mdx({
       include: /\.mdx(?:\?.*)?$/,
-      remarkPlugins: [remarkFrontmatter, remarkGfm],
+      remarkPlugins: [remarkFrontmatter, remarkGfm, remarkAdmonitions],
       rehypePlugins: [
         rehypeHeadings,
         [rehypeShiki, {

@@ -496,7 +496,7 @@
         {
           "kind": "Interface",
           "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig:interface",
-          "docComment": "/**\n * The validated site configuration. `root`, `content`, `outDir` and the targets\n * of `paths` are absolute. Prefixes in `nav` and `api.models` are already expanded.\n *\n * @public\n */\n",
+          "docComment": "/**\n * The validated site configuration. `root`, `content`, `outDir`, `favicon`,\n * `staticDir` and the targets of `paths` are absolute. Prefixes in `nav` and `api.models` are already expanded.\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",
@@ -530,6 +530,33 @@
               "isOptional": true,
               "releaseTag": "Public",
               "name": "api",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#banner:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "banner?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "{\n    id: string;\n    text: string;\n  }"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "banner",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
                 "endIndex": 2
@@ -618,6 +645,33 @@
             },
             {
               "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#editUrl:member",
+              "docComment": "/**\n * The URL of the directory that holds the config file, ending in `/`.\n */\n",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "editUrl?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "editUrl",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
               "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#exclude:member",
               "docComment": "",
               "excerptTokens": [
@@ -638,6 +692,33 @@
               "isOptional": false,
               "releaseTag": "Public",
               "name": "exclude",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#favicon:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "favicon?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "favicon",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
                 "endIndex": 2
@@ -681,16 +762,25 @@
                 },
                 {
                   "kind": "Content",
-                  "text": "{\n    links: "
+                  "text": "{\n    links: ("
                 },
                 {
                   "kind": "Reference",
                   "text": "DocsLink",
-                  "canonicalReference": "@cptn-fizzbin/codex-docs!~DocsLink:interface"
+                  "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLink:interface"
                 },
                 {
                   "kind": "Content",
-                  "text": "[];\n  }"
+                  "text": " | "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DocsLinkGroup",
+                  "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLinkGroup:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ")[];\n  }"
                 },
                 {
                   "kind": "Content",
@@ -703,7 +793,7 @@
               "name": "header",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
-                "endIndex": 4
+                "endIndex": 6
               }
             },
             {
@@ -722,7 +812,7 @@
                 {
                   "kind": "Reference",
                   "text": "DocsLink",
-                  "canonicalReference": "@cptn-fizzbin/codex-docs!~DocsLink:interface"
+                  "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLink:interface"
                 },
                 {
                   "kind": "Content",
@@ -889,6 +979,33 @@
             },
             {
               "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#staticDir:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "staticDir?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "staticDir",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
               "canonicalReference": "@cptn-fizzbin/codex-docs!DocsConfig#theme:member",
               "docComment": "",
               "excerptTokens": [
@@ -898,7 +1015,25 @@
                 },
                 {
                   "kind": "Content",
-                  "text": "{\n    defaultMode: \"light\" | \"dark\" | \"system\";\n    primary?: string;\n    secondary?: string;\n  }"
+                  "text": "{\n    defaultMode: \"light\" | \"dark\" | \"system\";\n    primary?: string;\n    secondary?: string;\n    light?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DocsPalette",
+                  "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n    dark?: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DocsPalette",
+                  "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";\n  }"
                 },
                 {
                   "kind": "Content",
@@ -911,7 +1046,7 @@
               "name": "theme",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
-                "endIndex": 2
+                "endIndex": 6
               }
             },
             {
@@ -936,6 +1071,308 @@
               "isOptional": false,
               "releaseTag": "Public",
               "name": "title",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLink:interface",
+          "docComment": "/**\n * A labelled link.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DocsLink "
+            }
+          ],
+          "fileUrlPath": "dist/config.d.mts",
+          "releaseTag": "Public",
+          "name": "DocsLink",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLink#href:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "href: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "href",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLink#label:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "label: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "label",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLinkGroup:interface",
+          "docComment": "/**\n * A labelled group of links, shown as a dropdown.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DocsLinkGroup "
+            }
+          ],
+          "fileUrlPath": "dist/config.d.mts",
+          "releaseTag": "Public",
+          "name": "DocsLinkGroup",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLinkGroup#items:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "items: "
+                },
+                {
+                  "kind": "Reference",
+                  "text": "DocsLink",
+                  "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLink:interface"
+                },
+                {
+                  "kind": "Content",
+                  "text": "[]"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "items",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 3
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsLinkGroup#label:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "label: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": false,
+              "releaseTag": "Public",
+              "name": "label",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            }
+          ],
+          "extendsTokenRanges": []
+        },
+        {
+          "kind": "Interface",
+          "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette:interface",
+          "docComment": "/**\n * The colours of one mode. Each one that is left out keeps its default.\n *\n * @public\n */\n",
+          "excerptTokens": [
+            {
+              "kind": "Content",
+              "text": "export interface DocsPalette "
+            }
+          ],
+          "fileUrlPath": "dist/config.d.mts",
+          "releaseTag": "Public",
+          "name": "DocsPalette",
+          "preserveMemberOrder": false,
+          "members": [
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette#background:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "background?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "{\n    default?: string;\n    paper?: string;\n  }"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "background",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette#divider:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "divider?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "divider",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette#primary:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "primary?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "primary",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette#secondary:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "secondary?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "string"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "secondary",
+              "propertyTypeTokenRange": {
+                "startIndex": 1,
+                "endIndex": 2
+              }
+            },
+            {
+              "kind": "PropertySignature",
+              "canonicalReference": "@cptn-fizzbin/codex-docs!DocsPalette#text:member",
+              "docComment": "",
+              "excerptTokens": [
+                {
+                  "kind": "Content",
+                  "text": "text?: "
+                },
+                {
+                  "kind": "Content",
+                  "text": "{\n    primary?: string;\n    secondary?: string;\n  }"
+                },
+                {
+                  "kind": "Content",
+                  "text": ";"
+                }
+              ],
+              "isReadonly": false,
+              "isOptional": true,
+              "releaseTag": "Public",
+              "name": "text",
               "propertyTypeTokenRange": {
                 "startIndex": 1,
                 "endIndex": 2

@@ -47,10 +47,21 @@ Codex Docs turns it into the page's URL.
 [A section of setup](../guides/setup.md#install)
 ```
 
-- Links that start with `/` are taken from the site's `base`.
-- Links with a scheme, such as `https:`, and `#anchors` are left as written.
-- A link to a file that is not a published page is reported as a warning when
-  the site is built. The build still succeeds.
+- Links that start with `/` are taken from the site's `base`. They can point
+  at a page (`/guides/setup/`), a [static file](configuration.md#static-files)
+  or an image.
+- Links with a scheme, such as `https:`, are left as written and not checked.
+
+### Broken links
+
+The build warns about these, and still succeeds:
+
+- a relative link to a file that is not a published page;
+- a link that starts with `/` and matches no page or file of the site;
+- an `#anchor` that the target page has no `id` for, on this page or another;
+- a broken link in the [header or hero](configuration.md#header-links).
+
+Links in HTML written in a page are only checked when they are `#anchors`.
 
 ## Images
 
@@ -60,6 +71,52 @@ page refers to are copied to the site.
 ```markdown
 ![The architecture](images/architecture.svg)
 ```
+
+## Admonitions
+
+An admonition sets a block apart. There are five types: `note`, `tip`, `info`,
+`warning` and `danger`.
+
+```markdown
+:::tip
+Each type has its own colour.
+:::
+
+:::warning[Back up first]
+A title in brackets replaces the default one. It may use **markdown**.
+:::
+```
+
+:::tip
+Each type has its own colour.
+:::
+
+:::warning[Back up first]
+A title in brackets replaces the default one. It may use **markdown**.
+:::
+
+To put one inside another, give the outer one a longer fence:
+
+```markdown
+::::note
+Outer.
+
+:::danger
+Inner.
+:::
+::::
+```
+
+::::note
+Outer.
+
+:::danger
+Inner.
+:::
+::::
+
+A line of colons closes a block even inside a code block, so use a longer fence
+around an example that contains one. They work the same in [MDX](mdx.mdx).
 
 ## Code blocks
 

@@ -38,12 +38,20 @@ export interface DocsConfig {
         path: string;
         models: string[];
     };
+    // (undocumented)
+    banner?: {
+        id: string;
+        text: string;
+    };
     base: string;
     content: string;
     // (undocumented)
     description: string;
+    editUrl?: string;
     // (undocumented)
     exclude: string[];
+    // (undocumented)
+    favicon?: string;
     // (undocumented)
     footer?: {
         license?: string;
@@ -51,7 +59,7 @@ export interface DocsConfig {
     };
     // (undocumented)
     header: {
-        links: DocsLink[];
+        links: (DocsLink | DocsLinkGroup)[];
     };
     // (undocumented)
     hero?: {
@@ -72,21 +80,53 @@ export interface DocsConfig {
         host: string;
     };
     // (undocumented)
+    staticDir?: string;
+    // (undocumented)
     theme: {
         defaultMode: "light" | "dark" | "system";
         primary?: string;
         secondary?: string;
+        light?: DocsPalette;
+        dark?: DocsPalette;
     };
     // (undocumented)
     title: string;
 }
 
 // @public
-interface DocsLink {
+export interface DocsLink {
     // (undocumented)
     href: string;
     // (undocumented)
     label: string;
+}
+
+// @public
+export interface DocsLinkGroup {
+    // (undocumented)
+    items: DocsLink[];
+    // (undocumented)
+    label: string;
+}
+
+// @public
+export interface DocsPalette {
+    // (undocumented)
+    background?: {
+        default?: string;
+        paper?: string;
+    };
+    // (undocumented)
+    divider?: string;
+    // (undocumented)
+    primary?: string;
+    // (undocumented)
+    secondary?: string;
+    // (undocumented)
+    text?: {
+        primary?: string;
+        secondary?: string;
+    };
 }
 
 // @public
@@ -147,9 +187,5 @@ export interface PageProps {
     // (undocumented)
     title: string;
 }
-
-// Warnings were encountered during analysis:
-//
-// dist/config.d.mts:60:5 - (ae-forgotten-export) The symbol "DocsLink" needs to be exported by the entry point index.d.mts
 
 ```

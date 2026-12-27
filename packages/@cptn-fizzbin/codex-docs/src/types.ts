@@ -22,7 +22,10 @@ export interface PageLink {
 
 /** Everything a page needs to render. */
 export interface PageData {
-  site: Pick<DocsConfig, "title" | "base" | "header" | "footer" | "theme">
+  site: Pick<DocsConfig, "title" | "base" | "header" | "footer" | "theme" | "banner"> & {
+    /** The published URL of the favicon. */
+    favicon?: string
+  }
   nav: NavNode[]
   /** `false` hides the navigation sidebar. */
   sidebar?: boolean
@@ -34,6 +37,8 @@ export interface PageData {
   /** Published URLs of the relative links and images of an MDX page. */
   urls?: Record<string, string>
   headings: Heading[]
+  /** Where the page's source can be edited. */
+  editUrl?: string
   hero?: DocsConfig["hero"]
   previous?: PageLink
   next?: PageLink
