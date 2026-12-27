@@ -4,8 +4,6 @@ order: 4
 
 # Formatting
 
-Part of [`@cptn-fizzbin/oxlint-plugin`](index.md).
-
 `codeStyle` runs the ESLint plugin's `@stylistic` rules and an equivalent
 import order (`perfectionist/sort-imports`) inside Oxlint, so no ESLint is
 needed. It is how this repository is linted and formatted.

@@ -4,8 +4,6 @@ order: 2
 
 # Service refs and registration
 
-Part of [`@cptn-fizzbin/nexus-di`](index.md).
-
 ## Service refs
 
 ```ts

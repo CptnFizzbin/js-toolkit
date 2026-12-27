@@ -4,8 +4,6 @@ order: 4
 
 # Testing
 
-Part of [`@cptn-fizzbin/tasker`](index.md).
-
 Use `MemoryTaskStorage` and invoke `runTask` or `runAll` directly rather than `start()`:
 
 ```ts

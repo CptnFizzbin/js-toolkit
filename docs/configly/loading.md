@@ -4,8 +4,6 @@ order: 2
 
 # Loading configuration
 
-Part of [`@cptn-fizzbin/configly`](index.md).
-
 ## Loading pipeline
 
 ```

@@ -4,8 +4,6 @@ order: 3
 
 # Configuration
 
-Part of [`@cptn-fizzbin/tasker`](index.md).
-
 | Option                   | Default            | Description                                         |
 |--------------------------|--------------------|-----------------------------------------------------|
 | `checkInterval`          | `{ seconds: 5 }`   | How often `start()` polls for due tasks.            |

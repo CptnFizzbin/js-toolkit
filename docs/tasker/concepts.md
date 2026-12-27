@@ -4,8 +4,6 @@ order: 2
 
 # Concepts
 
-Part of [`@cptn-fizzbin/tasker`](index.md).
-
 ## Run cycle
 
 `start()` sets a timer that, every `checkInterval` (default 5 seconds), calls

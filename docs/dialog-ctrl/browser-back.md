@@ -4,8 +4,6 @@ order: 3
 
 # Browser back button
 
-Part of [`@cptn-fizzbin/dialog-ctrl`](index.md).
-
 A modal component closes on the browser's back button with one line, `useCloseOnBrowserBack(open, onClose)`. The hook
 adds a history entry while the dialog is open and removes it again however the dialog closes. With nested dialogs,
 back closes only the topmost.

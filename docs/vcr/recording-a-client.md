@@ -4,8 +4,6 @@ order: 4
 
 # Recording a client
 
-Part of [`@cptn-fizzbin/vcr`](index.md).
-
 Wrap a real client in a VCR-backed double that implements the same interface:
 
 ```ts

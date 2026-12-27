@@ -4,8 +4,6 @@ order: 3
 
 # API overview
 
-Part of [`@cptn-fizzbin/json`](index.md).
-
 | Export | Kind | Purpose |
 |---|---|---|
 | `JsonValue` | type | Any JSON value (plus `undefined`). |

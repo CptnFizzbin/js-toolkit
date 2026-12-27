@@ -4,8 +4,6 @@ order: 2
 
 # Concepts
 
-Part of [`@cptn-fizzbin/eslint-plugin`](index.md).
-
 **Flat config arrays.** Every preset is a `readonly ConfigObject[]`. Spread the
 ones you want into your config array; later entries win, so put your own
 overrides last. Nothing is auto-selected for you.

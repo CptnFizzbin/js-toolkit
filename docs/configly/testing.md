@@ -4,8 +4,6 @@ order: 6
 
 # Testing
 
-Part of [`@cptn-fizzbin/configly`](index.md).
-
 - Pass `processEnv` to `envVariables` instead of mutating `process.env`.
 - Test custom providers with `parseData` and `plugins: [{ providers: [...] }]`.
 - Use `parseData` to test merging and schema logic without touching the file

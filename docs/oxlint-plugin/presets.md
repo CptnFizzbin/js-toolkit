@@ -4,8 +4,6 @@ order: 3
 
 # Presets
 
-Part of [`@cptn-fizzbin/oxlint-plugin`](index.md).
-
 | Preset | Summary |
 |--------|---------|
 | `recommended` | `base` + `esm` + `imports`, plus `typescript`, `filenames`, `react`, `pathAliases` when detected |

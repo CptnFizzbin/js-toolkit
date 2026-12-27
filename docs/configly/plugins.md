@@ -4,8 +4,6 @@ order: 3
 
 # Plugins
 
-Part of [`@cptn-fizzbin/configly`](index.md).
-
 A plugin is an object implementing any of these optional, possibly async,
 hooks (`ConfiglyPluginObject`):
 

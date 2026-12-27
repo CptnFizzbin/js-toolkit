@@ -4,8 +4,6 @@ order: 3
 
 # Sanitizers
 
-Part of [`@cptn-fizzbin/vcr`](index.md).
-
 A `Sanitizer` is called for every node of a value, starting at the root, with
 the node's `path` (keys/indexes). If it returns an array or object, its
 children are sanitized in turn. `subValue(value, { path? })` re-runs all

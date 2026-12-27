@@ -4,8 +4,6 @@ order: 3
 
 # Configuration
 
-Part of [`@cptn-fizzbin/eslint-plugin`](index.md).
-
 There are no options. To change a preset, add a config after it, or call
 `createRecommendedConfig(moduleType)` instead of spreading `recommended` to
 force the module type.

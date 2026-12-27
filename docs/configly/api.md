@@ -4,8 +4,6 @@ order: 7
 
 # API overview
 
-Part of [`@cptn-fizzbin/configly`](index.md).
-
 | Export | Kind | Purpose |
 |---|---|---|
 | `loadConfig` | function | Load, merge, transform and validate YAML files. |

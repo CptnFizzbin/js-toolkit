@@ -4,8 +4,6 @@ order: 3
 
 # Scopes
 
-Part of [`@cptn-fizzbin/nexus-di`](index.md).
-
 ```ts
 const ctx = new ContextBuilder() // ContextBuilder<"global">
   .scope("request") // same builder, retyped: ContextBuilder<"global" | "request">

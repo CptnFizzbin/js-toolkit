@@ -4,8 +4,6 @@ order: 6
 
 # API overview
 
-Part of [`@cptn-fizzbin/vcr`](index.md).
-
 | Export | Kind | Purpose |
 |---|---|---|
 | `VCR` | class | `new VCR({ cassettesDir, mode? })`; `use(name)`, `done()`, `wrap`, `wrapAsync`, `wrapGenerator`, `wrapAsyncGenerator`, readonly `mode`. |

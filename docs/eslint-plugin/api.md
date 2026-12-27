@@ -4,8 +4,6 @@ order: 4
 
 # API and presets
 
-Part of [`@cptn-fizzbin/eslint-plugin`](index.md).
-
 | Export | Kind | Description |
 |--------|------|-------------|
 | `default` (`fizzbin`) | `FizzbinEslintPlugin` | `{ recommended, typescript, imports, pathAliases, codeStyle, react, browser, node, plugin }` |

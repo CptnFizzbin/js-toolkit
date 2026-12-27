@@ -4,8 +4,6 @@ order: 4
 
 # Provider tokens
 
-Part of [`@cptn-fizzbin/configly`](index.md).
-
 String values can reference external sources with `$!provider{ref}` tokens.
 Configly owns the grammar; a provider only turns a `ref` into a string.
 

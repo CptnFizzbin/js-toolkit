@@ -4,8 +4,6 @@ order: 2
 
 # Concepts
 
-Part of [`@cptn-fizzbin/oxlint-plugin`](index.md).
-
 **Config objects.** Each preset is one Oxlint config object; combine them via
 `extends`, later entries win. `fizzbin.customize({...})` builds `recommended`
 with profiles forced on/off or configured.

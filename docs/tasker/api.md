@@ -4,8 +4,6 @@ order: 5
 
 # API overview
 
-Part of [`@cptn-fizzbin/tasker`](index.md).
-
 | Export                      | Purpose                                                                       |
 |-----------------------------|-------------------------------------------------------------------------------|
 | `TaskService`               | Registers tasks (`add`), runs them (`runTask`, `runAll`) and polls (`start`, `stop`). |

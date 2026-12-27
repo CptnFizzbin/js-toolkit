@@ -4,8 +4,6 @@ order: 2
 
 # Types and traversal
 
-Part of [`@cptn-fizzbin/json`](index.md).
-
 ## Types
 
 ```ts

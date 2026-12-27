@@ -4,8 +4,6 @@ order: 3
 
 # API overview
 
-Part of [`@cptn-fizzbin/errors`](index.md).
-
 | Export | Kind | Purpose |
 |---|---|---|
 | `ErrorLike` | type | Structural shape of an error. |

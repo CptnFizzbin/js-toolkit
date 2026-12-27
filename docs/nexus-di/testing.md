@@ -4,8 +4,6 @@ order: 5
 
 # Testing
 
-Part of [`@cptn-fizzbin/nexus-di`](index.md).
-
 `TestContext` is a `Context` subclass for unit tests. Register stubs directly —
 no builder or `build()` step — then resolve or call a ref's real factory
 against them.

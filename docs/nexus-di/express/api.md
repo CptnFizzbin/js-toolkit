@@ -5,8 +5,6 @@ breadcrumbs: true
 
 # API overview
 
-Part of [`@cptn-fizzbin/nexus-di-express`](index.md).
-
 | Export                   | Purpose                                                                         |
 |--------------------------|---------------------------------------------------------------------------------|
 | `nexusDiContext`         | `(provider, options?) => RequestHandler`; builds a context per request, sets `req.ctx` and calls `ctx.cleanup()` when the response closes. |

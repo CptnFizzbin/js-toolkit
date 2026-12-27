@@ -4,8 +4,6 @@ order: 2
 
 # Concepts and modes
 
-Part of [`@cptn-fizzbin/vcr`](index.md).
-
 ## Concepts
 
 - **VCR** — entry point. Owns a cassettes directory and a mode. Only one

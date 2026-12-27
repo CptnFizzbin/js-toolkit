@@ -4,8 +4,6 @@ order: 2
 
 # Controllers and hooks
 
-Part of [`@cptn-fizzbin/dialog-ctrl`](index.md).
-
 ## Controller
 
 | Method | Behavior |

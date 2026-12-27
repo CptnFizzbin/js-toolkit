@@ -4,8 +4,6 @@ order: 4
 
 # Cleaning up
 
-Part of [`@cptn-fizzbin/nexus-di`](index.md).
-
 ```ts
 const dbRef = createServiceRef({
   id: "db",

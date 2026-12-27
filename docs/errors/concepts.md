@@ -4,8 +4,6 @@ order: 2
 
 # Concepts
 
-Part of [`@cptn-fizzbin/errors`](index.md).
-
 ## `Error` vs. `ErrorLike`
 
 `ErrorLike` is a structural type:

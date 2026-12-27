@@ -4,8 +4,6 @@ order: 5
 
 # Loader options
 
-Part of [`@cptn-fizzbin/configly`](index.md).
-
 `LoaderOptions<TOutput>`:
 
 | Option | Required | Default | Description |

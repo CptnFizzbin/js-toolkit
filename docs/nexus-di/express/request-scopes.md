@@ -4,8 +4,6 @@ order: 2
 
 # Requests and scopes
 
-Part of [`@cptn-fizzbin/nexus-di-express`](index.md).
-
 - **Per-request context.** The provider passed to `nexusDiContext` is called for every request and
   its result is assigned to `req.ctx` before `next()` is called. If the provider throws, the error
   propagates and `next()` is not called.
