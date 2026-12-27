@@ -19,6 +19,7 @@ import type { ClientData, PageProps } from "#/types.ts"
 
 import { Article } from "./article.tsx"
 import { Banner } from "./banner.tsx"
+import { Breadcrumbs } from "./breadcrumbs.tsx"
 import { HeaderLinks, HeaderMenu } from "./headerLinks.tsx"
 import { Hero } from "./hero.tsx"
 import { ModeToggle } from "./modeToggle.tsx"
@@ -88,6 +89,7 @@ function Layout({ data, article, Page }: AppProps) {
         <Box component="main" sx={{ flex: 1, minWidth: 0, px: { xs: 2, sm: 5 }, py: 4 }}>
           <Box sx={{ maxWidth: 860, mx: "auto" }}>
             {data.hero && <Hero {...data.hero} title={data.hero.title ?? site.title} />}
+            {data.breadcrumbs && <Breadcrumbs trail={data.breadcrumbs} />}
             {Page
               ? (
                   <UrlContext value={(url) => data.urls?.[url] ?? url}>

@@ -20,6 +20,8 @@ export interface PageConfig {
   order?: number
   /** `false` hides the navigation sidebar. */
   sidebar?: boolean
+  /** `true` shows the page's place in the navigation above it. */
+  breadcrumbs?: boolean
 }
 
 /**

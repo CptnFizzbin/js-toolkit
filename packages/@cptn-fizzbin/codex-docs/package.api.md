@@ -164,6 +164,7 @@ export type NavItemConfig = string | {
 
 // @public
 export interface PageConfig {
+    breadcrumbs?: boolean;
     name?: string;
     navLabel?: string;
     order?: number;

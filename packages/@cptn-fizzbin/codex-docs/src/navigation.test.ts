@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import { createSourcePage } from "./content.ts"
 import type { NavNode } from "./navigation.ts"
-import { buildSite } from "./navigation.ts"
+import { buildSite, findTrail } from "./navigation.ts"
 
 const sources = (files: Record<string, string>) =>
   new Map(Object.entries(files).map(([file, source]) => [file, createSourcePage(file, source)]))
@@ -83,5 +83,18 @@ describe("buildSite", () => {
   it("rejects two pages with the same route", () => {
     expect(() => buildSite(sources({ "a.md": "# A", "b.md": "---\nname: a\n---\n# B" }), ["."]))
       .toThrow("resolve to \"/a\"")
+  })
+})
+
+describe("findTrail", () => {
+  const page = { label: "Scopes", path: "/di/scopes", hasPage: true, children: [] }
+  const nav = [{ label: "Frameworks", path: "/", hasPage: false, children: [page] }]
+
+  it("returns the nodes down to the route", () => {
+    expect(findTrail(nav, "/di/scopes").map((node) => node.label)).toEqual(["Frameworks", "Scopes"])
+  })
+
+  it("returns nothing for a route that is not in the navigation", () => {
+    expect(findTrail(nav, "/missing")).toEqual([])
   })
 })

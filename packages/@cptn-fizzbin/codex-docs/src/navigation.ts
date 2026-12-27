@@ -63,6 +63,17 @@ const isUnder = (route: string, section: string): boolean =>
 
 const cleanDir = (dir: string): string => posix.normalize(dir).replace(/^\.?\/|\/$/g, "").replace(/^\.$/, "")
 
+/** The nodes from the top of `nav` down to the one at `route`, or none if it is not there. */
+export function findTrail(nav: NavNode[], route: string): NavNode[] {
+  for (const node of nav) {
+    if (node.path === route) return [node]
+    const below = findTrail(node.children, route)
+    if (below.length > 0) return [node, ...below]
+  }
+
+  return []
+}
+
 /**
  * Builds the navigation tree and assigns each page its route.
  *
