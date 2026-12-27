@@ -30,7 +30,20 @@ export function splitUrl(url: string): { path: string; hash?: string } {
 const unescapeHtml = (value: string): string =>
   value.replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
 
-const withoutComments = (html: string): string => html.replace(/<!--[\s\S]*?-->/g, "")
+/** Scans rather than matches, as a pattern is slow on many unclosed comments. */
+function withoutComments(html: string): string {
+  let kept = ""
+  let from = 0
+  for (let open = html.indexOf("<!--"); open !== -1; open = html.indexOf("<!--", from)) {
+    kept += html.slice(from, open)
+    const close = html.indexOf("-->", open + 4)
+    // An unclosed comment runs to the end, as it does in a browser.
+    if (close === -1) return kept
+    from = close + 3
+  }
+
+  return kept + html.slice(from)
+}
 
 /** Everything an anchor can point at: every `id`, and the `name` of `a` elements. */
 export function findAnchorTargets(html: string): Set<string> {
