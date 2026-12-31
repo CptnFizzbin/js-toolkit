@@ -1,5 +1,11 @@
 # @cptn-fizzbin/nexus-di
 
+## 0.1.3
+
+### Patch Changes
+
+- a08bacc: Examples now define a service ref beside its class, not as a static field.
+
 ## 0.1.2
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @cptn-fizzbin/eslint-plugin
 
+## 0.2.1
+
+### Patch Changes
+
+- a08bacc: The README names the ESLint version the package requires, `^10.0.0`.
+
 ## 0.2.0
 
 ### Minor Changes
