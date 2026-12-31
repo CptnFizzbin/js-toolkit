@@ -1,5 +1,16 @@
 # @cptn-fizzbin/codex-docs
 
+## 0.3.0
+
+### Minor Changes
+
+- a08bacc: Fenced `mermaid` blocks in markdown pages are drawn as diagrams.
+- a08bacc: Pages can show breadcrumbs: set `breadcrumbs: true` in a page's front matter, or in the `config` of a React page.
+
+### Patch Changes
+
+- 604e87f: Pages with `sidebar: false`, such as a home page, now open the full navigation in a drawer at every screen size. Before, their drawer held only the header links.
+
 ## 0.2.0
 
 ### Minor Changes

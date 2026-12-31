@@ -1,5 +1,11 @@
 # @cptn-fizzbin/dialog-ctrl
 
+## 0.1.3
+
+### Patch Changes
+
+- a08bacc: The README is now a short overview that links to the full documentation on the site.
+
 ## 0.1.2
 
 ### Patch Changes
