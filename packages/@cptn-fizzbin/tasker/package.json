@@ -48,7 +48,7 @@
     "tsc:lint": "yarn tsc"
   },
   "dependencies": {
-    "cron-parser": "^5.11.0",
+    "cron-parser": "^5.12.1",
     "date-fns": "^4.4.0"
   },
   "devDependencies": {
