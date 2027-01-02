@@ -62,7 +62,7 @@
     "eslint-plugin-package-json": "^1.15.3",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "glob": "^15.0.19",
+    "glob": "^15.0.20",
     "globals": "^17.15.1",
     "json5": "^2.2.3",
     "typescript-eslint": "^8.79.0"
