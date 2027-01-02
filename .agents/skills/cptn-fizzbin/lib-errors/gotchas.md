@@ -15,4 +15,4 @@ Pitfalls when using `@cptn-fizzbin/errors`.
 - `isErrorLike` is structural: `{ name: 'x', message: 'y' }` passes, but an
   object with only `message` does not.
 - Cause chains are followed recursively with no cycle detection; avoid
-  self-referencing `cause`.
+  self-referencing `cause`, or pass `includeCauses: false` to `stringifyError`.

@@ -12,7 +12,8 @@ order: 3
 | `toErrorLike(value)` | function | Normalize any value into an `ErrorLike`. |
 | `toError(value)` | function | Normalize any value into a native `Error`. |
 | `getErrorMessage(value)` | function | Extract a message string from any value. |
-| `stringifyError(error)` | function | Render an `ErrorLike` and its cause chain as text. |
+| `stringifyError(error, options?)` | function | Render an `ErrorLike` and its cause chain as text. |
+| `StringifyErrorOptions` | type | `includeStack` and `includeCauses` flags for `stringifyError`, both `true` by default. |
 | `ErrorUtils` | object | Namespace bundling all of the functions above. |
 
 ## Notes
@@ -21,4 +22,5 @@ order: 3
   `toErrorLike` first.
 - When `toError` wraps a non-`Error` value, the new error's stack trace points
   to the `toError` call rather than the original throw site.
-- `stringifyError` does not detect circular `cause` chains.
+- `stringifyError` does not detect circular `cause` chains. Pass
+  `includeCauses: false` when a chain may be circular.
