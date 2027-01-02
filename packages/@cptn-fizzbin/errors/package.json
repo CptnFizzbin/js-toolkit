@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/errors",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Utilities for Errors",
   "repository": {
     "type": "git",

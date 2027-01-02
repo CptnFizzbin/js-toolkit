@@ -1,5 +1,17 @@
 # @cptn-fizzbin/codex-docs
 
+## 0.3.1
+
+### Patch Changes
+
+- aad442e: chore(deps-dev): Bump the dev-dependencies group across 1 directory with 6 updates
+- aad442e: chore(deps): Bump the production-dependencies group across 1 directory with 12 updates
+- aad442e: chore(deps): Bump @fontsource/josefin-sans from 5.3.1 to 6.0.1
+- aad442e: chore(deps): Bump @fontsource/poiret-one from 5.3.1 to 6.0.1
+- aad442e: chore(deps): Bump @fontsource/limelight from 5.3.1 to 6.0.0
+- Updated dependencies [aad442e]
+  - @cptn-fizzbin/configly@0.1.3
+
 ## 0.3.0
 
 ### Minor Changes

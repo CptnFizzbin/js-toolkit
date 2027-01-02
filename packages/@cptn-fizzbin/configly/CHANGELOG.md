@@ -1,5 +1,13 @@
 # @cptn-fizzbin/configly
 
+## 0.1.3
+
+### Patch Changes
+
+- aad442e: chore(deps-dev): Bump the dev-dependencies group across 1 directory with 6 updates
+- Updated dependencies [aad442e]
+  - @cptn-fizzbin/json@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes

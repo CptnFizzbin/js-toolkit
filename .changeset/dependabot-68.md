@@ -1,5 +1,0 @@
----
-"@cptn-fizzbin/codex-docs": patch
----
-
-chore(deps): Bump @fontsource/poiret-one from 5.3.1 to 6.0.1

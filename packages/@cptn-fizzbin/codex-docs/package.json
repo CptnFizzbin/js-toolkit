@@ -1,6 +1,6 @@
 {
   "name": "@cptn-fizzbin/codex-docs",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Codex Docs: a static documentation site generator for markdown and API Extractor models, built with React and MUI",
   "keywords": [
     "documentation",
