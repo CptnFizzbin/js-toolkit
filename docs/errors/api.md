@@ -22,5 +22,5 @@ order: 3
   `toErrorLike` first.
 - When `toError` wraps a non-`Error` value, the new error's stack trace points
   to the `toError` call rather than the original throw site.
-- `stringifyError` does not detect circular `cause` chains. Pass
-  `includeCauses: false` when a chain may be circular.
+- Circular references are rendered as `[cyclical reference]`, both in `cause`
+  chains and inside objects converted to text.

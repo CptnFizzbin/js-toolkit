@@ -1,6 +1,7 @@
 import type { ErrorLike } from "#/types.ts"
 
 import { isErrorLike } from "./isErrorLike.ts"
+import { CYCLICAL_REFERENCE, stringifyUnknown } from "./stringifyUnknown.ts"
 
 /** @public */
 export interface StringifyErrorOptions {
@@ -24,22 +25,42 @@ export interface StringifyErrorOptions {
  * a stack trace is available; use `options` to turn either off. Intended for
  * logging and diagnostic output rather than for parsing.
  *
+ * A `cause` that refers back to an error already in the chain is rendered as
+ * `[cyclical reference]`, and a cause that is not error-like is rendered with
+ * its `toString()`, or as JSON when that only yields `[object Object]`.
+ *
  * @public
  */
 export function stringifyError(error: ErrorLike, options: StringifyErrorOptions = {}): string {
   const { includeStack = true, includeCauses = true } = options
 
-  const summary = `${error.name}: ${error.message}`
-  const parts = [includeStack ? (error.stack ?? summary) : summary]
+  const parts = [stringifyHeadline(error, includeStack)]
+  if (!includeCauses) {
+    return parts.join("\n")
+  }
 
-  if (includeCauses) {
-    if (isErrorLike(error.cause)) {
-      parts.push(`Caused by: ${stringifyError(error.cause, options)}`)
-    } else if (error.cause !== undefined) {
-      // eslint-disable-next-line typescript/no-base-to-string -- a cause can be any value; this is best-effort text for logs
-      parts.push(`Caused by: ${String(error.cause)}`)
+  const seen = new Set<unknown>([error])
+  let cause = error.cause
+
+  while (isErrorLike(cause)) {
+    if (seen.has(cause)) {
+      parts.push(`Caused by: ${CYCLICAL_REFERENCE}`)
+      return parts.join("\n")
     }
+
+    seen.add(cause)
+    parts.push(`Caused by: ${stringifyHeadline(cause, includeStack)}`)
+    cause = cause.cause
+  }
+
+  if (cause !== undefined) {
+    parts.push(`Caused by: ${stringifyUnknown(cause)}`)
   }
 
   return parts.join("\n")
+}
+
+function stringifyHeadline(error: ErrorLike, includeStack: boolean): string {
+  const summary = `${error.name}: ${error.message}`
+  return includeStack ? (error.stack ?? summary) : summary
 }
