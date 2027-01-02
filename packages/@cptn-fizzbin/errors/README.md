@@ -69,9 +69,10 @@ if (isError(value)) {
 Normalizes an arbitrary thrown value into an `ErrorLike`. Values that already
 satisfy `isErrorLike` are returned as-is; everything else (strings, numbers,
 plain objects, `undefined`, etc.) is wrapped so downstream error handling can
-rely on a consistent shape regardless of what was actually thrown. Circular
-references within a wrapped object appear as `[cyclical reference]` in the
-message.
+rely on a consistent shape regardless of what was actually thrown. A
+wrapped object's message is its `toString()`, or JSON when that only yields
+`[object Object]`. Arrays always use JSON. Circular references appear in the
+JSON as `[cyclical reference]`.
 
 ```ts
 import { toErrorLike } from '@cptn-fizzbin/errors';
@@ -122,8 +123,8 @@ Renders an `ErrorLike` as a single human-readable string, following the
 `cause` chain and preferring `stack` over `name`/`message` when a stack trace
 is available. A `cause` that refers back to an error already in the chain is
 rendered as `[cyclical reference]`, and a cause that is not error-like is
-rendered as JSON. Intended for logging and diagnostic output rather than for
-parsing.
+converted to text the same way as in `toErrorLike`. Intended for logging and
+diagnostic output rather than for parsing.
 
 ```ts
 import { stringifyError, toErrorLike } from '@cptn-fizzbin/errors';

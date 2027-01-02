@@ -9,7 +9,8 @@ Pitfalls when using `@cptn-fizzbin/errors`.
 - `toError` on a plain error-like object creates a **new** `Error`, so its
   `stack` points at the `toError` call, not the original throw site. The
   original object's `stack` is not copied.
-- Non-error objects become `UnknownError` with JSON as the message, e.g.
+- Non-error objects become `UnknownError`, with their `toString()` as the
+  message, or JSON if that only yields `[object Object]`, e.g.
   `toErrorLike({ code: 'ECONNRESET' }).message === '{"code":"ECONNRESET"}'`.
   `undefined` becomes the message `'undefined'`.
 - `isErrorLike` is structural: `{ name: 'x', message: 'y' }` passes, but an

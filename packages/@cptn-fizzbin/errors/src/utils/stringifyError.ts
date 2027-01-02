@@ -9,7 +9,8 @@ import { CYCLICAL_REFERENCE, stringifyUnknown } from "./stringifyUnknown.ts"
  * stack trace is available. Intended for logging and diagnostic output
  * rather than for parsing. A `cause` that refers back to an error already in
  * the chain is rendered as `[cyclical reference]`, and a cause that is not
- * error-like is rendered as JSON.
+ * error-like is rendered with its `toString()`, or as JSON when that only
+ * yields `[object Object]`.
  *
  * @public
  */

@@ -29,10 +29,12 @@ worker/IPC boundary. Use `isError` when you need a real `Error` instance and
 | `Error` instance | Same object | Same object |
 | Error-like object | Same object | New `Error` with same `name`, `message`, `cause` |
 | String `s` | `{ name: 'Error', message: s }` | `new Error(s)` |
-| Anything else | `{ name: 'UnknownError', message: JSON.stringify(value) }` (or `String(value)` if that fails/returns `undefined`) | New `Error` named `UnknownError` |
+| Anything else | `{ name: 'UnknownError', message }`, with `message` as described below | New `Error` named `UnknownError` |
 
-Circular references within the value appear as `[cyclical reference]` in the
-JSON.
+Values that are not errors or strings are converted to text with their
+`toString()`. Arrays, and objects whose `toString()` only yields
+`[object Object]`, are rendered as JSON instead, with circular references shown
+as `[cyclical reference]`.
 
 `getErrorMessage(value)` returns the `message` from `toErrorLike(value)`.
 
@@ -40,10 +42,9 @@ JSON.
 
 `stringifyError(error)` returns the `stack` when present (otherwise
 `name: message`) followed by one `Caused by: …` line per entry in the `cause`
-chain. String causes are rendered as-is and other non-error causes as JSON. A
-cause that refers back to an error already in the chain is rendered as
-`[cyclical reference]`.
-The output is intended for logs, not for parsing.
+chain. Non-error causes are converted to text by the rules above. A cause that
+refers back to an error already in the chain is rendered as
+`[cyclical reference]`. The output is intended for logs, not for parsing.
 
 ```text
 Error: outer

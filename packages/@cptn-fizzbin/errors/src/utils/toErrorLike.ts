@@ -8,8 +8,9 @@ import { stringifyUnknown } from "./stringifyUnknown.ts"
  * already satisfy {@link isErrorLike} are returned as-is; everything else
  * (strings, numbers, plain objects, `undefined`, etc.) is wrapped so that
  * downstream error handling can rely on a consistent shape regardless of
- * what was actually thrown. Circular references within a wrapped object are
- * rendered as `[cyclical reference]` in the message.
+ * what was actually thrown. A wrapped object's message is its `toString()`, or
+ * JSON when that only yields `[object Object]`, with circular references
+ * rendered as `[cyclical reference]`.
  *
  * @public
  */

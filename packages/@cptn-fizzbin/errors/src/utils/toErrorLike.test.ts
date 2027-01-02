@@ -32,6 +32,13 @@ describe.concurrent("toErrorLike", () => {
     })
   })
 
+  it("wraps an object with a custom toString() using that text", () => {
+    expect(toErrorLike({ code: 1, toString: () => "custom text" })).toEqual({
+      name: "UnknownError",
+      message: "custom text",
+    })
+  })
+
   it("replaces cyclical references in the JSON representation", () => {
     const circular: Record<string, unknown> = { code: "ECONNRESET" }
     circular.self = circular

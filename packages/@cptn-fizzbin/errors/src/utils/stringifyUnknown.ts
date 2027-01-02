@@ -1,19 +1,32 @@
 export const CYCLICAL_REFERENCE = "[cyclical reference]"
 
+const DEFAULT_OBJECT_STRING = "[object Object]"
+
 /**
- * Renders any value as text. Strings are returned as-is and everything else as
- * JSON, with references back to a containing object replaced by
- * {@link CYCLICAL_REFERENCE}. Values JSON cannot represent use `String()`.
+ * Renders any value as text using its `toString()`. Arrays, and objects whose
+ * `toString()` is missing, throws or only yields `[object Object]`, are
+ * rendered as JSON instead, with references back to a containing object
+ * replaced by {@link CYCLICAL_REFERENCE}.
  */
 export function stringifyUnknown(value: unknown): string {
-  if (typeof value === "string") {
-    return value
-  }
+  // Array's toString() drops the structure of nested values, so arrays always use JSON.
+  const text = Array.isArray(value) ? DEFAULT_OBJECT_STRING : tryToString(value)
+  return text === DEFAULT_OBJECT_STRING ? tryToJson(value) : text
+}
 
+function tryToString(value: unknown): string {
   try {
-    return JSON.stringify(value, createCycleReplacer()) ?? String(value)
-  } catch {
     return String(value)
+  } catch {
+    return DEFAULT_OBJECT_STRING
+  }
+}
+
+function tryToJson(value: unknown): string {
+  try {
+    return JSON.stringify(value, createCycleReplacer()) ?? DEFAULT_OBJECT_STRING
+  } catch {
+    return DEFAULT_OBJECT_STRING
   }
 }
 

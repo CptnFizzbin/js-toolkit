@@ -554,7 +554,7 @@
         {
           "kind": "Function",
           "canonicalReference": "@cptn-fizzbin/errors!stringifyError:function(1)",
-          "docComment": "/**\n * Renders an {@link ErrorLike} as a single human-readable string, following\n * the `cause` chain and preferring `stack` over `name`/`message` when a\n * stack trace is available. Intended for logging and diagnostic output\n * rather than for parsing. A `cause` that refers back to an error already in\n * the chain is rendered as `[cyclical reference]`, and a cause that is not\n * error-like is rendered as JSON.\n *\n * @public\n */\n",
+          "docComment": "/**\n * Renders an {@link ErrorLike} as a single human-readable string, following\n * the `cause` chain and preferring `stack` over `name`/`message` when a\n * stack trace is available. Intended for logging and diagnostic output\n * rather than for parsing. A `cause` that refers back to an error already in\n * the chain is rendered as `[cyclical reference]`, and a cause that is not\n * error-like is rendered with its `toString()`, or as JSON when that only\n * yields `[object Object]`.\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",
@@ -646,7 +646,7 @@
         {
           "kind": "Function",
           "canonicalReference": "@cptn-fizzbin/errors!toErrorLike:function(1)",
-          "docComment": "/**\n * Normalizes an arbitrary thrown value into an {@link ErrorLike}. Values that\n * already satisfy {@link isErrorLike} are returned as-is; everything else\n * (strings, numbers, plain objects, `undefined`, etc.) is wrapped so that\n * downstream error handling can rely on a consistent shape regardless of\n * what was actually thrown. Circular references within a wrapped object are\n * rendered as `[cyclical reference]` in the message.\n *\n * @public\n */\n",
+          "docComment": "/**\n * Normalizes an arbitrary thrown value into an {@link ErrorLike}. Values that\n * already satisfy {@link isErrorLike} are returned as-is; everything else\n * (strings, numbers, plain objects, `undefined`, etc.) is wrapped so that\n * downstream error handling can rely on a consistent shape regardless of\n * what was actually thrown. A wrapped object's message is its `toString()`, or\n * JSON when that only yields `[object Object]`, with circular references\n * rendered as `[cyclical reference]`.\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",
