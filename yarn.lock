@@ -716,7 +716,7 @@ __metadata:
     "@vitest/ui": "npm:^5.1.2"
     commander: "npm:^15.1.0"
     eslint: "npm:^10.17.0"
-    fallow: "npm:^3.59.1"
+    fallow: "npm:^4.1.0"
     happy-dom: "npm:^21.0.4"
     jiti: "npm:^2.7.0"
     npm-run-all2: "npm:^9.1.0"
@@ -1359,58 +1359,58 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fallow-cli/darwin-arm64@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/darwin-arm64@npm:3.59.1"
+"@fallow-cli/darwin-arm64@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/darwin-arm64@npm:4.1.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@fallow-cli/darwin-x64@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/darwin-x64@npm:3.59.1"
+"@fallow-cli/darwin-x64@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/darwin-x64@npm:4.1.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@fallow-cli/linux-arm64-gnu@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/linux-arm64-gnu@npm:3.59.1"
+"@fallow-cli/linux-arm64-gnu@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/linux-arm64-gnu@npm:4.1.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@fallow-cli/linux-arm64-musl@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/linux-arm64-musl@npm:3.59.1"
+"@fallow-cli/linux-arm64-musl@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/linux-arm64-musl@npm:4.1.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@fallow-cli/linux-x64-gnu@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/linux-x64-gnu@npm:3.59.1"
+"@fallow-cli/linux-x64-gnu@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/linux-x64-gnu@npm:4.1.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@fallow-cli/linux-x64-musl@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/linux-x64-musl@npm:3.59.1"
+"@fallow-cli/linux-x64-musl@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/linux-x64-musl@npm:4.1.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@fallow-cli/win32-arm64-msvc@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/win32-arm64-msvc@npm:3.59.1"
+"@fallow-cli/win32-arm64-msvc@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/win32-arm64-msvc@npm:4.1.0"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@fallow-cli/win32-x64-msvc@npm:3.59.1":
-  version: 3.59.1
-  resolution: "@fallow-cli/win32-x64-msvc@npm:3.59.1"
+"@fallow-cli/win32-x64-msvc@npm:4.1.0":
+  version: 4.1.0
+  resolution: "@fallow-cli/win32-x64-msvc@npm:4.1.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -6002,18 +6002,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"fallow@npm:^3.59.1":
-  version: 3.59.1
-  resolution: "fallow@npm:3.59.1"
+"fallow@npm:^4.1.0":
+  version: 4.1.0
+  resolution: "fallow@npm:4.1.0"
   dependencies:
-    "@fallow-cli/darwin-arm64": "npm:3.59.1"
-    "@fallow-cli/darwin-x64": "npm:3.59.1"
-    "@fallow-cli/linux-arm64-gnu": "npm:3.59.1"
-    "@fallow-cli/linux-arm64-musl": "npm:3.59.1"
-    "@fallow-cli/linux-x64-gnu": "npm:3.59.1"
-    "@fallow-cli/linux-x64-musl": "npm:3.59.1"
-    "@fallow-cli/win32-arm64-msvc": "npm:3.59.1"
-    "@fallow-cli/win32-x64-msvc": "npm:3.59.1"
+    "@fallow-cli/darwin-arm64": "npm:4.1.0"
+    "@fallow-cli/darwin-x64": "npm:4.1.0"
+    "@fallow-cli/linux-arm64-gnu": "npm:4.1.0"
+    "@fallow-cli/linux-arm64-musl": "npm:4.1.0"
+    "@fallow-cli/linux-x64-gnu": "npm:4.1.0"
+    "@fallow-cli/linux-x64-musl": "npm:4.1.0"
+    "@fallow-cli/win32-arm64-msvc": "npm:4.1.0"
+    "@fallow-cli/win32-x64-msvc": "npm:4.1.0"
     detect-libc: "npm:2.1.2"
   dependenciesMeta:
     "@fallow-cli/darwin-arm64":
@@ -6036,7 +6036,7 @@ __metadata:
     fallow: bin/fallow
     fallow-lsp: bin/fallow-lsp
     fallow-mcp: bin/fallow-mcp
-  checksum: 10c0/cd80a95e61cd05d71fda04753767ddd599c48154cfca334134aee6b232a93cd021ce7c517d0720495d402a7b3dccdb18a3bc51670580a24532157a4101b0bc27
+  checksum: 10c0/aa6b7864808f860153bc7660061da3b1275fae688af507bd42957ef0d02e80d92e6c3a23f22afdfae4a995140a8eb7979c50cc5f2261dd9dc258cf63cc3d2ff3
   languageName: node
   linkType: hard
 
