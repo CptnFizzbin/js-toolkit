@@ -57,8 +57,8 @@
   "dependencies": {
     "@dword-design/eslint-plugin-import-alias": "^8.1.8",
     "@eslint/json": "^2.1.2",
-    "@stylistic/eslint-plugin": "^6.1.0",
-    "eslint-plugin-package-json": "^1.15.1",
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "eslint-plugin-package-json": "^1.15.3",
     "eslint-plugin-perfectionist": "^5.14.0",
     "json5": "^2.2.3"
   },
