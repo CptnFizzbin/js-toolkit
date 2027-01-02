@@ -51,3 +51,11 @@ Error: outer
 Caused by: Error: middle
 Caused by: Error: inner
 ```
+
+Pass `includeStack: false` to render `name: message` for every error in the
+chain, or `includeCauses: false` to leave the chain out. Both default to `true`.
+
+```ts
+stringifyError(error, { includeStack: false, includeCauses: false });
+// Error: outer
+```

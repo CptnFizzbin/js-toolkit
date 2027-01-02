@@ -117,7 +117,7 @@ try {
 }
 ```
 
-### `stringifyError(error)`
+### `stringifyError(error, options?)`
 
 Renders an `ErrorLike` as a single human-readable string, following the
 `cause` chain and preferring `stack` over `name`/`message` when a stack trace
@@ -134,6 +134,19 @@ try {
 } catch (thrown) {
   console.error(stringifyError(toErrorLike(thrown)));
 }
+```
+
+Both parts of the output can be turned off:
+
+| Option | Default | Effect |
+|---|---|---|
+| `includeStack` | `true` | Render `stack` when present; `false` always renders `name: message`. |
+| `includeCauses` | `true` | Append a `Caused by: …` line for each entry in the `cause` chain. |
+
+```ts
+stringifyError(error, { includeStack: false });
+// Error: outer
+// Caused by: Error: inner
 ```
 
 ---

@@ -12,7 +12,8 @@ order: 3
 | `toErrorLike(value)` | function | Normalize any value into an `ErrorLike`. |
 | `toError(value)` | function | Normalize any value into a native `Error`. |
 | `getErrorMessage(value)` | function | Extract a message string from any value. |
-| `stringifyError(error)` | function | Render an `ErrorLike` and its cause chain as text. |
+| `stringifyError(error, options?)` | function | Render an `ErrorLike` and its cause chain as text. |
+| `StringifyErrorOptions` | type | `includeStack` and `includeCauses` flags for `stringifyError`, both `true` by default. |
 | `ErrorUtils` | object | Namespace bundling all of the functions above. |
 
 ## Notes

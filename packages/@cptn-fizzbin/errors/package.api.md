@@ -36,7 +36,13 @@ export function isError(value: unknown): value is Error;
 export function isErrorLike(value: unknown): value is ErrorLike;
 
 // @public
-export function stringifyError(error: ErrorLike): string;
+export function stringifyError(error: ErrorLike, options?: StringifyErrorOptions): string;
+
+// @public (undocumented)
+export interface StringifyErrorOptions {
+    includeCauses?: boolean;
+    includeStack?: boolean;
+}
 
 // @public
 export function toError(value: unknown): Error;
