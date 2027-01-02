@@ -1,5 +1,13 @@
 # @cptn-fizzbin/nexus-di-express
 
+## 0.1.4
+
+### Patch Changes
+
+- aad442e: chore(deps-dev): Bump the dev-dependencies group across 1 directory with 6 updates
+- Updated dependencies [aad442e]
+  - @cptn-fizzbin/nexus-di@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes

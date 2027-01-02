@@ -1,5 +1,12 @@
 # @cptn-fizzbin/oxlint-plugin
 
+## 0.1.1
+
+### Patch Changes
+
+- aad442e: chore(deps-dev): Bump the dev-dependencies group across 1 directory with 6 updates
+- aad442e: chore(deps): Bump the production-dependencies group across 1 directory with 12 updates
+
 ## 0.1.0
 
 ### Minor Changes

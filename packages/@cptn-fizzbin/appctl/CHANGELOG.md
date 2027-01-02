@@ -1,5 +1,11 @@
 # @cptn-fizzbin/appctl
 
+## 0.0.3
+
+### Patch Changes
+
+- aad442e: chore(deps-dev): Bump the dev-dependencies group across 1 directory with 6 updates
+
 ## 0.0.2
 
 ### Patch Changes

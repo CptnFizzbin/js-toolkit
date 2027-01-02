@@ -1,5 +1,11 @@
 # @cptn-fizzbin/api-reports
 
+## 0.2.1
+
+### Patch Changes
+
+- aad442e: chore(deps-dev): Bump the dev-dependencies group across 1 directory with 6 updates
+
 ## 0.2.0
 
 ### Minor Changes

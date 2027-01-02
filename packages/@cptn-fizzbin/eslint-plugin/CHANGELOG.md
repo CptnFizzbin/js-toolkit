@@ -1,5 +1,12 @@
 # @cptn-fizzbin/eslint-plugin
 
+## 0.2.2
+
+### Patch Changes
+
+- aad442e: chore(deps-dev): Bump the dev-dependencies group across 1 directory with 6 updates
+- aad442e: chore(deps): Bump the production-dependencies group across 1 directory with 12 updates
+
 ## 0.2.1
 
 ### Patch Changes
