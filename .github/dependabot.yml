@@ -1,11 +1,5 @@
 version: 2
 
-# Every version update, majors included, lands in one weekly pull request.
-multi-ecosystem-groups:
-  all-dependencies:
-    schedule:
-      interval: weekly
-
 updates:
   # Yarn workspaces monorepo: the root covers every workspace package
   - package-ecosystem: npm
@@ -14,10 +8,16 @@ updates:
       - "/packages/*"
       - "/packages/@cptn-fizzbin/*"
       - "/packages/@template/*"
-    patterns: ["*"]
-    multi-ecosystem-group: all-dependencies
-    # Multi-ecosystem groups only cover version updates, so security fixes get their own group.
+    schedule:
+      interval: weekly
     groups:
+      dependencies:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      # Kept apart so a breaking major can't hold up the routine updates.
+      major-dependencies:
+        patterns: ["*"]
+        update-types: [major]
       security:
         applies-to: security-updates
         patterns: ["*"]
@@ -26,9 +26,11 @@ updates:
     directories:
       - "/"
       - "/.github/actions/*"
-    patterns: ["*"]
-    multi-ecosystem-group: all-dependencies
+    schedule:
+      interval: weekly
     groups:
+      github-actions:
+        patterns: ["*"]
       security:
         applies-to: security-updates
         patterns: ["*"]
