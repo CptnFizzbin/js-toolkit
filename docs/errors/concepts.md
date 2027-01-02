@@ -37,8 +37,9 @@ worker/IPC boundary. Use `isError` when you need a real `Error` instance and
 
 `stringifyError(error)` returns the `stack` when present (otherwise
 `name: message`) followed by one `Caused by: …` line per entry in the `cause`
-chain. Non-error causes are rendered with `String()`. The output is intended
-for logs, not for parsing.
+chain. Non-error causes are rendered with `String()`, and a cause that refers
+back to an error already in the chain is rendered as `[cyclical reference]`.
+The output is intended for logs, not for parsing.
 
 ```text
 Error: outer

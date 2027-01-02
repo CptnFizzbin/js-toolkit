@@ -21,4 +21,4 @@ order: 3
   `toErrorLike` first.
 - When `toError` wraps a non-`Error` value, the new error's stack trace points
   to the `toError` call rather than the original throw site.
-- `stringifyError` does not detect circular `cause` chains.
+- `stringifyError` renders a circular `cause` as `[cyclical reference]`.

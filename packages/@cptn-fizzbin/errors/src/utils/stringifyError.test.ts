@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest"
 
+import type { ErrorLike } from "#/types.ts"
+
 import { stringifyError } from "./stringifyError.ts"
 
 describe.concurrent("stringifyError", () => {
@@ -33,6 +35,27 @@ describe.concurrent("stringifyError", () => {
       cause: { name: "Error", message: "middle", cause: { name: "Error", message: "inner" } },
     }
     expect(stringifyError(error)).toBe("Error: outer\nCaused by: Error: middle\nCaused by: Error: inner")
+  })
+
+  it("replaces a cause that references the error itself", () => {
+    const error: ErrorLike = { name: "Error", message: "boom" }
+    error.cause = error
+    expect(stringifyError(error)).toBe("Error: boom\nCaused by: [cyclical reference]")
+  })
+
+  it("replaces a cause that references an earlier error in the chain", () => {
+    const inner: ErrorLike = { name: "Error", message: "inner" }
+    const middle: ErrorLike = { name: "Error", message: "middle", cause: inner }
+    const outer: ErrorLike = { name: "Error", message: "outer", cause: middle }
+    inner.cause = middle
+    expect(stringifyError(outer)).toBe(
+      "Error: outer\nCaused by: Error: middle\nCaused by: Error: inner\nCaused by: [cyclical reference]",
+    )
+  })
+
+  it("does not treat distinct errors with the same message as cyclical", () => {
+    const error = { name: "Error", message: "boom", cause: { name: "Error", message: "boom" } }
+    expect(stringifyError(error)).toBe("Error: boom\nCaused by: Error: boom")
   })
 
   it("omits the cause line when cause is undefined", () => {

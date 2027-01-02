@@ -118,8 +118,9 @@ try {
 
 Renders an `ErrorLike` as a single human-readable string, following the
 `cause` chain and preferring `stack` over `name`/`message` when a stack trace
-is available. Intended for logging and diagnostic output rather than for
-parsing.
+is available. A `cause` that refers back to an error already in the chain is
+rendered as `[cyclical reference]`. Intended for logging and diagnostic output
+rather than for parsing.
 
 ```ts
 import { stringifyError, toErrorLike } from '@cptn-fizzbin/errors';

@@ -14,5 +14,6 @@ Pitfalls when using `@cptn-fizzbin/errors`.
   `undefined` becomes the message `'undefined'`.
 - `isErrorLike` is structural: `{ name: 'x', message: 'y' }` passes, but an
   object with only `message` does not.
-- Cause chains are followed recursively with no cycle detection; avoid
-  self-referencing `cause`.
+- `stringifyError` ends a circular cause chain with
+  `Caused by: [cyclical reference]`. The error object itself is not modified,
+  so other code that walks `cause` still needs its own cycle check.

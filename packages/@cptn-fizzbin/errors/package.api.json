@@ -554,7 +554,7 @@
         {
           "kind": "Function",
           "canonicalReference": "@cptn-fizzbin/errors!stringifyError:function(1)",
-          "docComment": "/**\n * Renders an {@link ErrorLike} as a single human-readable string, following\n * the `cause` chain and preferring `stack` over `name`/`message` when a\n * stack trace is available. Intended for logging and diagnostic output\n * rather than for parsing.\n *\n * @public\n */\n",
+          "docComment": "/**\n * Renders an {@link ErrorLike} as a single human-readable string, following\n * the `cause` chain and preferring `stack` over `name`/`message` when a\n * stack trace is available. Intended for logging and diagnostic output\n * rather than for parsing. A `cause` that refers back to an error already in\n * the chain is rendered as `[cyclical reference]`.\n *\n * @public\n */\n",
           "excerptTokens": [
             {
               "kind": "Content",
