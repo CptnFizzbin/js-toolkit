@@ -501,7 +501,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
@@ -530,7 +530,7 @@ __metadata:
     "@fontsource/limelight": "npm:^6.0.0"
     "@fontsource/poiret-one": "npm:^6.0.1"
     "@mdx-js/rollup": "npm:^3.1.1"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@microsoft/api-extractor-model": "npm:^7.33.20"
     "@microsoft/tsdoc": "npm:^0.17.1"
     "@mui/material": "npm:^9.6.0"
@@ -583,7 +583,7 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@standard-schema/spec": "npm:^1.1.0"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
@@ -608,7 +608,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/react": "npm:^16.3.3"
     "@types/react": "npm:^19.3.4"
@@ -639,7 +639,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
     oxlint: "npm:^1.100.0"
@@ -663,7 +663,7 @@ __metadata:
     "@eslint/compat": "npm:^2.1.1"
     "@eslint/core": "npm:^1.2.1"
     "@eslint/js": "npm:^10.0.1"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@stylistic/eslint-plugin": "npm:^6.1.2"
     "@typescript-eslint/utils": "npm:^8.79.0"
     eslint: "npm:^10.17.0"
@@ -744,7 +744,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
     oxlint: "npm:^1.100.0"
@@ -765,7 +765,7 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/nexus-di": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@types/express": "npm:^5.0.6"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
@@ -791,7 +791,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
     oxlint: "npm:^1.100.0"
@@ -812,7 +812,7 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@dword-design/eslint-plugin-import-alias": "npm:^8.1.8"
     "@eslint/json": "npm:^2.1.2"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@stylistic/eslint-plugin": "npm:^6.1.2"
     eslint: "npm:^10.17.0"
     eslint-plugin-package-json: "npm:^1.15.3"
@@ -846,7 +846,7 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
     "@faker-js/faker": "npm:^10.6.0"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@types/node": "npm:^26.6.12"
     cron-parser: "npm:^5.12.1"
     date-fns: "npm:^4.4.0"
@@ -876,7 +876,7 @@ __metadata:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/json": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
@@ -1996,7 +1996,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@microsoft/api-extractor-model@npm:7.33.20, @microsoft/api-extractor-model@npm:^7.33.20":
+"@microsoft/api-extractor-model@npm:7.33.21":
+  version: 7.33.21
+  resolution: "@microsoft/api-extractor-model@npm:7.33.21"
+  dependencies:
+    "@microsoft/tsdoc": "npm:~0.17.0"
+    "@microsoft/tsdoc-config": "npm:~0.18.2"
+    "@rushstack/node-core-library": "npm:5.26.1"
+  checksum: 10c0/60deed7d186ab01cd6454ac3cee36ba070650f3d2066c2999e0e493ae83a3120c32c02ac5bd8415aefc2545f2fb81139c6daa393920367732e0323878e4da4a4
+  languageName: node
+  linkType: hard
+
+"@microsoft/api-extractor-model@npm:^7.33.20":
   version: 7.33.20
   resolution: "@microsoft/api-extractor-model@npm:7.33.20"
   dependencies:
@@ -2007,17 +2018,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@microsoft/api-extractor@npm:^7.61.2":
-  version: 7.61.2
-  resolution: "@microsoft/api-extractor@npm:7.61.2"
+"@microsoft/api-extractor@npm:^7.61.3":
+  version: 7.61.3
+  resolution: "@microsoft/api-extractor@npm:7.61.3"
   dependencies:
-    "@microsoft/api-extractor-model": "npm:7.33.20"
+    "@microsoft/api-extractor-model": "npm:7.33.21"
     "@microsoft/tsdoc": "npm:~0.17.0"
     "@microsoft/tsdoc-config": "npm:~0.18.2"
-    "@rushstack/node-core-library": "npm:5.26.0"
+    "@rushstack/node-core-library": "npm:5.26.1"
     "@rushstack/rig-package": "npm:0.7.4"
-    "@rushstack/terminal": "npm:0.24.12"
-    "@rushstack/ts-command-line": "npm:5.3.22"
+    "@rushstack/terminal": "npm:0.24.13"
+    "@rushstack/ts-command-line": "npm:5.3.23"
     diff: "npm:~8.0.2"
     minimatch: "npm:~11.0.9"
     resolve: "npm:~1.22.1"
@@ -2026,7 +2037,7 @@ __metadata:
     typescript: "npm:6.0.3"
   bin:
     api-extractor: bin/api-extractor
-  checksum: 10c0/54b88870dedcf20148ac01029806d6e20d57f6d5814281d190a42a21aeb7218dc69b3fb3051e9d7c52b295c40fa7afc2b3767a3900109726230fb30b32d81eae
+  checksum: 10c0/4d628971d7c81091a173d33b6ff76566d19142fd104c1654f44e7caaa3db0a1746803108fa7c3c237b6797dca657ee442edef9b7f299daa2453b29056965bd4b
   languageName: node
   linkType: hard
 
@@ -2709,6 +2720,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@rushstack/node-core-library@npm:5.26.1":
+  version: 5.26.1
+  resolution: "@rushstack/node-core-library@npm:5.26.1"
+  dependencies:
+    ajv: "npm:~8.20.0"
+    ajv-draft-04: "npm:~1.0.0"
+    ajv-formats: "npm:~3.0.1"
+    import-lazy: "npm:~4.0.0"
+    jju: "npm:~1.4.0"
+    resolve: "npm:~1.22.1"
+    semver: "npm:~7.7.4"
+  peerDependencies:
+    "@types/node": "*"
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+  checksum: 10c0/b749720de6cc4e41dbceedcfc9743b43f9c9fa9f57c29ebd9282c07ce82f10d6fb320b3f43829ec9124c5e897945923ce710646759b7eb7aa34cbff3ff586114
+  languageName: node
+  linkType: hard
+
 "@rushstack/problem-matcher@npm:0.2.1":
   version: 0.2.1
   resolution: "@rushstack/problem-matcher@npm:0.2.1"
@@ -2731,11 +2762,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rushstack/terminal@npm:0.24.12":
-  version: 0.24.12
-  resolution: "@rushstack/terminal@npm:0.24.12"
+"@rushstack/terminal@npm:0.24.13":
+  version: 0.24.13
+  resolution: "@rushstack/terminal@npm:0.24.13"
   dependencies:
-    "@rushstack/node-core-library": "npm:5.26.0"
+    "@rushstack/node-core-library": "npm:5.26.1"
     "@rushstack/problem-matcher": "npm:0.2.1"
     supports-color: "npm:~8.1.1"
   peerDependencies:
@@ -2743,19 +2774,19 @@ __metadata:
   peerDependenciesMeta:
     "@types/node":
       optional: true
-  checksum: 10c0/fd59df1c762355476abb2b057dca8a2d63896347d70a11411c2b291461199f22cf0e7fdbb4f151cb2f7d04459c6f3ca9edae9a101ceb73883e12348c42adc7f7
+  checksum: 10c0/7eea3e2856582b482a772858bc7fd9f4e60cfc83f272eefa0fd9b1575ca159ec8c531fa189ecadcd7b18347b5d0caad71245f3aef04543afab7916c209efc1ce
   languageName: node
   linkType: hard
 
-"@rushstack/ts-command-line@npm:5.3.22":
-  version: 5.3.22
-  resolution: "@rushstack/ts-command-line@npm:5.3.22"
+"@rushstack/ts-command-line@npm:5.3.23":
+  version: 5.3.23
+  resolution: "@rushstack/ts-command-line@npm:5.3.23"
   dependencies:
-    "@rushstack/terminal": "npm:0.24.12"
+    "@rushstack/terminal": "npm:0.24.13"
     "@types/argparse": "npm:1.0.38"
     argparse: "npm:~1.0.9"
     string-argv: "npm:~0.3.1"
-  checksum: 10c0/e8a2433859872296d66b4806774d8eb6c84e394fe4e6a8f867dab6cf8feba31d7cbb030acc486f828bb811f928ab5eabcbdccbe2f0a238f7d0d795132ef90992
+  checksum: 10c0/67ca5e88550e60a6daf2279fba6a29ea6b6d7b6fc1533951ca3d7573cbe1134f2597c51bc52a8d1be94f67d2e52e5c1cc41690390475f27c4922412eac115f9a
   languageName: node
   linkType: hard
 
@@ -3038,7 +3069,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
     oxlint: "npm:^1.100.0"
@@ -3058,7 +3089,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
     oxlint: "npm:^1.100.0"
@@ -3078,7 +3109,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@types/node": "npm:^26.6.12"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
@@ -3099,7 +3130,7 @@ __metadata:
   dependencies:
     "@cptn-fizzbin/api-reports": "workspace:^"
     "@cptn-fizzbin/oxlint-plugin": "workspace:^"
-    "@microsoft/api-extractor": "npm:^7.61.2"
+    "@microsoft/api-extractor": "npm:^7.61.3"
     "@vitejs/plugin-react": "npm:^6.4.0"
     eslint: "npm:^10.17.0"
     npm-run-all2: "npm:^9.1.0"
