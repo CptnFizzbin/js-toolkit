@@ -10,18 +10,17 @@ updates:
       - "/packages/@template/*"
     schedule:
       interval: weekly
-    open-pull-requests-limit: 10
     groups:
-      dev-dependencies:
-        patterns:
-          - '*'
-        dependency-type: development
+      dependencies:
+        patterns: ["*"]
         update-types: [minor, patch]
-      production-dependencies:
-        patterns:
-          - '*'
-        dependency-type: production
-        update-types: [minor, patch]
+      # Kept apart so a breaking major can't hold up the routine updates.
+      major-dependencies:
+        patterns: ["*"]
+        update-types: [major]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directories:
@@ -31,4 +30,7 @@ updates:
       interval: weekly
     groups:
       github-actions:
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
         patterns: ["*"]
