@@ -70,7 +70,7 @@
     "@emotion/cache": "^11.14.0",
     "@fontsource/josefin-sans": "^6.0.1",
     "@fontsource/limelight": "^5.3.1",
-    "@fontsource/poiret-one": "^5.3.1",
+    "@fontsource/poiret-one": "^6.0.1",
     "@mdx-js/rollup": "^3.1.1",
     "@microsoft/api-extractor-model": "^7.33.20",
     "@microsoft/tsdoc": "^0.17.1",
