@@ -526,7 +526,7 @@ __metadata:
     "@emotion/cache": "npm:^11.14.0"
     "@emotion/react": "npm:^11.14.0"
     "@emotion/styled": "npm:^11.14.1"
-    "@fontsource/josefin-sans": "npm:^5.3.1"
+    "@fontsource/josefin-sans": "npm:^6.0.1"
     "@fontsource/limelight": "npm:^5.3.1"
     "@fontsource/poiret-one": "npm:^5.3.1"
     "@mdx-js/rollup": "npm:^3.1.1"
@@ -1415,10 +1415,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/josefin-sans@npm:^5.3.1":
-  version: 5.3.1
-  resolution: "@fontsource/josefin-sans@npm:5.3.1"
-  checksum: 10c0/04d406ae8cc50938d1264db8ada122bd9c21276a0ebda1eb0781941ce553920d841f3e724faa591215e70c27d4927d9981e5577cbda410eb88f37059cd1dc607
+"@fontsource/josefin-sans@npm:^6.0.1":
+  version: 6.0.1
+  resolution: "@fontsource/josefin-sans@npm:6.0.1"
+  checksum: 10c0/99e0280897c3fa11cd2bc62918d9d3e4192633715d43c793cf36b44582b9d00cdbc98bdbc581c326b0924e134f4940b1420e67db3591e3382b24bd47c6641e83
   languageName: node
   linkType: hard
 
