@@ -23,9 +23,21 @@ describe.concurrent("stringifyError", () => {
     expect(stringifyError(error)).toBe("Error: outer\nCaused by: Error: inner")
   })
 
-  it("appends a non-error-like cause using String()", () => {
+  it("appends a string cause as-is", () => {
     const error = { name: "Error", message: "outer", cause: "raw reason" }
     expect(stringifyError(error)).toBe("Error: outer\nCaused by: raw reason")
+  })
+
+  it("appends a plain object cause as JSON", () => {
+    const error = { name: "Error", message: "outer", cause: { code: "ECONNRESET" } }
+    expect(stringifyError(error)).toBe("Error: outer\nCaused by: {\"code\":\"ECONNRESET\"}")
+  })
+
+  it("replaces cyclical references inside a plain object cause", () => {
+    const cause: Record<string, unknown> = { code: "ECONNRESET" }
+    cause.self = cause
+    expect(stringifyError({ name: "Error", message: "outer", cause }))
+      .toBe("Error: outer\nCaused by: {\"code\":\"ECONNRESET\",\"self\":\"[cyclical reference]\"}")
   })
 
   it("follows a chain of nested causes", () => {

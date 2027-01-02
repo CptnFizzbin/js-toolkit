@@ -1,13 +1,15 @@
 import type { ErrorLike } from "#/types.ts"
 
 import { isErrorLike } from "./isErrorLike.ts"
+import { CYCLICAL_REFERENCE, stringifyUnknown } from "./stringifyUnknown.ts"
 
 /**
  * Renders an {@link ErrorLike} as a single human-readable string, following
  * the `cause` chain and preferring `stack` over `name`/`message` when a
  * stack trace is available. Intended for logging and diagnostic output
  * rather than for parsing. A `cause` that refers back to an error already in
- * the chain is rendered as `[cyclical reference]`.
+ * the chain is rendered as `[cyclical reference]`, and a cause that is not
+ * error-like is rendered as JSON.
  *
  * @public
  */
@@ -18,7 +20,7 @@ export function stringifyError(error: ErrorLike): string {
 
   while (isErrorLike(cause)) {
     if (seen.has(cause)) {
-      parts.push("Caused by: [cyclical reference]")
+      parts.push(`Caused by: ${CYCLICAL_REFERENCE}`)
       return parts.join("\n")
     }
 
@@ -28,8 +30,7 @@ export function stringifyError(error: ErrorLike): string {
   }
 
   if (cause !== undefined) {
-    // eslint-disable-next-line typescript/no-base-to-string -- a cause can be any value; this is best-effort text for logs
-    parts.push(`Caused by: ${String(cause)}`)
+    parts.push(`Caused by: ${stringifyUnknown(cause)}`)
   }
 
   return parts.join("\n")

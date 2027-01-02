@@ -32,10 +32,16 @@ describe.concurrent("toErrorLike", () => {
     })
   })
 
-  it("wraps a value that cannot be JSON-stringified using String()", () => {
-    const circular: Record<string, unknown> = {}
+  it("replaces cyclical references in the JSON representation", () => {
+    const circular: Record<string, unknown> = { code: "ECONNRESET" }
     circular.self = circular
-    // eslint-disable-next-line typescript/no-base-to-string -- the String() fallback is what is under test
-    expect(toErrorLike(circular)).toEqual({ name: "UnknownError", message: String(circular) })
+    expect(toErrorLike(circular)).toEqual({
+      name: "UnknownError",
+      message: "{\"code\":\"ECONNRESET\",\"self\":\"[cyclical reference]\"}",
+    })
+  })
+
+  it("wraps a value that cannot be JSON-stringified using String()", () => {
+    expect(toErrorLike(10n)).toEqual({ name: "UnknownError", message: "10" })
   })
 })

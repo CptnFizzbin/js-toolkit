@@ -31,14 +31,18 @@ worker/IPC boundary. Use `isError` when you need a real `Error` instance and
 | String `s` | `{ name: 'Error', message: s }` | `new Error(s)` |
 | Anything else | `{ name: 'UnknownError', message: JSON.stringify(value) }` (or `String(value)` if that fails/returns `undefined`) | New `Error` named `UnknownError` |
 
+Circular references within the value appear as `[cyclical reference]` in the
+JSON.
+
 `getErrorMessage(value)` returns the `message` from `toErrorLike(value)`.
 
 ## Formatting
 
 `stringifyError(error)` returns the `stack` when present (otherwise
 `name: message`) followed by one `Caused by: …` line per entry in the `cause`
-chain. Non-error causes are rendered with `String()`, and a cause that refers
-back to an error already in the chain is rendered as `[cyclical reference]`.
+chain. String causes are rendered as-is and other non-error causes as JSON. A
+cause that refers back to an error already in the chain is rendered as
+`[cyclical reference]`.
 The output is intended for logs, not for parsing.
 
 ```text
